@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso de HTML, CSS e JavaScript grátis e interativo | Aprenda HTML</title>
-<meta name="description" content="Aprenda HTML, CSS, JavaScript e Java do zero, com editor de código ao vivo, quizzes, exercícios e projetos. 22 módulos e 346 aulas em português, direto no navegador.">
+<meta name="description" content="Aprenda HTML, CSS, JavaScript e Java do zero, com editor de código ao vivo, quizzes, exercícios e projetos. 22 módulos e 348 aulas em português, direto no navegador.">
 <link rel="canonical" href="https://aprendahtml.com.br/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -8008,7 +8008,7 @@ document.querySelector("#tema").addEventListener("click", () =&gt; {
 
 <!-- PROJETOS GUIADOS -->
 <section class="band mod" id="projetos-guiados" data-t="Projetos guiados"><div class="wrap">
-<div class="mh"><div><span class="n">Projetos</span><h2>Projetos guiados</h2></div><p>Exemplos completos dos quatro projetos práticos. Escreva a sua versão primeiro, depois compare com o exemplo e confira a correção.</p></div>
+<div class="mh"><div><span class="n">Projetos</span><h2>Projetos guiados</h2></div><p>Exemplos completos dos seis projetos práticos. Escreva a sua versão primeiro, depois compare com o exemplo e confira a correção.</p></div>
 
 <article class="les" id="proj-perfil">
 <h3>Projeto 1: página de perfil</h3>
@@ -8196,6 +8196,147 @@ section { padding: 24px 16px; }
 </details>
 </article>
 
+<article class="les" id="proj-clima">
+<h3>Projeto 4: app de previsão do tempo com API</h3>
+<p>Um app que mostra o tempo agora em qualquer cidade, usando a API gratuita do Open-Meteo, que não pede cadastro nem chave. É o projeto que junta o que você viu no módulo de JavaScript: formulário, eventos, <code>fetch</code>, <code>async/await</code>, tratamento de erros e <code>localStorage</code>.</p>
+<h4>O que o app precisa fazer</h4>
+<ul>
+  <li>Um formulário com o campo da cidade, com <code>label</code>, e um botão.</li>
+  <li>Buscar as coordenadas da cidade e, com elas, o tempo atual.</li>
+  <li>Mostrar a cidade, a temperatura, a descrição do tempo, a sensação térmica, a umidade e o vento.</li>
+  <li>Avisar enquanto busca, quando a cidade não existe e quando não há conexão.</li>
+  <li>Lembrar a última cidade buscada quando a página abrir de novo.</li>
+</ul>
+<h4>Passo a passo</h4>
+<ol>
+  <li><strong>Estrutura:</strong> escreva o HTML do formulário, uma <code>section</code> com <code>hidden</code> para o resultado e um parágrafo com <code>role="status"</code> para as mensagens.</li>
+  <li><strong>Coordenadas:</strong> a API de clima pede latitude e longitude. Busque a cidade em <code>geocoding-api.open-meteo.com/v1/search</code> e pegue o primeiro item de <code>results</code>. Passe o nome por <code>encodeURIComponent</code>, por causa de espaços e acentos.</li>
+  <li><strong>Tempo atual:</strong> com as coordenadas, peça a <code>api.open-meteo.com/v1/forecast</code> os campos que quer em <code>current</code>.</li>
+  <li><strong>Na tela:</strong> preencha cada elemento com <code>textContent</code> (nunca <code>innerHTML</code> com dados de fora) e tire o <code>hidden</code> da seção.</li>
+  <li><strong>Erros e espera:</strong> desative o botão e mostre “Buscando…” durante o pedido. Use <code>try/catch/finally</code> e confira <code>resposta.ok</code>.</li>
+  <li><strong>Memória:</strong> depois de um acerto, salve a cidade no <code>localStorage</code> e busque de novo quando a página abrir.</li>
+</ol>
+<h4>O app completo: rode e teste no editor</h4>
+<div class="pg" data-js data-title="App de clima: digite uma cidade e clique em Ver o clima">
+<textarea spellcheck="false" aria-label="Código: app de clima">
+&lt;form id="busca"&gt;
+  &lt;label for="cidade"&gt;Cidade&lt;/label&gt;
+  &lt;input id="cidade" name="cidade" required placeholder="Ex.: Recife"&gt;
+  &lt;button&gt;Ver o clima&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="status" role="status"&gt;&lt;/p&gt;
+&lt;section id="clima" hidden&gt;
+  &lt;h2 id="local"&gt;&lt;/h2&gt;
+  &lt;p id="temp"&gt;&lt;/p&gt;
+  &lt;p id="descricao"&gt;&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Sensação térmica: &lt;span id="sensacao"&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Umidade: &lt;span id="umidade"&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Vento: &lt;span id="vento"&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+  body { font-family: system-ui, sans-serif; max-width: 420px; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; }
+  label { width: 100%; font-weight: 600; }
+  input { flex: 1; min-height: 44px; padding: 0 10px; font: inherit; }
+  button { min-height: 44px; padding: 0 16px; font: inherit; }
+  #temp { font-size: 48px; font-weight: 700; margin: 0; }
+&lt;/style&gt;
+
+&lt;script&gt;
+  const form = document.querySelector("#busca");
+  const status = document.querySelector("#status");
+  const botao = form.querySelector("button");
+
+  // Códigos de tempo da API (padrão WMO): cada faixa vira um texto
+  const DESCRICOES = [
+    [0, "Céu limpo"], [3, "Parcialmente nublado"], [48, "Neblina"], [57, "Garoa"],
+    [67, "Chuva"], [77, "Neve"], [82, "Pancadas de chuva"], [86, "Pancadas de neve"], [99, "Trovoada"]
+  ];
+  function descrever(codigo) {
+    const item = DESCRICOES.find(([limite]) =&gt; codigo &lt;= limite);
+    return item ? item[1] : "Tempo indefinido";
+  }
+
+  async function buscarJSON(url) {
+    const resposta = await fetch(url);
+    if (!resposta.ok) throw new Error("O serviço respondeu com erro " + resposta.status);
+    return resposta.json();
+  }
+
+  async function buscarClima(nome) {
+    // 1. Nome da cidade -&gt; latitude e longitude
+    const geo = await buscarJSON(
+      "https://geocoding-api.open-meteo.com/v1/search?count=1&amp;language=pt&amp;name=" + encodeURIComponent(nome)
+    );
+    if (!geo.results || geo.results.length === 0) throw new Error("Cidade não encontrada.");
+    const lugar = geo.results[0];
+    // 2. Coordenadas -&gt; tempo agora
+    const dados = await buscarJSON(
+      "https://api.open-meteo.com/v1/forecast?timezone=auto&amp;latitude=" + lugar.latitude +
+      "&amp;longitude=" + lugar.longitude +
+      "&amp;current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m"
+    );
+    return { lugar, atual: dados.current };
+  }
+
+  function mostrar({ lugar, atual }) {
+    document.querySelector("#local").textContent = lugar.name + ", " + (lugar.admin1 || lugar.country);
+    document.querySelector("#temp").textContent = Math.round(atual.temperature_2m) + " °C";
+    document.querySelector("#descricao").textContent = descrever(atual.weather_code);
+    document.querySelector("#sensacao").textContent = Math.round(atual.apparent_temperature) + " °C";
+    document.querySelector("#umidade").textContent = atual.relative_humidity_2m + "%";
+    document.querySelector("#vento").textContent = Math.round(atual.wind_speed_10m) + " km/h";
+    document.querySelector("#clima").hidden = false;
+  }
+
+  form.addEventListener("submit", async (evento) =&gt; {
+    evento.preventDefault();
+    const nome = form.cidade.value.trim();
+    botao.disabled = true;
+    status.textContent = "Buscando…";
+    try {
+      mostrar(await buscarClima(nome));
+      status.textContent = "";
+      salvar(nome);
+    } catch (erro) {
+      document.querySelector("#clima").hidden = true;
+      // TypeError no fetch quase sempre é falta de conexão
+      status.textContent = erro instanceof TypeError ? "Sem conexão. Tente de novo." : erro.message;
+    } finally {
+      botao.disabled = false;
+    }
+  });
+
+  // Guarda a última cidade buscada. No editor ao vivo o navegador bloqueia o
+  // localStorage; no seu projeto ele funciona normalmente.
+  function salvar(nome) { try { localStorage.setItem("ultima-cidade", nome); } catch (e) {} }
+  function ler() { try { return localStorage.getItem("ultima-cidade"); } catch (e) { return null; } }
+
+  const ultima = ler();
+  if (ultima) {
+    form.cidade.value = ultima;
+    form.requestSubmit();
+  }
+&lt;/script&gt;
+</textarea>
+</div>
+<p>Teste uma cidade que não existe e veja a mensagem de erro. No seu projeto, separe o código em <code>index.html</code>, <code>css/style.css</code> e <code>js/app.js</code>, e publique no GitHub Pages.</p>
+<h4>Correção</h4>
+<ul>
+  <li>O campo tem <code>label</code>, e as mensagens são anunciadas por leitores de tela (<code>role="status"</code>)?</li>
+  <li>O botão fica desativado durante a busca e volta a funcionar mesmo depois de um erro (<code>finally</code>)?</li>
+  <li>Uma cidade que não existe mostra uma mensagem clara, em vez de quebrar a página?</li>
+  <li>Os dados da API entram na página com <code>textContent</code>?</li>
+  <li>Ao recarregar a página, a última cidade aparece de novo?</li>
+</ul>
+<details><summary>Ver o gabarito e os erros comuns</summary>
+<p>Erro mais comum: achar que o <code>fetch</code> lança erro quando a resposta é 404 ou 500. Ele só lança erro quando não há conexão; as outras respostas chegam normalmente, por isso o <code>if (!resposta.ok)</code> é obrigatório. Outro erro frequente é montar a URL sem <code>encodeURIComponent</code>: “São Paulo” vira um endereço quebrado. E se o botão continua desativado depois de um erro, falta o bloco <code>finally</code>.</p>
+</details>
+</article>
+
 <article class="les" id="proj-portfolio">
 <h3>Projeto final: seu portfólio publicado</h3>
 <p>O site que vai para o seu currículo. Use variáveis, tema escuro com <code>prefers-color-scheme</code>, um menu que abre com JavaScript, nomes em BEM, um reset e a regra <code>[hidden]</code> para o menu funcionar.</p>
@@ -8246,6 +8387,212 @@ botaoTema.addEventListener("click", () =&gt; {
 <details><summary>Ver o gabarito e os erros comuns</summary>
 <p>Erro mais comum: o menu continua aparecendo no celular porque a regra <code>[hidden]</code> não existe e o <code>display: flex</code> vence o atributo <code>hidden</code>. A outra falha comum é o botão de tema que não volta ao modo claro, porque o valor "claro" não está definido no CSS. Confira os dois pontos antes de publicar.</p>
 </details>
+</article>
+
+<article class="les" id="proj-api-java">
+<h3>Projeto da trilha de Java: API de tarefas com Spring Boot</h3>
+<p>Uma API REST para uma lista de tarefas, com Spring Boot, banco H2 em memória e testes automatizados. Ela cria, lista, conclui e apaga tarefas, e recusa tarefas sem título. É o projeto que junta os três módulos de Java.</p>
+<h4>Antes de começar</h4>
+<ul>
+  <li>JDK 21 ou mais novo instalado (confira com <code>java -version</code>).</li>
+  <li>Um editor com suporte a Java, como o IntelliJ IDEA Community ou o VS Code com o Extension Pack for Java.</li>
+  <li>Para testar a API, o <code>curl</code>, que já vem no Windows, no macOS e no Linux.</li>
+</ul>
+<h4>Passo 1: crie o projeto</h4>
+<p>Em <a href="https://start.spring.io">start.spring.io</a>, escolha <strong>Maven</strong>, <strong>Java 21</strong> e a versão estável mais recente do Spring Boot. Em <em>Group</em>, use <code>com.exemplo</code>; em <em>Artifact</em>, <code>tarefas</code>. Adicione as dependências <strong>Spring Web</strong>, <strong>Spring Data JPA</strong>, <strong>Validation</strong> e <strong>H2 Database</strong>, clique em <em>Generate</em> e abra a pasta no editor.</p>
+<h4>Passo 2: a entidade Tarefa</h4>
+<p>Cada tarefa vira uma linha no banco. <code>@Entity</code> avisa isso ao JPA, e <code>@Id</code> com <code>@GeneratedValue</code> cria o id sozinho.</p>
+<div class="cb"><pre><code>// src/main/java/com/exemplo/tarefas/Tarefa.java
+package com.exemplo.tarefas;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+@Entity
+public class Tarefa {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String titulo;
+    private boolean concluida;
+
+    protected Tarefa() {} // exigido pelo JPA
+
+    public Tarefa(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public Long getId() { return id; }
+    public String getTitulo() { return titulo; }
+    public boolean isConcluida() { return concluida; }
+
+    public void concluir() {
+        this.concluida = true;
+    }
+}</code></pre></div>
+<h4>Passo 3: o repositório</h4>
+<p>Estendendo <code>JpaRepository</code>, você ganha <code>findAll</code>, <code>findById</code>, <code>save</code> e <code>deleteById</code> sem escrever SQL.</p>
+<div class="cb"><pre><code>// TarefaRepository.java
+package com.exemplo.tarefas;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TarefaRepository extends JpaRepository&lt;Tarefa, Long&gt; {
+}</code></pre></div>
+<h4>Passo 4: o que o cliente envia</h4>
+<p>Um <code>record</code> descreve o corpo do pedido. <code>@NotBlank</code> e <code>@Size</code> recusam títulos vazios ou longos demais.</p>
+<div class="cb"><pre><code>// NovaTarefa.java
+package com.exemplo.tarefas;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+// O que o cliente envia para criar uma tarefa
+public record NovaTarefa(@NotBlank @Size(max = 100) String titulo) {
+}</code></pre></div>
+<h4>Passo 5: o controller</h4>
+<p>Cada método atende um endereço e um método HTTP. Repare nas respostas: <strong>201</strong> com o cabeçalho <code>Location</code> ao criar, <strong>204</strong> ao apagar e <strong>404</strong> quando a tarefa não existe.</p>
+<div class="cb"><pre><code>// TarefaController.java
+package com.exemplo.tarefas;
+
+import jakarta.validation.Valid;
+import java.net.URI;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/tarefas")
+public class TarefaController {
+
+    private final TarefaRepository repo;
+
+    public TarefaController(TarefaRepository repo) {
+        this.repo = repo;
+    }
+
+    @GetMapping
+    public List&lt;Tarefa&gt; listar() {
+        return repo.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Tarefa buscar(@PathVariable Long id) {
+        return repo.findById(id)
+            .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, "Tarefa não encontrada"));
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Tarefa&gt; criar(@Valid @RequestBody NovaTarefa dados) {
+        Tarefa salva = repo.save(new Tarefa(dados.titulo()));
+        return ResponseEntity.created(URI.create("/tarefas/" + salva.getId())).body(salva);
+    }
+
+    @PatchMapping("/{id}/concluir")
+    public Tarefa concluir(@PathVariable Long id) {
+        Tarefa tarefa = buscar(id);
+        tarefa.concluir();
+        return repo.save(tarefa);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; apagar(@PathVariable Long id) {
+        if (!repo.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Tarefa não encontrada");
+        }
+        repo.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+}</code></pre></div>
+<p>Em <code>src/main/resources/application.properties</code>, aponte o banco para a memória:</p>
+<div class="cb"><pre><code>spring.application.name=tarefas
+# Banco em memória: some quando a aplicação para
+spring.datasource.url=jdbc:h2:mem:tarefas
+spring.jpa.open-in-view=false</code></pre></div>
+<h4>Passo 6: rode e teste com curl</h4>
+<p>Rode <code>./mvnw spring-boot:run</code> (no Windows, <code>mvnw spring-boot:run</code>) e faça os pedidos em outro terminal. No Windows, use o Git Bash, porque o PowerShell trata as aspas de outro jeito.</p>
+<div class="cb"><pre><code># criar: 201 e o cabeçalho Location: /tarefas/1
+curl -i -X POST localhost:8080/tarefas -H "Content-Type: application/json" -d '{"titulo": "Estudar Spring"}'
+# {"titulo":"Estudar Spring","concluida":false,"id":1}
+
+# listar
+curl localhost:8080/tarefas
+
+# concluir
+curl -X PATCH localhost:8080/tarefas/1/concluir
+# {"titulo":"Estudar Spring","concluida":true,"id":1}
+
+# título vazio: 400
+curl -i -X POST localhost:8080/tarefas -H "Content-Type: application/json" -d '{"titulo": ""}'
+
+# apagar: 204; depois, buscar a mesma tarefa dá 404
+curl -i -X DELETE localhost:8080/tarefas/1
+curl -i localhost:8080/tarefas/1</code></pre></div>
+<h4>Passo 7: um teste automatizado</h4>
+<p>Este teste faz os mesmos pedidos sem abrir o navegador. Salve em <code>src/test/java/com/exemplo/tarefas</code> e rode com <code>./mvnw test</code>. Se o import de <code>AutoConfigureMockMvc</code> não for encontrado, confira se o <code>pom.xml</code> tem a dependência <code>spring-boot-starter-webmvc-test</code>.</p>
+<div class="cb"><pre><code>// TarefaControllerTest.java
+package com.exemplo.tarefas;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class TarefaControllerTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @Test
+    void criaListaConcluiEApaga() throws Exception {
+        mvc.perform(post("/tarefas").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"titulo\": \"Estudar Spring\"}"))
+            .andExpect(status().isCreated())
+            .andExpect(header().exists("Location"))
+            .andExpect(jsonPath("$.titulo").value("Estudar Spring"))
+            .andExpect(jsonPath("$.concluida").value(false));
+
+        mvc.perform(get("/tarefas"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].titulo").value("Estudar Spring"));
+
+        mvc.perform(patch("/tarefas/1/concluir"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.concluida").value(true));
+
+        mvc.perform(delete("/tarefas/1")).andExpect(status().isNoContent());
+        mvc.perform(get("/tarefas/1")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void recusaTituloVazio() throws Exception {
+        mvc.perform(post("/tarefas").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"titulo\": \"\"}"))
+            .andExpect(status().isBadRequest());
+    }
+}</code></pre></div>
+<h4>Correção</h4>
+<ul>
+  <li><code>POST /tarefas</code> devolve 201, o cabeçalho <code>Location</code> e a tarefa com o <code>id</code>?</li>
+  <li>Um título vazio devolve 400, e não 500?</li>
+  <li>Buscar ou apagar um id que não existe devolve 404?</li>
+  <li><code>./mvnw test</code> termina com <code>BUILD SUCCESS</code>?</li>
+  <li>O projeto está no GitHub, com um README que explica como rodar e lista os endereços da API?</li>
+</ul>
+<details><summary>Ver o gabarito e os erros comuns</summary>
+<p>Erro mais comum: esquecer o <code>@Valid</code> antes de <code>@RequestBody</code>. Sem ele, as anotações do <code>record</code> são ignoradas e o título vazio é salvo. Outro erro frequente é apagar o construtor vazio da entidade: o JPA precisa dele para montar os objetos lidos do banco. E se tudo responde 404, confira se o <code>@RequestMapping("/tarefas")</code> está no controller.</p>
+</details>
+<p>Quer ir além? Troque o H2 por PostgreSQL, adicione paginação com <code>Pageable</code> e documente a API com o springdoc-openapi.</p>
 </article>
 
 <article class="les" id="proj-correcao-final">
@@ -10997,7 +11344,7 @@ const SB_KEY='sb_publishable_iGJiW1cf4y_Pvoj1tj8Cfg_XgHEGEkG';
    const painel=TR([
     ['plano','O que você vai estudar, semana a semana',['Semana 1: fundamentos, HTML básico e semântica','Semana 2: tabelas e formulários','Semana 3: projeto de perfil e primeiros passos com CSS','Semana 4: box model e posicionamento','Semana 5: projeto de site de receitas','Semana 6: Flexbox','Semana 7: Grid','Semana 8: layout responsivo e landing page','Semana 9: CSS moderno e profissional','Semana 10: primeiros passos com JavaScript','Semana 11: seu portfólio publicado']],
     ['modulos','Os 22 módulos do curso',['Módulo 1: Comece aqui e VS Code','Módulo 2: Fundamentos do HTML','Módulo 3: Semântica','Módulo 4: Tabelas e formulários','Módulo 5: CSS básico','Módulo 6: Box model','Módulo 7: Posicionamento','Módulo 8: Flexbox','Módulo 9: Grid','Módulo 10: Responsivo','Módulo 11: CSS moderno','Módulo 12: CSS profissional','Módulo 13: JavaScript','Módulo 14: Java, fundamentos','Módulo 15: Java, orientação a objetos','Módulo 16: Java moderno e Spring Boot','Projetos guiados','Essenciais: lógica, internet, terminal e Git, como estudar e carreira']],
-    ['projetos','Os projetos que você vai construir',['Projeto 1: página de perfil com HTML semântico','Projeto 2: site de receitas com tabela, formulário e box model','Projeto 3: landing page responsiva com Flexbox e Grid','Projeto final: seu portfólio publicado, com tema escuro e menu em JavaScript']]
+    ['projetos','Os projetos que você vai construir',['Projeto 1: página de perfil com HTML semântico','Projeto 2: site de receitas com tabela, formulário e box model','Projeto 3: landing page responsiva com Flexbox e Grid','Projeto 4: app de previsão do tempo com fetch e uma API pública','Projeto final: seu portfólio publicado, com tema escuro e menu em JavaScript','Trilha de Java: API de tarefas com Spring Boot e testes']]
    ]);
    const mega=document.createElement('div');
    mega.className='mega';
@@ -11124,9 +11471,11 @@ const PROJ=TR([
  {n:'Depois do módulo 3',t:'Página de perfil',d:'Uma página sobre você, só com HTML semântico.',r:['header, main e footer','Foto com alt e figcaption','Lista de hobbies e links para redes','Navegável por teclado']},
  {n:'Depois do módulo 6',t:'Site de receitas',d:'Três páginas ligadas entre si, com um CSS externo.',r:['Tabela de ingredientes','Formulário de contato com validação','Tipografia do Google Fonts','Cards com box model caprichado']},
  {n:'Depois do módulo 10',t:'Landing page responsiva',d:'A página de um produto ou serviço fictício, mobile first.',r:['Menu com Flexbox','Seção de planos com Grid','Perfeita de 360px a 1440px','Imagens otimizadas e com lazy loading']},
- {n:'Projeto final',t:'Seu portfólio publicado',d:'O site que vai para o seu currículo e LinkedIn.',r:['Variáveis, tema escuro e animações suaves','Menu mobile e botão de tema com JavaScript','Organizado com BEM e reset','Lighthouse acima de 90 em tudo','No ar pelo GitHub Pages ou Netlify']}
+ {n:'Depois do módulo 13',t:'App de previsão do tempo',d:'Mostra o tempo agora em qualquer cidade, com uma API pública.',r:['fetch e async/await','Mensagens de carregamento e de erro','Última cidade salva no localStorage','Formulário acessível']},
+ {n:'Projeto final',t:'Seu portfólio publicado',d:'O site que vai para o seu currículo e LinkedIn.',r:['Variáveis, tema escuro e animações suaves','Menu mobile e botão de tema com JavaScript','Organizado com BEM e reset','Lighthouse acima de 90 em tudo','No ar pelo GitHub Pages ou Netlify']},
+ {n:'Trilha de Java',t:'API de tarefas com Spring Boot',d:'Uma API REST com banco de dados, validação e testes.',r:['Spring Web e Spring Data JPA','Validação dos dados recebidos','Respostas 201, 204, 400 e 404','Testes automatizados com MockMvc']}
 ]);
-const WEEKS=TR([['Semana 1','Módulos 1 e 2: fundamentos'],['Semana 2','Módulos 3 e 4: semântica, tabelas e formulários'],['Semana 3','Projeto 1 e módulo 5: primeiros passos com CSS',1],['Semana 4','Módulos 6 e 7: box model e posicionamento'],['Semana 5','Projeto 2: site de receitas',1],['Semana 6','Módulo 8: Flexbox'],['Semana 7','Módulo 9: Grid'],['Semana 8','Módulo 10 e projeto 3: landing page responsiva',1],['Semana 9','Módulos 11 e 12: CSS moderno e profissional'],['Semana 10','Módulo 13: primeiros passos com JavaScript'],['Semana 11','Projeto final: seu portfólio publicado',1],['Depois','Módulos 14 a 16: trilha de Java, no seu ritmo']]);
+const WEEKS=TR([['Semana 1','Módulos 1 e 2: fundamentos'],['Semana 2','Módulos 3 e 4: semântica, tabelas e formulários'],['Semana 3','Projeto 1 e módulo 5: primeiros passos com CSS',1],['Semana 4','Módulos 6 e 7: box model e posicionamento'],['Semana 5','Projeto 2: site de receitas',1],['Semana 6','Módulo 8: Flexbox'],['Semana 7','Módulo 9: Grid'],['Semana 8','Módulo 10 e projeto 3: landing page responsiva',1],['Semana 9','Módulos 11 e 12: CSS moderno e profissional'],['Semana 10','Módulo 13: primeiros passos com JavaScript'],['Semana 11','Projeto 4 e projeto final: app de clima e seu portfólio publicado',1],['Depois','Módulos 14 a 16 e a API de tarefas em Java, no seu ritmo']]);
 const QZ=TR({
 comece:[
  {q:'Qual a diferença entre um caminho relativo e um absoluto?',o:['O relativo parte da pasta atual; o que começa com barra parte da raiz do site','O absoluto é sempre mais curto','O relativo só funciona na internet','Não há diferença'],e:'Por isso `css/style.css` depende de onde o arquivo está, enquanto `/css/style.css` sempre parte da raiz.'},
@@ -11375,7 +11724,7 @@ const pgs=[...document.querySelectorAll('.pg')];
 
 document.getElementById('stats').innerHTML=[[mods.length,T('módulos')],[lessons.length,T('aulas')],[pgs.length,T('editores ao vivo')],[Object.values(QZ).flat().length,T('perguntas de quiz')],[PROJ.length,{en:'projects',es:'proyectos'}[LANG]||'projetos']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 document.getElementById('weeks').innerHTML=WEEKS.map(([w,t,p])=>`<div class="wk"><b>${w}</b><div class="bar${p?' pj':''}">${t}</div></div>`).join('');
-const PROJ_GO=['proj-perfil','proj-receitas','proj-landing','proj-portfolio'];
+const PROJ_GO=['proj-perfil','proj-receitas','proj-landing','proj-clima','proj-portfolio','proj-api-java'];
 document.getElementById('pgrid').innerHTML=PROJ.map((p,i)=>`<a class="pj" href="#${PROJ_GO[i]}"><span class="lv">${p.n}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><span class="ir">${T('Ver o módulo →')}</span></a>`).join('');
 
 let refresh=()=>{};
