@@ -155,6 +155,18 @@ table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:16px 0}
 .spec div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .spec i{display:block;height:24px;border-radius:6px;background:var(--mag);font-style:normal;color:#fff;font-size:13px;padding-left:8px;line-height:24px;white-space:nowrap}
 
+/* prática com correção automática */
+.treino{margin:24px 0 0;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);padding:clamp(20px,3vw,32px)}
+.treino>h3{margin-bottom:8px}
+.treino-dica{color:var(--soft);font-size:16px}
+.treino .checks{list-style:none;padding:0;margin:16px 0 8px;display:grid;gap:6px}
+.treino .checks li{position:relative;padding:8px 12px 8px 40px;border-radius:10px;background:var(--panel);font-size:16px;line-height:1.4}
+.treino .checks li::before{content:'';position:absolute;left:10px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;display:grid;place-items:center;font:700 12px/1 system-ui,sans-serif;color:#fff}
+.treino .checks li.ok{background:#e3f5ea}.treino .checks li.ok::before{content:'✓';background:var(--ok);border-color:var(--ok)}
+.treino .checks li.no{background:#fdecea}.treino .checks li.no::before{content:'✗';background:#b42318;border-color:#b42318}
+.treino-res{font-weight:700;margin:6px 0 0;min-height:1.5em}.treino-res.ok{color:var(--ok)}.treino-res.no{color:#b42318}
+.pg .bar .verif{background:var(--marca);color:#1b1b1f;border:2px solid #1b1b1f;font-weight:700}
+.pg .bar .verif:hover{background:#ffd61f}
 /* lab flex */
 /* laboratórios genéricos (grid, caixa, posição) */
 .lab-prev{min-height:200px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px}
@@ -2222,6 +2234,19 @@ Pão        R$ 1,50
 <p>O estilo sai do HTML e fica no atributo <code>style</code>, ou melhor, em uma classe no arquivo CSS.</p>
 </details>
 </article>
+<div class="treino" id="html-basico-treino">
+<h3>Prática com correção automática</h3>
+<p>Monte a página de uma receita: um h1 com o nome do prato, uma imagem com texto alternativo, a lista de ingredientes com ul, o modo de preparo numerado com ol e um link para index.html.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="html-basico" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;var h=document.querySelector(\&quot;h1\&quot;);return !!h&amp;&amp;h.textContent.trim().length&gt;0&quot;, &quot;m&quot;: &quot;Um h1 com o nome do prato&quot;}, {&quot;f&quot;: &quot;return [].some.call(document.querySelectorAll(\&quot;img\&quot;),function(i){return (i.getAttribute(\&quot;alt\&quot;)||\&quot;\&quot;).trim().length&gt;0})&quot;, &quot;m&quot;: &quot;Uma imagem com texto alternativo (alt)&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;ul li\&quot;).length&gt;=2&quot;, &quot;m&quot;: &quot;Ingredientes numa ul, com pelo menos 2 itens&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;ol li\&quot;).length&gt;=2&quot;, &quot;m&quot;: &quot;Modo de preparo numa ol, com pelo menos 2 passos&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;a[href=\\\&quot;index.html\\\&quot;]\&quot;)&quot;, &quot;m&quot;: &quot;Um link para index.html&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;!-- Escreva a sua receita aqui --&gt;
+&lt;h1&gt;&lt;/h1&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Crie uma página <code>receita.html</code> da sua comida favorita com: um <code>h1</code>, uma imagem com <code>alt</code>, a lista de ingredientes, o passo a passo numerado e um link de volta para <code>index.html</code>. No <code>index.html</code>, adicione um link para a receita.</p>
 <details><summary>Ver uma solução</summary>
@@ -2602,6 +2627,31 @@ body { font-size: 1rem; }</code></pre></div>
 <p>Não existe uma resposta única: o valor está em anotar o que falhou e corrigir um item de cada vez. Comece pelos itens de teclado e de imagens, que costumam ser os mais graves.</p>
 </details>
 </article>
+<div class="treino" id="semantica-treino">
+<h3>Prática com correção automática</h3>
+<p>Troque as divs por elementos semânticos: header para o topo, nav para o menu dentro dele, main com a receita num article e footer para o rodapé. A página deve ter um único h1.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="semantica" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;return !!document.querySelector(\&quot;header\&quot;)&quot;, &quot;m&quot;: &quot;O topo usa header&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;header nav a\&quot;)&quot;, &quot;m&quot;: &quot;O menu usa nav, dentro do header&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;main\&quot;).length===1&amp;&amp;!!document.querySelector(\&quot;main article\&quot;)&quot;, &quot;m&quot;: &quot;A receita está num article, dentro de um único main&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;h1\&quot;).length===1&amp;&amp;!!document.querySelector(\&quot;article h1\&quot;)&quot;, &quot;m&quot;: &quot;Um único h1, dentro do article&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;footer\&quot;)&quot;, &quot;m&quot;: &quot;O rodapé usa footer&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;div class="topo"&gt;
+  &lt;a href="index.html"&gt;Minhas receitas&lt;/a&gt;
+  &lt;div class="menu"&gt;
+    &lt;a href="index.html"&gt;Início&lt;/a&gt;
+    &lt;a href="receitas.html"&gt;Receitas&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="conteudo"&gt;
+  &lt;div class="receita"&gt;
+    &lt;h1&gt;Pão de queijo&lt;/h1&gt;
+    &lt;p&gt;Crocante por fora e macio por dentro.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="rodape"&gt;Feito por mim&lt;/div&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Reescreva a sua página de receita com <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code> e <code>footer</code>. Depois navegue por ela só com o teclado.</p>
 <details><summary>Ver o esqueleto</summary>
@@ -3092,6 +3142,22 @@ body { font-size: 1rem; }</code></pre></div>
 <p>Confira se cada campo tem <code>label</code>, se os obrigatórios têm <code>required</code>, se a senha usa <code>type="password"</code> e se a ajuda está ligada pelo <code>id</code>. A solução é o exemplo acima, com os seus nomes.</p>
 </details>
 </article>
+<div class="treino" id="tabelas-forms-treino">
+<h3>Prática com correção automática</h3>
+<p>Crie um formulário de contato com nome, e-mail e mensagem. Cada campo precisa de um label ligado a ele, o e-mail deve usar type="email", a mensagem deve ser uma textarea e nome e e-mail são obrigatórios.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="tabelas-forms" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;var f=[].filter.call(document.querySelectorAll(\&quot;input,textarea,select\&quot;),function(x){return x.type!==\&quot;submit\&quot;&amp;&amp;x.type!==\&quot;button\&quot;&amp;&amp;x.type!==\&quot;hidden\&quot;});return f.length&gt;=3&amp;&amp;f.every(function(x){return x.labels&amp;&amp;x.labels.length&gt;0})&quot;, &quot;m&quot;: &quot;Pelo menos 3 campos, todos com label ligado&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;input[type=email]\&quot;)&quot;, &quot;m&quot;: &quot;O e-mail usa type=\&quot;email\&quot;&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;textarea\&quot;)&quot;, &quot;m&quot;: &quot;A mensagem usa textarea&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;[required]\&quot;).length&gt;=2&amp;&amp;!!document.querySelector(\&quot;input[type=email][required]\&quot;)&quot;, &quot;m&quot;: &quot;Nome e e-mail com required&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;form&gt;
+  &lt;!-- Coloque os campos aqui --&gt;
+
+  &lt;button&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <ol><li>Na página de receita, transforme os ingredientes numa tabela com colunas “Ingrediente” e “Quantidade”.</li><li>Crie <code>contato.html</code> com um formulário de nome, e-mail, assunto (<code>select</code>) e mensagem, todos com <code>label</code> e os obrigatórios marcados com <code>required</code>.</li></ol></div>
 </div></section>
@@ -3572,6 +3638,25 @@ $cor: #e0115f;
 <p>Não existe resposta única. Uma boa ordem é a do módulo: CSS básico, caixa, posição, Flexbox, Grid, responsividade e, por fim, frameworks.</p>
 </details>
 </article>
+<div class="treino" id="css-basico-treino">
+<h3>Prática com correção automática</h3>
+<p>No &lt;style&gt;, deixe o h1 na cor #2347a8, tire o sublinhado dos links e faça a classe .destaque ter fundo #ffe45c e texto em negrito.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="css-basico" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;h1\&quot;)).color===\&quot;rgb(35, 71, 168)\&quot;&quot;, &quot;m&quot;: &quot;O h1 tem a cor #2347a8&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;a\&quot;)).textDecorationLine===\&quot;none\&quot;&quot;, &quot;m&quot;: &quot;Os links não têm sublinhado&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.destaque\&quot;)).backgroundColor===\&quot;rgb(255, 228, 92)\&quot;&quot;, &quot;m&quot;: &quot;A .destaque tem fundo #ffe45c&quot;}, {&quot;f&quot;: &quot;return +getComputedStyle(document.querySelector(\&quot;.destaque\&quot;)).fontWeight&gt;=700&quot;, &quot;m&quot;: &quot;A .destaque está em negrito&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;style&gt;
+  /* Escreva o seu CSS aqui */
+
+&lt;/style&gt;
+
+&lt;h1&gt;Pão de queijo&lt;/h1&gt;
+&lt;p&gt;Leva &lt;span class="destaque"&gt;queijo meia cura&lt;/span&gt;, polvilho e ovos.&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Ver outras receitas&lt;/a&gt;&lt;/p&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Crie <code>css/style.css</code>, ligue-o às suas páginas e defina: a fonte do <code>body</code>, uma cor para os títulos, links sem sublinhado que mudam de cor no <code>:hover</code>, e uma classe <code>.destaque</code> para um ingrediente especial.</p>
 <details><summary>Ver uma solução</summary>
@@ -3998,6 +4083,29 @@ body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
 <p>Trocar <code>margin-top</code> mexeria no layout e empurraria os vizinhos. <code>transform</code> move o elemento só visualmente, por isso é a escolha certa para animações.</p>
 </details>
 </article>
+<div class="treino" id="box-model-treino">
+<h3>Prática com correção automática</h3>
+<p>Transforme o .cartao num cartão: box-sizing: border-box, max-width de 400px, centralizado com margin: 0 auto, padding de 24px e cantos arredondados de 12px.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="box-model" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.cartao\&quot;)).boxSizing===\&quot;border-box\&quot;&quot;, &quot;m&quot;: &quot;box-sizing: border-box&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.cartao\&quot;)).maxWidth===\&quot;400px\&quot;&quot;, &quot;m&quot;: &quot;max-width de 400px&quot;}, {&quot;f&quot;: &quot;var s=getComputedStyle(document.querySelector(\&quot;.cartao\&quot;));return parseFloat(s.marginLeft)&gt;0&amp;&amp;Math.abs(parseFloat(s.marginLeft)-parseFloat(s.marginRight))&lt;1&quot;, &quot;m&quot;: &quot;O cartão está centralizado&quot;}, {&quot;f&quot;: &quot;var s=getComputedStyle(document.querySelector(\&quot;.cartao\&quot;));return s.paddingTop===\&quot;24px\&quot;&amp;&amp;s.paddingLeft===\&quot;24px\&quot;&quot;, &quot;m&quot;: &quot;padding de 24px&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.cartao\&quot;)).borderTopLeftRadius===\&quot;12px\&quot;&quot;, &quot;m&quot;: &quot;Cantos arredondados de 12px&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;style&gt;
+  body { background: #eeeae0; }
+  .cartao {
+    background: white;
+    /* complete aqui */
+  }
+&lt;/style&gt;
+
+&lt;div class="cartao"&gt;
+  &lt;h2&gt;Pão de queijo&lt;/h2&gt;
+  &lt;p&gt;Crocante por fora e macio por dentro.&lt;/p&gt;
+&lt;/div&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Transforme a sua receita num cartão: fundo branco sobre um <code>body</code> cinza claro, <code>max-width</code> de 700px centralizado, <code>padding</code> confortável, cantos arredondados, sombra suave e uma fonte do Google Fonts nos títulos.</p></div>
 </div></section>
@@ -4415,6 +4523,37 @@ main { padding-top: 56px; }</code></pre></div>
 <p>O <code>padding-bottom</code> cria o espaço, e a regra com <code>[hidden]</code> garante que o aviso some de fato.</p>
 </details>
 </article>
+<div class="treino" id="posicao-treino">
+<h3>Prática com correção automática</h3>
+<p>Coloque o selo "Novo" no canto superior direito do card: o .card vira referência com position: relative, e o .selo usa position: absolute com top e right de 8px.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="posicao" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.card\&quot;)).position===\&quot;relative\&quot;&quot;, &quot;m&quot;: &quot;O .card tem position: relative&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.selo\&quot;)).position===\&quot;absolute\&quot;&quot;, &quot;m&quot;: &quot;O .selo tem position: absolute&quot;}, {&quot;f&quot;: &quot;var c=document.querySelector(\&quot;.card\&quot;).getBoundingClientRect(),s=document.querySelector(\&quot;.selo\&quot;).getBoundingClientRect();return Math.abs(s.top-c.top-8)&lt;2&amp;&amp;Math.abs(c.right-s.right-8)&lt;2&quot;, &quot;m&quot;: &quot;O selo fica a 8px do topo e da direita do card&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;style&gt;
+  .card {
+    width: 260px;
+    padding: 40px 16px 16px;
+    background: #f3eee2;
+    border-radius: 12px;
+  }
+  .selo {
+    background: #2347a8;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+&lt;/style&gt;
+
+&lt;div class="card"&gt;
+  &lt;span class="selo"&gt;Novo&lt;/span&gt;
+  &lt;h3&gt;Curso de Grid&lt;/h3&gt;
+  &lt;p&gt;Layouts em duas dimensões.&lt;/p&gt;
+&lt;/div&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 </div></section>
 
 <!-- MÓDULO 7 -->
@@ -4799,6 +4938,32 @@ main { padding-top: 56px; }</code></pre></div>
 <p>Quando a linha quebra no celular, o botão continua encostado à direita da linha onde ele caiu.</p>
 </details>
 </article>
+<div class="treino" id="flexbox-treino">
+<h3>Prática com correção automática</h3>
+<p>Use Flexbox para deixar, no .topo, o nome à esquerda e o menu à direita, alinhados ao centro na vertical. Depois, coloque os três .card lado a lado com gap de 16px.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="flexbox" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.topo\&quot;)).display===\&quot;flex\&quot;&quot;, &quot;m&quot;: &quot;O .topo usa display: flex&quot;}, {&quot;f&quot;: &quot;var t=document.querySelector(\&quot;.topo\&quot;).getBoundingClientRect(),n=document.querySelector(\&quot;.topo nav\&quot;).getBoundingClientRect(),a=document.querySelector(\&quot;.nome\&quot;).getBoundingClientRect();return a.left-t.left&lt;20&amp;&amp;t.right-n.right&lt;20&amp;&amp;n.left&gt;a.right&quot;, &quot;m&quot;: &quot;Nome à esquerda e menu à direita&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.topo\&quot;)).alignItems===\&quot;center\&quot;&quot;, &quot;m&quot;: &quot;Itens do topo centralizados na vertical&quot;}, {&quot;f&quot;: &quot;var c=[].map.call(document.querySelectorAll(\&quot;.card\&quot;),function(x){return Math.round(x.getBoundingClientRect().top)});return c.length===3&amp;&amp;c[0]===c[1]&amp;&amp;c[1]===c[2]&quot;, &quot;m&quot;: &quot;Os três cards lado a lado&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.cards\&quot;)).columnGap===\&quot;16px\&quot;&quot;, &quot;m&quot;: &quot;gap de 16px entre os cards&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;style&gt;
+  .topo { /* complete */ }
+  .cards { /* complete */ }
+  .card { flex: 1; padding: 16px; background: #f3eee2; border-radius: 10px; }
+&lt;/style&gt;
+
+&lt;header class="topo"&gt;
+  &lt;strong class="nome"&gt;Ana Souza&lt;/strong&gt;
+  &lt;nav&gt;&lt;a href="#"&gt;Projetos&lt;/a&gt; &lt;a href="#"&gt;Contato&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;HTML&lt;/div&gt;
+  &lt;div class="card"&gt;CSS&lt;/div&gt;
+  &lt;div class="card"&gt;JavaScript&lt;/div&gt;
+&lt;/div&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Crie um cabeçalho com o seu nome à esquerda e os links do menu à direita, e uma linha de três cards que viram uma coluna quando a tela é estreita (dica: <code>flex-wrap</code> e <code>flex: 1 1 250px</code>).</p></div>
 </div></section>
@@ -5271,6 +5436,27 @@ main { padding-top: 56px; }</code></pre></div>
 </details>
 </article>
 
+<div class="treino" id="grid-treino">
+<h3>Prática com correção automática</h3>
+<p>Monte a .galeria com Grid: colunas com repeat(auto-fit, minmax(150px, 1fr)), gap de 12px e a primeira .foto ocupando duas colunas.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="grid" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.galeria\&quot;)).display===\&quot;grid\&quot;&quot;, &quot;m&quot;: &quot;A .galeria usa display: grid&quot;}, {&quot;f&quot;: &quot;var c=[].map.call(document.querySelectorAll(\&quot;style\&quot;),function(s){return s.textContent}).join(\&quot; \&quot;);return /repeat\\(\\s*auto-(fit|fill)\\s*,\\s*minmax\\(/.test(c)&amp;&amp;getComputedStyle(document.querySelector(\&quot;.galeria\&quot;)).gridTemplateColumns.split(\&quot; \&quot;).length&gt;=3&quot;, &quot;m&quot;: &quot;Colunas com repeat(auto-fit, minmax(...))&quot;}, {&quot;f&quot;: &quot;return getComputedStyle(document.querySelector(\&quot;.galeria\&quot;)).rowGap===\&quot;12px\&quot;&quot;, &quot;m&quot;: &quot;gap de 12px&quot;}, {&quot;f&quot;: &quot;var f=document.querySelectorAll(\&quot;.foto\&quot;);return f[0].getBoundingClientRect().width&gt;f[1].getBoundingClientRect().width*1.8&quot;, &quot;m&quot;: &quot;A primeira foto ocupa duas colunas&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;style&gt;
+  .galeria { /* complete */ }
+  .foto { aspect-ratio: 1; border-radius: 8px; background: #2347a8; }
+  .foto:nth-child(even) { background: #ffe45c; }
+&lt;/style&gt;
+
+&lt;div class="galeria"&gt;
+  &lt;div class="foto"&gt;&lt;/div&gt;&lt;div class="foto"&gt;&lt;/div&gt;&lt;div class="foto"&gt;&lt;/div&gt;&lt;div class="foto"&gt;&lt;/div&gt;
+  &lt;div class="foto"&gt;&lt;/div&gt;&lt;div class="foto"&gt;&lt;/div&gt;&lt;div class="foto"&gt;&lt;/div&gt;&lt;div class="foto"&gt;&lt;/div&gt;
+&lt;/div&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Crie uma galeria com 8 imagens usando <code>auto-fit</code> e <code>minmax</code>, com a primeira imagem ocupando duas colunas. Use <code>aspect-ratio: 1</code> e <code>object-fit: cover</code> nas imagens para que fiquem todas quadradas.</p>
 <details><summary>Ver uma solução</summary>
@@ -5652,6 +5838,30 @@ p, li, a {
 </details>
 </article>
 
+<div class="treino" id="responsivo-treino">
+<h3>Prática com correção automática</h3>
+<p>Mobile first: no celular os .card ficam um embaixo do outro. A partir de 700px de largura, use uma media query com min-width para deixá-los em 3 colunas lado a lado.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="responsivo" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;var c=[].map.call(document.querySelectorAll(\&quot;.card\&quot;),function(x){return Math.round(x.getBoundingClientRect().top)});return c[0]&lt;c[1]&amp;&amp;c[1]&lt;c[2]&quot;, &quot;m&quot;: &quot;Em 360px, os cards ficam empilhados&quot;, &quot;w&quot;: 360}, {&quot;f&quot;: &quot;var c=[].map.call(document.querySelectorAll(\&quot;.card\&quot;),function(x){return Math.round(x.getBoundingClientRect().top)});return c[0]===c[1]&amp;&amp;c[1]===c[2]&quot;, &quot;m&quot;: &quot;Em 900px, os três cards ficam lado a lado&quot;, &quot;w&quot;: 900}, {&quot;f&quot;: &quot;var c=[].map.call(document.querySelectorAll(\&quot;style\&quot;),function(s){return s.textContent}).join(\&quot; \&quot;);return /@media[^{]*min-width/.test(c)&quot;, &quot;m&quot;: &quot;Uma media query com min-width&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;style&gt;
+  .cards { display: grid; gap: 12px; }
+  .card { padding: 16px; background: #f3eee2; border-radius: 10px; }
+
+  /* a partir de 700px: */
+
+&lt;/style&gt;
+
+&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;Planos&lt;/div&gt;
+  &lt;div class="card"&gt;Preços&lt;/div&gt;
+  &lt;div class="card"&gt;Contato&lt;/div&gt;
+&lt;/div&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Abra o seu site nas DevTools no modo de dispositivo (<code>Ctrl+Shift+M</code>) e deixe-o perfeito em 360px, 768px e 1280px de largura. Nenhuma rolagem horizontal é permitida.</p></div>
 </div></section>
@@ -6108,6 +6318,26 @@ h1, h2, h3 { margin-block: 0 1rem; }
 </details>
 </article>
 
+<div class="treino" id="css-moderno-treino">
+<h3>Prática com correção automática</h3>
+<p>Crie as variáveis --fundo e --texto em :root e use-as no body com var(). Depois, faça um tema escuro com @media (prefers-color-scheme: dark), mudando só o valor das variáveis.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="css-moderno" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;var r=getComputedStyle(document.documentElement);return r.getPropertyValue(\&quot;--fundo\&quot;).trim()!==\&quot;\&quot;&amp;&amp;r.getPropertyValue(\&quot;--texto\&quot;).trim()!==\&quot;\&quot;&quot;, &quot;m&quot;: &quot;--fundo e --texto definidas em :root&quot;}, {&quot;f&quot;: &quot;var c=[].map.call(document.querySelectorAll(\&quot;style\&quot;),function(s){return s.textContent}).join(\&quot; \&quot;);return /background(-color)?\\s*:\\s*var\\(\\s*--fundo/.test(c)&amp;&amp;/[^-]color\\s*:\\s*var\\(\\s*--texto/.test(c)&quot;, &quot;m&quot;: &quot;O body usa var(--fundo) e var(--texto)&quot;}, {&quot;f&quot;: &quot;var c=[].map.call(document.querySelectorAll(\&quot;style\&quot;),function(s){return s.textContent}).join(\&quot; \&quot;);return /prefers-color-scheme\\s*:\\s*dark[\\s\\S]*--fundo/.test(c)&quot;, &quot;m&quot;: &quot;Tema escuro com prefers-color-scheme mudando as variáveis&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;style&gt;
+  body {
+    background: #fbf8f1;
+    color: #1b1b1f;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Meu portfólio&lt;/h1&gt;
+&lt;p&gt;Projetos com HTML, CSS e JavaScript.&lt;/p&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Refatore o seu CSS: mova todas as cores, raios e espaçamentos para variáveis em <code>:root</code>, crie um tema escuro com <code>prefers-color-scheme</code> e adicione transições suaves nos links e botões.</p></div>
 </div></section>
@@ -7727,6 +7957,29 @@ app.listen(3000, () =&gt; console.log("API em http://localhost:3000"));</code></
 </details>
 </article>
 
+<div class="treino" id="javascript-treino">
+<h3>Prática com correção automática</h3>
+<p>Faça o botão Menu abrir e fechar o #menu: a cada clique, alterne o atributo hidden do menu e atualize o aria-expanded do botão para "true" ou "false".</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="javascript" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;var m=document.querySelector(\&quot;#menu\&quot;),b=document.querySelector(\&quot;.menu-btn\&quot;);return m.hidden&amp;&amp;b.getAttribute(\&quot;aria-expanded\&quot;)===\&quot;false\&quot;&quot;, &quot;m&quot;: &quot;Começa fechado, com aria-expanded=\&quot;false\&quot;&quot;}, {&quot;f&quot;: &quot;var m=document.querySelector(\&quot;#menu\&quot;),b=document.querySelector(\&quot;.menu-btn\&quot;);b.click();return !m.hidden&amp;&amp;b.getAttribute(\&quot;aria-expanded\&quot;)===\&quot;true\&quot;&quot;, &quot;m&quot;: &quot;Um clique abre o menu e muda aria-expanded para \&quot;true\&quot;&quot;}, {&quot;f&quot;: &quot;var m=document.querySelector(\&quot;#menu\&quot;),b=document.querySelector(\&quot;.menu-btn\&quot;),a0=m.hidden;b.click();var a1=m.hidden;b.click();return a1!==a0&amp;&amp;m.hidden===a0&amp;&amp;b.getAttribute(\&quot;aria-expanded\&quot;)===String(!m.hidden)&quot;, &quot;m&quot;: &quot;Outro clique fecha e volta para \&quot;false\&quot;&quot;}]" data-js>
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;button class="menu-btn" aria-expanded="false" aria-controls="menu"&gt;Menu&lt;/button&gt;
+&lt;nav id="menu" hidden&gt;
+  &lt;a href="#"&gt;Início&lt;/a&gt; &lt;a href="#"&gt;Projetos&lt;/a&gt; &lt;a href="#"&gt;Contato&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;script&gt;
+  const btn = document.querySelector(".menu-btn");
+  const menu = document.querySelector("#menu");
+
+  // Escreva aqui o que acontece no clique
+
+&lt;/script&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>No seu portfólio, crie um menu que abre e fecha num botão em telas pequenas, usando <code>aria-expanded</code> e <code>hidden</code>, e um botão que alterna o tema escuro.</p>
 <details><summary>Ver uma solução</summary>
@@ -9851,6 +10104,21 @@ for (let l = 1; l &lt;= altura; l++) {
 <p>Cada linha tem <code>2 * l - 1</code> asteriscos, e os espaços são o que sobra até a altura total. O método <code>repeat</code> repete um texto quantas vezes você pedir.</p>
 </details>
 </article>
+<div class="treino" id="logica-treino">
+<h3>Prática com correção automática</h3>
+<p>Com console.log, mostre os números de 1 a 30, trocando os múltiplos de 3 por Fizz, os de 5 por Buzz e os de 3 e 5 ao mesmo tempo por FizzBuzz.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="logica" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;return logs.length===30&quot;, &quot;m&quot;: &quot;Mostra exatamente 30 linhas&quot;}, {&quot;f&quot;: &quot;return logs[0]===\&quot;1\&quot;&amp;&amp;logs[1]===\&quot;2\&quot;&amp;&amp;logs[6]===\&quot;7\&quot;&quot;, &quot;m&quot;: &quot;Os números comuns aparecem como estão&quot;}, {&quot;f&quot;: &quot;return logs[2]===\&quot;Fizz\&quot;&amp;&amp;logs[4]===\&quot;Buzz\&quot;&amp;&amp;logs[8]===\&quot;Fizz\&quot;&amp;&amp;logs[9]===\&quot;Buzz\&quot;&quot;, &quot;m&quot;: &quot;3 e 9 viram Fizz; 5 e 10 viram Buzz&quot;}, {&quot;f&quot;: &quot;return logs[14]===\&quot;FizzBuzz\&quot;&amp;&amp;logs[29]===\&quot;FizzBuzz\&quot;&quot;, &quot;m&quot;: &quot;15 e 30 viram FizzBuzz&quot;}]" data-js>
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;script&gt;
+  // Escreva o FizzBuzz aqui
+
+&lt;/script&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Escreva um programa que mostre os números de 1 a 30, mas troque os múltiplos de 3 por “Fizz”, os de 5 por “Buzz” e os de 3 e 5 ao mesmo tempo por “FizzBuzz”. É um clássico de entrevistas.</p>
 <details><summary>Ver uma solução</summary>
@@ -11296,6 +11564,47 @@ document.querySelectorAll('.lab[data-lab]').forEach(lab=>{
  };
  ctl.forEach(c=>c.addEventListener('input',upd));upd();
 });
+</script>
+<script>
+/* prática com correção automática: roda o código num iframe isolado e confere cada item */
+(()=>{
+ const KEY='curso-html-css:treino';let feitos={};try{feitos=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+ const tr=window.T||(x=>x),esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/`([^`]+)`/g,'<code>$1</code>');
+ const BASE='<style>html{color-scheme:light}body{font:16px/1.5 system-ui,sans-serif;margin:16px;color:#111;background:#fff}</style>';
+ const PRE='<script>window.__logs=[];(function(){var o=console.log;console.log=function(){window.__logs.push([].map.call(arguments,function(x){if(typeof x==="string")return x;try{return JSON.stringify(x)}catch(e){return String(x)}}).join(" "));if(o)o.apply(console,arguments)}})()<\/script>';
+ const POS=(id,fs)=>'<script>(function(){var C='+JSON.stringify(fs)+';function run(){var logs=window.__logs||[];var r=C.map(function(f){try{return !!(new Function("logs",f))(logs)}catch(e){return false}});parent.postMessage({treino:'+JSON.stringify(id)+',r:r},"*")}if(document.readyState==="complete")setTimeout(run,80);else addEventListener("load",function(){setTimeout(run,80)})})()<\/script>';
+ document.querySelectorAll('.pg[data-treino]').forEach(pg=>{
+  const box=pg.closest('.treino'),ta=pg.querySelector('textarea'),lista=box.querySelector('.checks'),res=box.querySelector('.treino-res'),bar=pg.querySelector('.bar');
+  const id=pg.dataset.treino,checks=JSON.parse(pg.dataset.checks);
+  const vb=document.createElement('button');vb.type='button';vb.className='sm verif';vb.textContent=tr('Verificar');
+  bar.insertBefore(vb,bar.querySelector('button'));
+  const draw=r=>{lista.innerHTML=checks.map((c,i)=>'<li'+(r?' class="'+(r[i]?'ok':'no')+'"':'')+'>'+esc(tr(c.m))+'</li>').join('')};
+  draw(null);
+  if(feitos[id]){res.textContent=tr('Exercício concluído');res.className='treino-res ok'}
+  const rodar=(w,fs)=>new Promise(ok=>{
+   const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
+   fr.style.cssText='position:absolute;left:-10000px;top:0;width:'+w+'px;height:700px;border:0;visibility:hidden';
+   let t;const on=e=>{if(e.source===fr.contentWindow&&e.data&&e.data.treino===id)fim(e.data.r)};
+   const fim=v=>{window.removeEventListener('message',on);clearTimeout(t);fr.remove();ok(v)};
+   window.addEventListener('message',on);t=setTimeout(()=>fim(null),5000);
+   fr.srcdoc=BASE+PRE+ta.value+POS(id,fs);document.body.appendChild(fr);
+  });
+  vb.addEventListener('click',async()=>{
+   vb.disabled=true;vb.textContent=tr('Verificando…');
+   const larg=c=>c.w||+pg.dataset.w||800,r=checks.map(()=>false);
+   for(const w of [...new Set(checks.map(larg))]){
+    const idx=checks.map((c,i)=>larg(c)===w?i:-1).filter(i=>i>=0);
+    const out=await rodar(w,idx.map(i=>checks[i].f));
+    idx.forEach((i,k)=>{r[i]=!!(out&&out[k])});
+   }
+   draw(r);
+   const n=r.filter(Boolean).length;
+   if(n===checks.length){feitos[id]=1;try{localStorage.setItem(KEY,JSON.stringify(feitos))}catch(e){}res.textContent=tr('Tudo certo! Exercício concluído.');res.className='treino-res ok'}
+   else{res.textContent=tr('{0} de {1} itens certos. Ajuste o código e verifique de novo.',n,checks.length);res.className='treino-res no'}
+   vb.disabled=false;vb.textContent=tr('Verificar');
+  });
+ });
+})();
 </script>
 </body>
 </html>

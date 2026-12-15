@@ -155,6 +155,18 @@ table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:16px 0}
 .spec div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .spec i{display:block;height:24px;border-radius:6px;background:var(--mag);font-style:normal;color:#fff;font-size:13px;padding-left:8px;line-height:24px;white-space:nowrap}
 
+/* prática com correção automática */
+.treino{margin:24px 0 0;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);padding:clamp(20px,3vw,32px)}
+.treino>h3{margin-bottom:8px}
+.treino-dica{color:var(--soft);font-size:16px}
+.treino .checks{list-style:none;padding:0;margin:16px 0 8px;display:grid;gap:6px}
+.treino .checks li{position:relative;padding:8px 12px 8px 40px;border-radius:10px;background:var(--panel);font-size:16px;line-height:1.4}
+.treino .checks li::before{content:'';position:absolute;left:10px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;display:grid;place-items:center;font:700 12px/1 system-ui,sans-serif;color:#fff}
+.treino .checks li.ok{background:#e3f5ea}.treino .checks li.ok::before{content:'✓';background:var(--ok);border-color:var(--ok)}
+.treino .checks li.no{background:#fdecea}.treino .checks li.no::before{content:'✗';background:#b42318;border-color:#b42318}
+.treino-res{font-weight:700;margin:6px 0 0;min-height:1.5em}.treino-res.ok{color:var(--ok)}.treino-res.no{color:#b42318}
+.pg .bar .verif{background:var(--marca);color:#1b1b1f;border:2px solid #1b1b1f;font-weight:700}
+.pg .bar .verif:hover{background:#ffd61f}
 /* lab flex */
 /* laboratórios genéricos (grid, caixa, posição) */
 .lab-prev{min-height:200px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px}
@@ -1155,6 +1167,22 @@ body.locked > :not(#gate){display:none!important}
 <p>Confira se cada campo tem <code>label</code>, se os obrigatórios têm <code>required</code>, se a senha usa <code>type="password"</code> e se a ajuda está ligada pelo <code>id</code>. A solução é o exemplo acima, com os seus nomes.</p>
 </details>
 </article>
+<div class="treino" id="tabelas-forms-treino">
+<h3>Prática com correção automática</h3>
+<p>Crie um formulário de contato com nome, e-mail e mensagem. Cada campo precisa de um label ligado a ele, o e-mail deve usar type="email", a mensagem deve ser uma textarea e nome e e-mail são obrigatórios.</p>
+<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
+<div class="pg" data-treino="tabelas-forms" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;var f=[].filter.call(document.querySelectorAll(\&quot;input,textarea,select\&quot;),function(x){return x.type!==\&quot;submit\&quot;&amp;&amp;x.type!==\&quot;button\&quot;&amp;&amp;x.type!==\&quot;hidden\&quot;});return f.length&gt;=3&amp;&amp;f.every(function(x){return x.labels&amp;&amp;x.labels.length&gt;0})&quot;, &quot;m&quot;: &quot;Pelo menos 3 campos, todos com label ligado&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;input[type=email]\&quot;)&quot;, &quot;m&quot;: &quot;O e-mail usa type=\&quot;email\&quot;&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;textarea\&quot;)&quot;, &quot;m&quot;: &quot;A mensagem usa textarea&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;[required]\&quot;).length&gt;=2&amp;&amp;!!document.querySelector(\&quot;input[type=email][required]\&quot;)&quot;, &quot;m&quot;: &quot;Nome e e-mail com required&quot;}]">
+<textarea spellcheck="false" aria-label="Código do exercício">
+&lt;form&gt;
+  &lt;!-- Coloque os campos aqui --&gt;
+
+  &lt;button&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</textarea>
+</div>
+<ul class="checks"></ul>
+<p class="treino-res" role="status"></p>
+</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <ol><li>Na página de receita, transforme os ingredientes numa tabela com colunas “Ingrediente” e “Quantidade”.</li><li>Crie <code>contato.html</code> com um formulário de nome, e-mail, assunto (<code>select</code>) e mensagem, todos com <code>label</code> e os obrigatórios marcados com <code>required</code>.</li></ol></div>
 </div></section>
@@ -1840,6 +1868,47 @@ document.querySelectorAll('.lab[data-lab]').forEach(lab=>{
  };
  ctl.forEach(c=>c.addEventListener('input',upd));upd();
 });
+</script>
+<script>
+/* prática com correção automática: roda o código num iframe isolado e confere cada item */
+(()=>{
+ const KEY='curso-html-css:treino';let feitos={};try{feitos=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+ const tr=window.T||(x=>x),esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/`([^`]+)`/g,'<code>$1</code>');
+ const BASE='<style>html{color-scheme:light}body{font:16px/1.5 system-ui,sans-serif;margin:16px;color:#111;background:#fff}</style>';
+ const PRE='<script>window.__logs=[];(function(){var o=console.log;console.log=function(){window.__logs.push([].map.call(arguments,function(x){if(typeof x==="string")return x;try{return JSON.stringify(x)}catch(e){return String(x)}}).join(" "));if(o)o.apply(console,arguments)}})()<\/script>';
+ const POS=(id,fs)=>'<script>(function(){var C='+JSON.stringify(fs)+';function run(){var logs=window.__logs||[];var r=C.map(function(f){try{return !!(new Function("logs",f))(logs)}catch(e){return false}});parent.postMessage({treino:'+JSON.stringify(id)+',r:r},"*")}if(document.readyState==="complete")setTimeout(run,80);else addEventListener("load",function(){setTimeout(run,80)})})()<\/script>';
+ document.querySelectorAll('.pg[data-treino]').forEach(pg=>{
+  const box=pg.closest('.treino'),ta=pg.querySelector('textarea'),lista=box.querySelector('.checks'),res=box.querySelector('.treino-res'),bar=pg.querySelector('.bar');
+  const id=pg.dataset.treino,checks=JSON.parse(pg.dataset.checks);
+  const vb=document.createElement('button');vb.type='button';vb.className='sm verif';vb.textContent=tr('Verificar');
+  bar.insertBefore(vb,bar.querySelector('button'));
+  const draw=r=>{lista.innerHTML=checks.map((c,i)=>'<li'+(r?' class="'+(r[i]?'ok':'no')+'"':'')+'>'+esc(tr(c.m))+'</li>').join('')};
+  draw(null);
+  if(feitos[id]){res.textContent=tr('Exercício concluído');res.className='treino-res ok'}
+  const rodar=(w,fs)=>new Promise(ok=>{
+   const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
+   fr.style.cssText='position:absolute;left:-10000px;top:0;width:'+w+'px;height:700px;border:0;visibility:hidden';
+   let t;const on=e=>{if(e.source===fr.contentWindow&&e.data&&e.data.treino===id)fim(e.data.r)};
+   const fim=v=>{window.removeEventListener('message',on);clearTimeout(t);fr.remove();ok(v)};
+   window.addEventListener('message',on);t=setTimeout(()=>fim(null),5000);
+   fr.srcdoc=BASE+PRE+ta.value+POS(id,fs);document.body.appendChild(fr);
+  });
+  vb.addEventListener('click',async()=>{
+   vb.disabled=true;vb.textContent=tr('Verificando…');
+   const larg=c=>c.w||+pg.dataset.w||800,r=checks.map(()=>false);
+   for(const w of [...new Set(checks.map(larg))]){
+    const idx=checks.map((c,i)=>larg(c)===w?i:-1).filter(i=>i>=0);
+    const out=await rodar(w,idx.map(i=>checks[i].f));
+    idx.forEach((i,k)=>{r[i]=!!(out&&out[k])});
+   }
+   draw(r);
+   const n=r.filter(Boolean).length;
+   if(n===checks.length){feitos[id]=1;try{localStorage.setItem(KEY,JSON.stringify(feitos))}catch(e){}res.textContent=tr('Tudo certo! Exercício concluído.');res.className='treino-res ok'}
+   else{res.textContent=tr('{0} de {1} itens certos. Ajuste o código e verifique de novo.',n,checks.length);res.className='treino-res no'}
+   vb.disabled=false;vb.textContent=tr('Verificar');
+  });
+ });
+})();
 </script>
 <script>if(window.LANG&&LANG!=='pt'){const h=document.querySelector('#tabelas-forms .mh h2');if(h)document.title=h.textContent+T(": aulas e exercícios grátis")+' | Aprenda HTML'}</script>
 </body>
