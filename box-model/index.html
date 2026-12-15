@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Box model, tipografia e fundos: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Todo elemento é uma caixa. Entender a caixa é entender o espaçamento de qualquer layout. 17 aulas com editor de código ao vivo, quiz e exercícios, em…">
+<meta name="description" content="Todo elemento é uma caixa. Entender a caixa é entender o espaçamento de qualquer layout. 13 aulas com editor de código ao vivo, quiz e exercícios, em…">
 <link rel="canonical" href="https://aprendahtml.com.br/box-model/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/box-model/">
 <meta property="og:title" content="Box model, tipografia e fundos: aulas e exercícios grátis">
-<meta property="og:description" content="Todo elemento é uma caixa. Entender a caixa é entender o espaçamento de qualquer layout. 17 aulas com editor de código ao vivo, quiz e exercícios, em…">
+<meta property="og:description" content="Todo elemento é uma caixa. Entender a caixa é entender o espaçamento de qualquer layout. 13 aulas com editor de código ao vivo, quiz e exercícios, em…">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Box model, tipografia e fundos","description":"Todo elemento é uma caixa. Entender a caixa é entender o espaçamento de qualquer layout. 17 aulas com editor de código ao vivo, quiz e exercícios, em…","url":"https://aprendahtml.com.br/box-model/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Box model, tipografia e fundos","description":"Todo elemento é uma caixa. Entender a caixa é entender o espaçamento de qualquer layout. 13 aulas com editor de código ao vivo, quiz e exercícios, em…","url":"https://aprendahtml.com.br/box-model/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -702,6 +702,32 @@ body.locked > :not(#gate){display:none!important}
 <p>Atalhos: <code>margin: 10px</code> (todos), <code>10px 20px</code> (vertical, horizontal), <code>10px 20px 30px 40px</code> (topo, direita, base, esquerda, no sentido do relógio). Margens verticais entre blocos vizinhos se <strong>fundem</strong>: entre um <code>margin-bottom: 20px</code> e um <code>margin-top: 30px</code> sobra 30px, não 50px.</p>
 </article>
 
+<article class="les" id="m5-box-sizing">
+<h3>box-sizing: a largura que você espera</h3>
+<p>Por padrão, <code>width</code> define só o conteúdo, e o <code>padding</code> e a <code>border</code> são somados por fora. Um elemento de 300 px com 20 px de padding de cada lado vira, na prática, 340 px. Com <code>box-sizing: border-box</code>, o <code>width</code> passa a incluir padding e borda, e a conta fica previsível. Quase todo projeto começa com essa regra global.</p>
+<div class="cb"><pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}
+.caixa { width: 300px; padding: 20px; border: 1px solid #333; }   /* total: 300px */</code></pre></div>
+<h4>Desafio</h4>
+<p>Um botão tem <code>width: 200px</code>, <code>padding: 10px 30px</code> e <code>border: 2px solid</code>. Quantos pixels ele ocupa com o padrão e com <code>border-box</code>?</p>
+<details><summary>Ver uma solução</summary>
+<p>Com o padrão, a largura total é 200 + 60 (padding horizontal) + 4 (borda) = 264 px. Com <code>border-box</code>, continua em 200 px.</p>
+</details>
+</article>
+
+<article class="les" id="m5-margin-colapso">
+<h3>Margens que se fundem: margin collapse</h3>
+<p>Quando dois elementos vizinhos verticais têm margens, o navegador usa a maior delas, e não a soma. Esse comportamento é chamado de <em>margin collapse</em>, e pega muita gente de surpresa. Ele não acontece com elementos lado a lado, nem com <code>display: flex</code> e <code>grid</code> nos pais.</p>
+<div class="cb"><pre><code>p { margin: 20px 0; }
+/* entre dois parágrafos seguidos, o espaço é 20px, não 40px */</code></pre></div>
+<h4>Desafio</h4>
+<p>Um <code>h2</code> tem <code>margin-bottom: 30px</code> e o <code>p</code> logo abaixo tem <code>margin-top: 10px</code>. Qual é o espaço entre eles?</p>
+<details><summary>Ver uma solução</summary>
+<p>O espaço é 30 px, porque as margens se fundem e vale a maior delas.</p>
+</details>
+</article>
+
 <article class="les" id="a-display">
 <h3>Display: block, inline e companhia</h3>
 <ul>
@@ -712,6 +738,18 @@ body.locked > :not(#gate){display:none!important}
   <li><strong><code>flex</code></strong> e <strong><code>grid</code></strong>: os sistemas de layout dos módulos 7 e 8.</li>
 </ul>
 <p>Use <code>max-width</code> em vez de <code>width</code> sempre que puder: o elemento encolhe em telas pequenas. E <code>overflow</code> define o que acontece quando o conteúdo não cabe (<code>hidden</code>, <code>auto</code>).</p>
+</article>
+
+<article class="les" id="m5-display-visibilidade">
+<h3>display: none e visibility: hidden</h3>
+<p><code>display: none</code> remove o elemento do layout: ele não ocupa espaço e não é lido pelo leitor de tela. <code>visibility: hidden</code> esconde o elemento, mas ele continua ocupando espaço no layout. Escolha conforme o efeito que você quer: sumir de vez ou apenas ficar invisível.</p>
+<div class="cb"><pre><code>.oculto-total { display: none; }
+.invisivel { visibility: hidden; }   /* o espaço continua reservado */</code></pre></div>
+<h4>Desafio</h4>
+<p>Você quer que um aviso fique invisível, mas que a página não pule quando ele aparecer. Qual propriedade usar?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>visibility: hidden</code>, porque ele mantém o espaço reservado. Com <code>display: none</code>, o conteúdo ao redor pularia quando o aviso aparecesse.</p>
+</details>
 </article>
 
 <article class="les" id="a-tipo">
@@ -753,6 +791,56 @@ body.locked > :not(#gate){display:none!important}
 </ul>
 </article>
 
+<article class="les" id="m5-tipografia-espaco">
+<h3>Altura de linha e espaçamento de letras</h3>
+<p><code>line-height</code> controla o espaço entre as linhas de um parágrafo. Para texto corrido, valores entre 1,4 e 1,6 costumam facilitar a leitura. <code>letter-spacing</code> ajusta o espaço entre as letras, útil em títulos em caixa-alta. Use unidades sem medida, como <code>1.5</code>, para que o valor acompanhe o tamanho da fonte.</p>
+<div class="cb"><pre><code>p { font-size: 1rem; line-height: 1.6; }
+h1 { letter-spacing: 0.05em; text-transform: uppercase; }</code></pre></div>
+<h4>Desafio</h4>
+<p>Um parágrafo de 18 px deve ter altura de linha de 1,5. Qual é a altura de cada linha, em pixels?</p>
+<details><summary>Ver uma solução</summary>
+<p>18 × 1,5 = 27 px por linha.</p>
+</details>
+</article>
+
+<article class="les" id="a-fontes-local">
+<h3>Fontes próprias com @font-face</h3>
+<p>Além do Google Fonts, você pode hospedar as fontes junto com o site. Use o formato <strong>WOFF2</strong>, o mais compacto:</p>
+<div class="cb"><pre><code>@font-face {
+  font-family: "Minha Fonte";
+  src: url("../fonts/minha-fonte.woff2") format("woff2");
+  font-weight: 400 700;      /* fonte variável: todos os pesos num arquivo */
+  font-display: swap;        /* mostra o texto com a fonte reserva enquanto carrega */
+}
+
+body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
+<ul>
+  <li><strong>Fontes variáveis</strong> trazem todos os pesos num arquivo só: em vez de baixar 400, 600 e 700 separados, você baixa um e usa qualquer peso entre eles.</li>
+  <li><code>font-display: swap</code> evita a página ficar sem texto enquanto a fonte chega.</li>
+  <li>Para a fonte mais importante, adicione no <code>head</code>: <code>&lt;link rel="preload" href="fonts/minha-fonte.woff2" as="font" type="font/woff2" crossorigin&gt;</code>.</li>
+  <li>Confira a licença: muitas fontes gratuitas permitem uso na web, mas não todas.</li>
+</ul>
+<h4>Pilhas de fontes do sistema</h4>
+<p>Quer zero download? Use as fontes do próprio aparelho, que já são ótimas: <code>font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;</code></p>
+<span id="m5-font-display" class="alias" aria-hidden="true"></span>
+<h4>Carregamento de fontes: font-display</h4>
+<p>Enquanto a fonte própria não chega, o navegador pode mostrar o texto com outra fonte ou deixá-lo invisível. A propriedade <code>font-display</code>, dentro do <code>@font-face</code>, controla isso. <code>swap</code> mostra o texto logo com a fonte reserva e troca quando a fonte carregar, o que evita texto invisível.</p>
+<div class="cb"><pre><code>@font-face {
+  font-family: "Minha Fonte";
+  src: url("fontes/minha-fonte.woff2") format("woff2");
+  font-display: swap;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva o <code>@font-face</code> para uma fonte chamada "Lora" no arquivo <code>fontes/lora.woff2</code>, com <code>font-display: swap</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>@font-face {
+  font-family: "Lora";
+  src: url("fontes/lora.woff2") format("woff2");
+  font-display: swap;
+}</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="a-fundos">
 <h3>Fundos, bordas e sombras</h3>
 <div class="pg" data-title="Fundos e sombras">
@@ -783,56 +871,6 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>Para imagem de fundo: <code>background-image: url(img/fundo.jpg)</code> com <code>background-size: cover</code> e <code>background-position: center</code>. Há também <code>radial-gradient</code>, <code>outline</code> (borda que não ocupa espaço) e <code>opacity</code>.</p>
-</article>
-
-<article class="les" id="a-overflow">
-<h3>Overflow e textos longos</h3>
-<p>Quando o conteúdo é maior que a caixa, entra em cena o <code>overflow</code>. E textos longos, como URLs e nomes, precisam de cuidado para não estourar o layout no celular.</p>
-<div class="pg" data-title="Overflow e quebra de texto">
-<textarea spellcheck="false" aria-label="Código: overflow">
-<p class="cortado">Este título é longo demais para caber numa linha só do card</p>
-<p class="linhas">Este resumo pode ter várias linhas, mas mostramos só as duas primeiras e colocamos reticências no final para o card ficar do mesmo tamanho dos outros.</p>
-<p class="url">https://www.exemplo.com.br/uma-url-muito-comprida-que-nao-tem-espacos</p>
-<div class="caixa">Conteúdo com rolagem própria. Linha 2. Linha 3. Linha 4. Linha 5. Linha 6. Linha 7.</div>
-
-<style>
-  body { font-family: system-ui; width: 260px; }
-  p { border: 1px solid #ccd; padding: 8px; }
-  .cortado { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .linhas { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .url { overflow-wrap: anywhere; }
-  .caixa { height: 70px; overflow-y: auto; border: 1px solid #ccd; padding: 8px; }
-</style></textarea>
-</div>
-<table class="t stack">
-<thead><tr><th>Valor</th><th>Efeito</th></tr></thead>
-<tbody>
-<tr><td><code>visible</code></td><td>Padrão: o conteúdo vaza para fora</td></tr>
-<tr><td><code>hidden</code></td><td>Corta o que sobra</td></tr>
-<tr><td><code>auto</code></td><td>Barra de rolagem só quando precisa</td></tr>
-<tr><td><code>clip</code></td><td>Corta, sem criar área de rolagem</td></tr>
-</tbody></table>
-</article>
-
-<article class="les" id="a-fontes-local">
-<h3>Fontes próprias com @font-face</h3>
-<p>Além do Google Fonts, você pode hospedar as fontes junto com o site. Use o formato <strong>WOFF2</strong>, o mais compacto:</p>
-<div class="cb"><pre><code>@font-face {
-  font-family: "Minha Fonte";
-  src: url("../fonts/minha-fonte.woff2") format("woff2");
-  font-weight: 400 700;      /* fonte variável: todos os pesos num arquivo */
-  font-display: swap;        /* mostra o texto com a fonte reserva enquanto carrega */
-}
-
-body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
-<ul>
-  <li><strong>Fontes variáveis</strong> trazem todos os pesos num arquivo só: em vez de baixar 400, 600 e 700 separados, você baixa um e usa qualquer peso entre eles.</li>
-  <li><code>font-display: swap</code> evita a página ficar sem texto enquanto a fonte chega.</li>
-  <li>Para a fonte mais importante, adicione no <code>head</code>: <code>&lt;link rel="preload" href="fonts/minha-fonte.woff2" as="font" type="font/woff2" crossorigin&gt;</code>.</li>
-  <li>Confira a licença: muitas fontes gratuitas permitem uso na web, mas não todas.</li>
-</ul>
-<h4>Pilhas de fontes do sistema</h4>
-<p>Quer zero download? Use as fontes do próprio aparelho, que já são ótimas: <code>font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;</code></p>
 </article>
 
 <article class="les" id="a-sombras">
@@ -866,6 +904,69 @@ body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
 </style></textarea>
 </div>
 <p>Outros filtros: <code>blur()</code>, <code>brightness()</code>, <code>saturate()</code>, <code>sepia()</code>, <code>hue-rotate()</code> e <code>drop-shadow()</code>, que segue o formato de imagens PNG e SVG transparentes.</p>
+<span id="m5-sombras-camadas" class="alias" aria-hidden="true"></span>
+<h4>Sombras em camadas</h4>
+<p>Uma sombra única costuma parecer artificial. Com <code>box-shadow</code>, você pode empilhar várias sombras separadas por vírgula, cada uma com deslocamento, desfoque e cor diferentes. Sombras mais leves e mais próximas do elemento parecem mais naturais.</p>
+<div class="cb"><pre><code>.card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie uma sombra com duas camadas: uma pequena e forte, bem junto ao card, e outra grande e suave, mais afastada.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.card {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 12px 32px rgba(0, 0, 0, 0.1);
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-overflow">
+<h3>Overflow e textos longos</h3>
+<p>Quando o conteúdo é maior que a caixa, entra em cena o <code>overflow</code>. E textos longos, como URLs e nomes, precisam de cuidado para não estourar o layout no celular.</p>
+<div class="pg" data-title="Overflow e quebra de texto">
+<textarea spellcheck="false" aria-label="Código: overflow">
+<p class="cortado">Este título é longo demais para caber numa linha só do card</p>
+<p class="linhas">Este resumo pode ter várias linhas, mas mostramos só as duas primeiras e colocamos reticências no final para o card ficar do mesmo tamanho dos outros.</p>
+<p class="url">https://www.exemplo.com.br/uma-url-muito-comprida-que-nao-tem-espacos</p>
+<div class="caixa">Conteúdo com rolagem própria. Linha 2. Linha 3. Linha 4. Linha 5. Linha 6. Linha 7.</div>
+
+<style>
+  body { font-family: system-ui; width: 260px; }
+  p { border: 1px solid #ccd; padding: 8px; }
+  .cortado { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .linhas { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .url { overflow-wrap: anywhere; }
+  .caixa { height: 70px; overflow-y: auto; border: 1px solid #ccd; padding: 8px; }
+</style></textarea>
+</div>
+<table class="t stack">
+<thead><tr><th>Valor</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td><code>visible</code></td><td>Padrão: o conteúdo vaza para fora</td></tr>
+<tr><td><code>hidden</code></td><td>Corta o que sobra</td></tr>
+<tr><td><code>auto</code></td><td>Barra de rolagem só quando precisa</td></tr>
+<tr><td><code>clip</code></td><td>Corta, sem criar área de rolagem</td></tr>
+</tbody></table>
+<span id="m5-overflow-texto" class="alias" aria-hidden="true"></span>
+<h4>Cortando texto longo: text-overflow</h4>
+<p>Um título muito longo pode estourar a caixa. Com <code>overflow: hidden</code>, o excesso some. Com <code>white-space: nowrap</code> e <code>text-overflow: ellipsis</code>, o texto fica em uma linha e termina em reticências. A combinação só funciona com <code>overflow</code> diferente de <code>visible</code>.</p>
+<div class="cb"><pre><code>.titulo {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um nome de produto muito longo deve aparecer em uma linha e terminar com reticências quando não couber. Escreva a classe.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.nome-produto {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-imagens-css">
@@ -892,6 +993,23 @@ body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
     url("../img/praia.webp") center / cover;
   aspect-ratio: 16 / 9;
 }</code></pre></div>
+<span id="m5-aspect-ratio" class="alias" aria-hidden="true"></span>
+<h4>Proporção de imagens: aspect-ratio e object-fit</h4>
+<p><code>aspect-ratio</code> define a proporção de uma caixa, como 16/9, e evita que a página pule enquanto a imagem carrega. Dentro dela, <code>object-fit: cover</code> preenche a caixa cortando o excesso, e <code>contain</code> mostra a imagem inteira com espaço ao redor.</p>
+<div class="cb"><pre><code>.capa {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma miniatura quadrada de 150 px precisa cortar a imagem para preencher a caixa, sem deformar. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.miniatura {
+  width: 150px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-aprof-box">
@@ -939,132 +1057,6 @@ body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
   transform: translateY(-4px);
 }</code></pre></div>
 <p>Trocar <code>margin-top</code> mexeria no layout e empurraria os vizinhos. <code>transform</code> move o elemento só visualmente, por isso é a escolha certa para animações.</p>
-</details>
-</article>
-
-<article class="les" id="m5-box-sizing">
-<h3>box-sizing: a largura que você espera</h3>
-<p>Por padrão, <code>width</code> define só o conteúdo, e o <code>padding</code> e a <code>border</code> são somados por fora. Um elemento de 300 px com 20 px de padding de cada lado vira, na prática, 340 px. Com <code>box-sizing: border-box</code>, o <code>width</code> passa a incluir padding e borda, e a conta fica previsível. Quase todo projeto começa com essa regra global.</p>
-<div class="cb"><pre><code>*, *::before, *::after {
-  box-sizing: border-box;
-}
-.caixa { width: 300px; padding: 20px; border: 1px solid #333; }   /* total: 300px */</code></pre></div>
-<h4>Desafio</h4>
-<p>Um botão tem <code>width: 200px</code>, <code>padding: 10px 30px</code> e <code>border: 2px solid</code>. Quantos pixels ele ocupa com o padrão e com <code>border-box</code>?</p>
-<details><summary>Ver uma solução</summary>
-<p>Com o padrão, a largura total é 200 + 60 (padding horizontal) + 4 (borda) = 264 px. Com <code>border-box</code>, continua em 200 px.</p>
-</details>
-</article>
-
-<article class="les" id="m5-margin-colapso">
-<h3>Margens que se fundem: margin collapse</h3>
-<p>Quando dois elementos vizinhos verticais têm margens, o navegador usa a maior delas, e não a soma. Esse comportamento é chamado de <em>margin collapse</em>, e pega muita gente de surpresa. Ele não acontece com elementos lado a lado, nem com <code>display: flex</code> e <code>grid</code> nos pais.</p>
-<div class="cb"><pre><code>p { margin: 20px 0; }
-/* entre dois parágrafos seguidos, o espaço é 20px, não 40px */</code></pre></div>
-<h4>Desafio</h4>
-<p>Um <code>h2</code> tem <code>margin-bottom: 30px</code> e o <code>p</code> logo abaixo tem <code>margin-top: 10px</code>. Qual é o espaço entre eles?</p>
-<details><summary>Ver uma solução</summary>
-<p>O espaço é 30 px, porque as margens se fundem e vale a maior delas.</p>
-</details>
-</article>
-
-<article class="les" id="m5-display-visibilidade">
-<h3>display: none e visibility: hidden</h3>
-<p><code>display: none</code> remove o elemento do layout: ele não ocupa espaço e não é lido pelo leitor de tela. <code>visibility: hidden</code> esconde o elemento, mas ele continua ocupando espaço no layout. Escolha conforme o efeito que você quer: sumir de vez ou apenas ficar invisível.</p>
-<div class="cb"><pre><code>.oculto-total { display: none; }
-.invisivel { visibility: hidden; }   /* o espaço continua reservado */</code></pre></div>
-<h4>Desafio</h4>
-<p>Você quer que um aviso fique invisível, mas que a página não pule quando ele aparecer. Qual propriedade usar?</p>
-<details><summary>Ver uma solução</summary>
-<p><code>visibility: hidden</code>, porque ele mantém o espaço reservado. Com <code>display: none</code>, o conteúdo ao redor pularia quando o aviso aparecesse.</p>
-</details>
-</article>
-
-<article class="les" id="m5-tipografia-espaco">
-<h3>Altura de linha e espaçamento de letras</h3>
-<p><code>line-height</code> controla o espaço entre as linhas de um parágrafo. Para texto corrido, valores entre 1,4 e 1,6 costumam facilitar a leitura. <code>letter-spacing</code> ajusta o espaço entre as letras, útil em títulos em caixa-alta. Use unidades sem medida, como <code>1.5</code>, para que o valor acompanhe o tamanho da fonte.</p>
-<div class="cb"><pre><code>p { font-size: 1rem; line-height: 1.6; }
-h1 { letter-spacing: 0.05em; text-transform: uppercase; }</code></pre></div>
-<h4>Desafio</h4>
-<p>Um parágrafo de 18 px deve ter altura de linha de 1,5. Qual é a altura de cada linha, em pixels?</p>
-<details><summary>Ver uma solução</summary>
-<p>18 × 1,5 = 27 px por linha.</p>
-</details>
-</article>
-
-<article class="les" id="m5-sombras-camadas">
-<h3>Sombras em camadas</h3>
-<p>Uma sombra única costuma parecer artificial. Com <code>box-shadow</code>, você pode empilhar várias sombras separadas por vírgula, cada uma com deslocamento, desfoque e cor diferentes. Sombras mais leves e mais próximas do elemento parecem mais naturais.</p>
-<div class="cb"><pre><code>.card {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.12),
-    0 8px 24px rgba(0, 0, 0, 0.08);
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie uma sombra com duas camadas: uma pequena e forte, bem junto ao card, e outra grande e suave, mais afastada.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.card {
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.2),
-    0 12px 32px rgba(0, 0, 0, 0.1);
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m5-overflow-texto">
-<h3>Cortando texto longo: text-overflow</h3>
-<p>Um título muito longo pode estourar a caixa. Com <code>overflow: hidden</code>, o excesso some. Com <code>white-space: nowrap</code> e <code>text-overflow: ellipsis</code>, o texto fica em uma linha e termina em reticências. A combinação só funciona com <code>overflow</code> diferente de <code>visible</code>.</p>
-<div class="cb"><pre><code>.titulo {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Um nome de produto muito longo deve aparecer em uma linha e terminar com reticências quando não couber. Escreva a classe.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.nome-produto {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m5-font-display">
-<h3>Carregamento de fontes: font-display</h3>
-<p>Enquanto a fonte própria não chega, o navegador pode mostrar o texto com outra fonte ou deixá-lo invisível. A propriedade <code>font-display</code>, dentro do <code>@font-face</code>, controla isso. <code>swap</code> mostra o texto logo com a fonte reserva e troca quando a fonte carregar, o que evita texto invisível.</p>
-<div class="cb"><pre><code>@font-face {
-  font-family: "Minha Fonte";
-  src: url("fontes/minha-fonte.woff2") format("woff2");
-  font-display: swap;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva o <code>@font-face</code> para uma fonte chamada "Lora" no arquivo <code>fontes/lora.woff2</code>, com <code>font-display: swap</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>@font-face {
-  font-family: "Lora";
-  src: url("fontes/lora.woff2") format("woff2");
-  font-display: swap;
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m5-aspect-ratio">
-<h3>Proporção de imagens: aspect-ratio e object-fit</h3>
-<p><code>aspect-ratio</code> define a proporção de uma caixa, como 16/9, e evita que a página pule enquanto a imagem carrega. Dentro dela, <code>object-fit: cover</code> preenche a caixa cortando o excesso, e <code>contain</code> mostra a imagem inteira com espaço ao redor.</p>
-<div class="cb"><pre><code>.capa {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma miniatura quadrada de 150 px precisa cortar a imagem para preencher a caixa, sem deformar. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.miniatura {
-  width: 150px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}</code></pre></div>
 </details>
 </article>
 <div class="ex"><h3>Exercício do módulo</h3>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design responsivo: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta name="description" content="Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 14 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <link rel="canonical" href="https://aprendahtml.com.br/responsivo/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/responsivo/">
 <meta property="og:title" content="Design responsivo: aulas e exercícios grátis">
-<meta property="og:description" content="Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta property="og:description" content="Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 14 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Design responsivo","description":"Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/responsivo/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Design responsivo","description":"Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 14 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/responsivo/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -703,6 +703,22 @@ body.locked > :not(#gate){display:none!important}
 <p>Escolha os pontos de quebra (<em>breakpoints</em>) onde o <strong>seu</strong> layout quebra, não pelo tamanho de aparelhos. Valores comuns: <code>600px</code>, <code>900px</code> e <code>1200px</code>. Outras consultas úteis: <code>(prefers-color-scheme: dark)</code>, <code>(prefers-reduced-motion: reduce)</code>, <code>(hover: hover)</code>, <code>(orientation: landscape)</code>.</p>
 </article>
 
+<article class="les" id="m9-breakpoints">
+<h3>Escolhendo breakpoints pelo conteúdo</h3>
+<p>Muita gente escolhe os pontos de quebra pelos tamanhos de aparelhos conhecidos, como 768 px. Uma abordagem melhor é olhar para o conteúdo: aumente a janela até o layout quebrar e crie o <code>media query</code> ali. Assim, o site responde ao seu texto, e não a um modelo específico de celular.</p>
+<div class="cb"><pre><code>/* o card quebra quando fica estreito demais, não porque é um celular */
+@media (min-width: 540px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um card com título e texto fica apertado abaixo de 420 px de largura. Escreva o <code>media query</code> que muda a disposição acima desse ponto.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>@media (min-width: 420px) {
+  .card { display: flex; gap: 16px; }
+}</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="a-fluido">
 <h3>Tamanhos fluidos e imagens responsivas</h3>
 <p><code>clamp(mínimo, ideal, máximo)</code> cria tamanhos que crescem com a tela, mas dentro de limites. Muitas vezes substitui várias media queries:</p>
@@ -725,49 +741,18 @@ body.locked > :not(#gate){display:none!important}
 &lt;/picture&gt;</code></pre></div>
 </article>
 
-<article class="les" id="a-container">
-<h3>Container queries</h3>
-<p>Media queries olham para a janela. <strong>Container queries</strong> olham para o espaço onde o componente está. O mesmo card fica horizontal numa área larga e vertical numa coluna estreita, sem você precisar saber onde ele será usado. Funcionam em todos os navegadores modernos.</p>
-<div class="pg" data-title="Container query (redimensione a prévia)">
-<textarea spellcheck="false" aria-label="Código: container queries">
-<div class="slot">
-  <article class="card">
-    <div class="foto"></div>
-    <div><h3>Apartamento no centro</h3><p>2 quartos, varanda, perto do metrô.</p></div>
-  </article>
-</div>
-
-<style>
-  body { font-family: system-ui; }
-  .slot { container-type: inline-size; }
-  .card { display: grid; gap: 12px; border: 1px solid #ccd; border-radius: 12px; padding: 12px; }
-  .foto { background: linear-gradient(135deg, #0b1f4b, #e0115f); border-radius: 8px; aspect-ratio: 16/9; }
-  .card h3 { margin: 0; }
-
-  @container (min-width: 420px) {
-    .card { grid-template-columns: 160px 1fr; align-items: center; }
-  }
-</style></textarea>
-</div>
-</article>
-
-<article class="les" id="a-viewport-units">
-<h3>Unidades de viewport modernas</h3>
-<p><code>100vh</code> deveria ser a altura da tela, mas no celular a barra de endereço aparece e some, e o <code>100vh</code> fica maior que a área visível, cortando conteúdo. Por isso surgiram novas unidades:</p>
-<table class="t stack">
-<thead><tr><th>Unidade</th><th>Altura considerada</th><th>Use para</th></tr></thead>
-<tbody>
-<tr><td><code>svh</code></td><td>A menor (com as barras do navegador visíveis)</td><td>Garantir que tudo cabe na tela</td></tr>
-<tr><td><code>lvh</code></td><td>A maior (com as barras escondidas)</td><td>Fundos que nunca podem deixar buraco</td></tr>
-<tr><td><code>dvh</code></td><td>Dinâmica: muda conforme as barras aparecem</td><td>Seções de tela cheia</td></tr>
-<tr><td><code>vw</code>, <code>vi</code></td><td>Largura da janela</td><td>Tamanhos fluidos</td></tr>
-</tbody></table>
-<div class="cb"><pre><code>.capa {
-  min-height: 100vh;    /* reserva para navegadores antigos */
-  min-height: 100dvh;   /* navegadores modernos usam esta */
-}</code></pre></div>
-<p>Repetir a propriedade é uma técnica comum: o navegador que não entende a segunda linha fica com a primeira.</p>
-<div class="tip"><p>Cuidado com <code>100vw</code>: ele inclui a barra de rolagem no computador e pode causar rolagem horizontal. Para largura total, prefira <code>100%</code>.</p></div>
+<article class="les" id="m9-srcset">
+<h3>Imagens do tamanho certo: srcset e sizes</h3>
+<p>Um celular não precisa baixar a imagem de 2000 px que um monitor usa. Com <code>srcset</code>, você oferece várias larguras de uma mesma imagem, e o navegador escolhe a melhor. O <code>sizes</code> diz quanto espaço a imagem ocupa na tela, para que a escolha seja correta.</p>
+<div class="cb"><pre><code>&lt;img src="img/foto-800.jpg"
+     srcset="img/foto-400.jpg 400w, img/foto-800.jpg 800w, img/foto-1600.jpg 1600w"
+     sizes="(max-width: 600px) 100vw, 50vw"
+     alt="Praia de Ubatuba"&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma imagem ocupa a largura toda em telas até 600 px e metade da tela acima disso. Escreva o <code>sizes</code> correspondente.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>sizes="(max-width: 600px) 100vw, 50vw"</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-tipo-fluida">
@@ -798,6 +783,113 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>Sites como Utopia (utopia.fyi) geram essas escalas automaticamente. Use sempre <code>rem</code> junto com <code>vw</code> no <code>clamp</code>: só <code>vw</code> ignoraria o zoom do usuário.</p>
+</article>
+
+<article class="les" id="m9-clamp-espaco">
+<h3>Espaçamentos fluidos com clamp</h3>
+<p>Além do texto, espaçamentos também podem crescer com a tela. Com <code>clamp(mínimo, ideal, máximo)</code>, o padding do container aumenta aos poucos, sem precisar de um <code>media query</code> para cada tamanho.</p>
+<div class="cb"><pre><code>.container {
+  padding-inline: clamp(16px, 4vw, 48px);
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um contêiner deve ter padding lateral de no mínimo 12 px, que cresce com 5% da largura e para em 40 px. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.container {
+  padding-inline: clamp(12px, 5vw, 40px);
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-viewport-units">
+<h3>Unidades de viewport modernas</h3>
+<p><code>100vh</code> deveria ser a altura da tela, mas no celular a barra de endereço aparece e some, e o <code>100vh</code> fica maior que a área visível, cortando conteúdo. Por isso surgiram novas unidades:</p>
+<table class="t stack">
+<thead><tr><th>Unidade</th><th>Altura considerada</th><th>Use para</th></tr></thead>
+<tbody>
+<tr><td><code>svh</code></td><td>A menor (com as barras do navegador visíveis)</td><td>Garantir que tudo cabe na tela</td></tr>
+<tr><td><code>lvh</code></td><td>A maior (com as barras escondidas)</td><td>Fundos que nunca podem deixar buraco</td></tr>
+<tr><td><code>dvh</code></td><td>Dinâmica: muda conforme as barras aparecem</td><td>Seções de tela cheia</td></tr>
+<tr><td><code>vw</code>, <code>vi</code></td><td>Largura da janela</td><td>Tamanhos fluidos</td></tr>
+</tbody></table>
+<div class="cb"><pre><code>.capa {
+  min-height: 100vh;    /* reserva para navegadores antigos */
+  min-height: 100dvh;   /* navegadores modernos usam esta */
+}</code></pre></div>
+<p>Repetir a propriedade é uma técnica comum: o navegador que não entende a segunda linha fica com a primeira.</p>
+<div class="tip"><p>Cuidado com <code>100vw</code>: ele inclui a barra de rolagem no computador e pode causar rolagem horizontal. Para largura total, prefira <code>100%</code>.</p></div>
+<span id="m9-dvh" class="alias" aria-hidden="true"></span>
+<h4>Altura da tela no celular: dvh, svh e lvh</h4>
+<p>Em celulares, <code>100vh</code> pode ser maior que a tela visível, porque a barra do navegador sobe e desce ao rolar. As unidades <code>dvh</code> acompanham a altura real visível naquele momento. <code>svh</code> usa a menor altura possível, e <code>lvh</code>, a maior. Para uma seção de tela cheia, <code>dvh</code> é a escolha mais segura.</p>
+<div class="cb"><pre><code>.hero {
+  min-height: 100vh;   /* pode ser maior que a tela no celular */
+  min-height: 100dvh;  /* acompanha a altura visível */
+}</code></pre></div>
+<div class="tip"><p>Deixe o <code>100vh</code> antes do <code>100dvh</code>. Navegadores antigos entendem a primeira linha e ignoram a segunda.</p></div>
+<h4>Desafio</h4>
+<p>Uma capa deve ocupar a tela visível inteira no celular. Escreva a regra com o fallback.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.capa {
+  min-height: 100vh;
+  min-height: 100dvh;
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-container">
+<h3>Container queries</h3>
+<p>Media queries olham para a janela. <strong>Container queries</strong> olham para o espaço onde o componente está. O mesmo card fica horizontal numa área larga e vertical numa coluna estreita, sem você precisar saber onde ele será usado. Funcionam em todos os navegadores modernos.</p>
+<div class="pg" data-title="Container query (redimensione a prévia)">
+<textarea spellcheck="false" aria-label="Código: container queries">
+<div class="slot">
+  <article class="card">
+    <div class="foto"></div>
+    <div><h3>Apartamento no centro</h3><p>2 quartos, varanda, perto do metrô.</p></div>
+  </article>
+</div>
+
+<style>
+  body { font-family: system-ui; }
+  .slot { container-type: inline-size; }
+  .card { display: grid; gap: 12px; border: 1px solid #ccd; border-radius: 12px; padding: 12px; }
+  .foto { background: linear-gradient(135deg, #0b1f4b, #e0115f); border-radius: 8px; aspect-ratio: 16/9; }
+  .card h3 { margin: 0; }
+
+  @container (min-width: 420px) {
+    .card { grid-template-columns: 160px 1fr; align-items: center; }
+  }
+</style></textarea>
+</div>
+<span id="m9-container-nome" class="alias" aria-hidden="true"></span>
+<h4>Container queries com nome</h4>
+<p>Para usar container queries, o elemento pai precisa declarar <code>container-type</code>. Dar um <code>container-name</code> permite escolher de qual contêiner a regra depende, o que é útil quando há contêineres dentro de outros contêineres.</p>
+<div class="cb"><pre><code>.area { container-type: inline-size; container-name: cartoes; }
+@container cartoes (min-width: 500px) {
+  .card { display: flex; }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um contêiner chamado <code>sidebar</code> deve mudar a disposição dos itens quando tiver pelo menos 300 px. Escreva as duas regras.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.sidebar { container-type: inline-size; container-name: sidebar; }
+@container sidebar (min-width: 300px) {
+  .item { display: grid; grid-template-columns: 1fr 1fr; }
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m9-hover-pointer">
+<h3>Interface por tipo de dispositivo: hover e pointer</h3>
+<p>Um celular não tem mouse, e um notebook pode ter tela sensível ao toque. As media queries <code>hover</code> e <code>pointer</code> dizem o que o usuário pode fazer. Botões que dependem de passar o mouse devem aparecer sempre no toque. Alvos de toque devem ter pelo menos 44 px.</p>
+<div class="cb"><pre><code>@media (pointer: coarse) {
+  .botao { min-height: 44px; min-width: 44px; }
+}
+@media (hover: hover) {
+  .card:hover { box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um ícone de ajuda só aparece quando o mouse passa por cima. Como deixar esse ícone sempre visível em telas de toque?</p>
+<details><summary>Ver uma solução</summary>
+<p>Mostre o ícone por padrão e esconda-o apenas dentro de <code>@media (hover: hover)</code>, para que o toque não dependa do passar do mouse.</p>
+</details>
 </article>
 
 <article class="les" id="a-menu-resp">
@@ -836,6 +928,24 @@ body.locked > :not(#gate){display:none!important}
 <p>Para menus mais complexos (fechar ao clicar fora, animações), entra o JavaScript que você vê no módulo 12, sempre com <code>aria-expanded</code> no botão.</p>
 </article>
 
+<article class="les" id="m9-ocultar-leitor">
+<h3>Ocultar sem sumir da leitura</h3>
+<p>Se você usa <code>display: none</code> para esconder um menu no celular, ele some para todos, inclusive para o leitor de tela. Quando o conteúdo ainda precisa ser lido, mas não precisa aparecer visualmente, use uma classe que o tire da tela sem removê-lo da leitura.</p>
+<div class="cb"><pre><code>.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um ícone de busca em telas pequenas deve continuar anunciado como "Buscar" para o leitor de tela. Qual abordagem usar, <code>display: none</code> ou a classe acima?</p>
+<details><summary>Ver uma solução</summary>
+<p>A classe de leitura de tela, porque mantém o texto "Buscar" para quem usa leitor, enquanto o ícone fica visualmente escondido.</p>
+</details>
+</article>
+
 <article class="les" id="a-teste-resp">
 <h3>Testando e afinando a responsividade</h3>
 <h4>Checklist</h4>
@@ -856,6 +966,20 @@ body.locked > :not(#gate){display:none!important}
 
 /* Alvos de toque confortáveis */
 nav a { min-height: 44px; display: inline-flex; align-items: center; }</code></pre></div>
+</article>
+
+<article class="les" id="m9-zoom-200">
+<h3>Teste de zoom a 200%</h3>
+<p>As diretrizes de acessibilidade pedem que o conteúdo continue usando a largura da tela quando o zoom chega a 200%, sem rolagem horizontal. Isso acontece com layouts fluidos e textos em <code>rem</code>. Para testar, aumente o zoom do navegador para 200% e confira se nada some ou corta.</p>
+<div class="tip"><p>Um texto que some com o zoom geralmente tem altura fixa em <code>px</code>. Troque por <code>min-height</code>, que cresce com o conteúdo.</p></div>
+<h4>Desafio</h4>
+<p>Um botão tem <code>height: 40px</code> e o texto corta quando o zoom aumenta. Escreva a regra que corrige isso.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.botao {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+}</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-aprof-resp">
@@ -899,133 +1023,6 @@ p, li, a {
   min-width: 420px;   /* a tabela mantém a largura para caber as colunas */
 }</code></pre></div>
 <p>O <code>min-width</code> na tabela impede que as colunas se espremam, e o wrapper mostra a barra de rolagem no lugar da página inteira.</p>
-</details>
-</article>
-<article class="les" id="m9-breakpoints">
-<h3>Escolhendo breakpoints pelo conteúdo</h3>
-<p>Muita gente escolhe os pontos de quebra pelos tamanhos de aparelhos conhecidos, como 768 px. Uma abordagem melhor é olhar para o conteúdo: aumente a janela até o layout quebrar e crie o <code>media query</code> ali. Assim, o site responde ao seu texto, e não a um modelo específico de celular.</p>
-<div class="cb"><pre><code>/* o card quebra quando fica estreito demais, não porque é um celular */
-@media (min-width: 540px) {
-  .cards { grid-template-columns: 1fr 1fr; }
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Um card com título e texto fica apertado abaixo de 420 px de largura. Escreva o <code>media query</code> que muda a disposição acima desse ponto.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>@media (min-width: 420px) {
-  .card { display: flex; gap: 16px; }
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m9-srcset">
-<h3>Imagens do tamanho certo: srcset e sizes</h3>
-<p>Um celular não precisa baixar a imagem de 2000 px que um monitor usa. Com <code>srcset</code>, você oferece várias larguras de uma mesma imagem, e o navegador escolhe a melhor. O <code>sizes</code> diz quanto espaço a imagem ocupa na tela, para que a escolha seja correta.</p>
-<div class="cb"><pre><code>&lt;img src="img/foto-800.jpg"
-     srcset="img/foto-400.jpg 400w, img/foto-800.jpg 800w, img/foto-1600.jpg 1600w"
-     sizes="(max-width: 600px) 100vw, 50vw"
-     alt="Praia de Ubatuba"&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma imagem ocupa a largura toda em telas até 600 px e metade da tela acima disso. Escreva o <code>sizes</code> correspondente.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>sizes="(max-width: 600px) 100vw, 50vw"</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m9-dvh">
-<h3>Altura da tela no celular: dvh, svh e lvh</h3>
-<p>Em celulares, <code>100vh</code> pode ser maior que a tela visível, porque a barra do navegador sobe e desce ao rolar. As unidades <code>dvh</code> acompanham a altura real visível naquele momento. <code>svh</code> usa a menor altura possível, e <code>lvh</code>, a maior. Para uma seção de tela cheia, <code>dvh</code> é a escolha mais segura.</p>
-<div class="cb"><pre><code>.hero {
-  min-height: 100vh;   /* pode ser maior que a tela no celular */
-  min-height: 100dvh;  /* acompanha a altura visível */
-}</code></pre></div>
-<div class="tip"><p>Deixe o <code>100vh</code> antes do <code>100dvh</code>. Navegadores antigos entendem a primeira linha e ignoram a segunda.</p></div>
-<h4>Desafio</h4>
-<p>Uma capa deve ocupar a tela visível inteira no celular. Escreva a regra com o fallback.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.capa {
-  min-height: 100vh;
-  min-height: 100dvh;
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m9-hover-pointer">
-<h3>Interface por tipo de dispositivo: hover e pointer</h3>
-<p>Um celular não tem mouse, e um notebook pode ter tela sensível ao toque. As media queries <code>hover</code> e <code>pointer</code> dizem o que o usuário pode fazer. Botões que dependem de passar o mouse devem aparecer sempre no toque. Alvos de toque devem ter pelo menos 44 px.</p>
-<div class="cb"><pre><code>@media (pointer: coarse) {
-  .botao { min-height: 44px; min-width: 44px; }
-}
-@media (hover: hover) {
-  .card:hover { box-shadow: 0 8px 20px rgba(0,0,0,.15); }
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Um ícone de ajuda só aparece quando o mouse passa por cima. Como deixar esse ícone sempre visível em telas de toque?</p>
-<details><summary>Ver uma solução</summary>
-<p>Mostre o ícone por padrão e esconda-o apenas dentro de <code>@media (hover: hover)</code>, para que o toque não dependa do passar do mouse.</p>
-</details>
-</article>
-
-<article class="les" id="m9-container-nome">
-<h3>Container queries com nome</h3>
-<p>Para usar container queries, o elemento pai precisa declarar <code>container-type</code>. Dar um <code>container-name</code> permite escolher de qual contêiner a regra depende, o que é útil quando há contêineres dentro de outros contêineres.</p>
-<div class="cb"><pre><code>.area { container-type: inline-size; container-name: cartoes; }
-@container cartoes (min-width: 500px) {
-  .card { display: flex; }
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Um contêiner chamado <code>sidebar</code> deve mudar a disposição dos itens quando tiver pelo menos 300 px. Escreva as duas regras.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.sidebar { container-type: inline-size; container-name: sidebar; }
-@container sidebar (min-width: 300px) {
-  .item { display: grid; grid-template-columns: 1fr 1fr; }
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m9-clamp-espaco">
-<h3>Espaçamentos fluidos com clamp</h3>
-<p>Além do texto, espaçamentos também podem crescer com a tela. Com <code>clamp(mínimo, ideal, máximo)</code>, o padding do container aumenta aos poucos, sem precisar de um <code>media query</code> para cada tamanho.</p>
-<div class="cb"><pre><code>.container {
-  padding-inline: clamp(16px, 4vw, 48px);
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Um contêiner deve ter padding lateral de no mínimo 12 px, que cresce com 5% da largura e para em 40 px. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.container {
-  padding-inline: clamp(12px, 5vw, 40px);
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m9-ocultar-leitor">
-<h3>Ocultar sem sumir da leitura</h3>
-<p>Se você usa <code>display: none</code> para esconder um menu no celular, ele some para todos, inclusive para o leitor de tela. Quando o conteúdo ainda precisa ser lido, mas não precisa aparecer visualmente, use uma classe que o tire da tela sem removê-lo da leitura.</p>
-<div class="cb"><pre><code>.so-leitor {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Um ícone de busca em telas pequenas deve continuar anunciado como "Buscar" para o leitor de tela. Qual abordagem usar, <code>display: none</code> ou a classe acima?</p>
-<details><summary>Ver uma solução</summary>
-<p>A classe de leitura de tela, porque mantém o texto "Buscar" para quem usa leitor, enquanto o ícone fica visualmente escondido.</p>
-</details>
-</article>
-
-<article class="les" id="m9-zoom-200">
-<h3>Teste de zoom a 200%</h3>
-<p>As diretrizes de acessibilidade pedem que o conteúdo continue usando a largura da tela quando o zoom chega a 200%, sem rolagem horizontal. Isso acontece com layouts fluidos e textos em <code>rem</code>. Para testar, aumente o zoom do navegador para 200% e confira se nada some ou corta.</p>
-<div class="tip"><p>Um texto que some com o zoom geralmente tem altura fixa em <code>px</code>. Troque por <code>min-height</code>, que cresce com o conteúdo.</p></div>
-<h4>Desafio</h4>
-<p>Um botão tem <code>height: 40px</code> e o texto corta quando o zoom aumenta. Escreva a regra que corrige isso.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.botao {
-  min-height: 40px;
-  padding: 0.5rem 1rem;
-}</code></pre></div>
 </details>
 </article>
 

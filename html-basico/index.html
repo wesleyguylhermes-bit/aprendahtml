@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fundamentos do HTML: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 65 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta name="description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 63 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <link rel="canonical" href="https://aprendahtml.com.br/html-basico/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/html-basico/">
 <meta property="og:title" content="Fundamentos do HTML: aulas e exercícios grátis">
-<meta property="og:description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 65 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta property="og:description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 63 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Fundamentos do HTML","description":"Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 65 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/html-basico/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Fundamentos do HTML","description":"Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 63 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/html-basico/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -681,248 +681,6 @@ body.locked > :not(#gate){display:none!important}
 </ul>
 </article>
 
-<article class="les" id="a-textos">
-<h3>Títulos, parágrafos e ênfase</h3>
-<p>Existem seis níveis de título, de <code>h1</code> (o mais importante) a <code>h6</code>. Use <strong>um h1 por página</strong> e não pule níveis: depois de um <code>h2</code> vem um <code>h3</code>, não um <code>h5</code>. Escolha o título pelo significado, nunca pelo tamanho; o tamanho você muda com CSS.</p>
-<div class="pg" data-title="Títulos e textos">
-<textarea spellcheck="false" aria-label="Código: títulos e textos">
-<h1>Receita de bolo de cenoura</h1>
-<p>Um bolo <strong>fofinho</strong> com cobertura de chocolate,
-perfeito para o <em>café da tarde</em>.</p>
-
-<h2>Ingredientes</h2>
-<p>Separe tudo antes de começar.</p>
-
-<h2>Modo de preparo</h2>
-<h3>Massa</h3>
-<p>Bata no liquidificador.<br>Depois misture a farinha.</p>
-<hr>
-<p><small>Rende 12 fatias.</small> Use <mark>forno médio</mark>.</p></textarea>
-</div>
-<table class="t stack">
-<thead><tr><th>Tag</th><th>Significado</th></tr></thead>
-<tbody>
-<tr><td><code>&lt;p&gt;</code></td><td>Parágrafo</td></tr>
-<tr><td><code>&lt;strong&gt;</code></td><td>Importância forte (negrito)</td></tr>
-<tr><td><code>&lt;em&gt;</code></td><td>Ênfase na fala (itálico)</td></tr>
-<tr><td><code>&lt;br&gt;</code></td><td>Quebra de linha dentro de um texto, como em endereços e poemas</td></tr>
-<tr><td><code>&lt;hr&gt;</code></td><td>Mudança de assunto</td></tr>
-<tr><td><code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code></td><td>Destaque e letras miúdas</td></tr>
-</tbody></table>
-</article>
-
-<article class="les" id="a-listas">
-<h3>Listas</h3>
-<p><code>&lt;ul&gt;</code> é uma lista sem ordem (marcadores), <code>&lt;ol&gt;</code> é numerada e <code>&lt;dl&gt;</code> é de termos e definições. Cada item fica em um <code>&lt;li&gt;</code>, e listas podem ficar dentro de outras.</p>
-<div class="pg" data-title="Listas">
-<textarea spellcheck="false" aria-label="Código: listas">
-<h2>Ingredientes</h2>
-<ul>
-  <li>3 cenouras</li>
-  <li>4 ovos</li>
-  <li>Cobertura:
-    <ul>
-      <li>chocolate em pó</li>
-      <li>manteiga</li>
-    </ul>
-  </li>
-</ul>
-
-<h2>Preparo</h2>
-<ol>
-  <li>Bata cenoura, ovos e óleo.</li>
-  <li>Misture açúcar e farinha.</li>
-  <li>Asse por 40 minutos.</li>
-</ol>
-
-<dl>
-  <dt>Forno médio</dt>
-  <dd>Cerca de 180 °C.</dd>
-</dl></textarea>
-</div>
-</article>
-
-<article class="les" id="a-links">
-<h3>Links e imagens</h3>
-<p>O link é o que faz da web uma <em>teia</em>. O atributo <code>href</code> diz para onde ir:</p>
-<ul>
-  <li><strong>Endereço absoluto</strong>, para outro site: <code>href="https://developer.mozilla.org"</code>.</li>
-  <li><strong>Caminho relativo</strong>, para um arquivo seu: <code>href="sobre.html"</code>, <code>href="../index.html"</code> (uma pasta acima).</li>
-  <li><strong>Âncora</strong>, para um ponto da mesma página: <code>href="#contato"</code> leva ao elemento com <code>id="contato"</code>.</li>
-  <li><strong>E-mail e telefone:</strong> <code>href="mailto:oi@site.com"</code>, <code>href="tel:+5511999999999"</code>.</li>
-  <li><code>target="_blank"</code> abre em nova aba. Use com moderação.</li>
-</ul>
-<p>Imagens usam <code>&lt;img&gt;</code> com <code>src</code> (o arquivo) e <code>alt</code> (o texto alternativo, lido por leitores de tela e mostrado se a imagem falhar). Informe <code>width</code> e <code>height</code> para a página não “pular” enquanto carrega. Para uma imagem com legenda, use <code>&lt;figure&gt;</code> e <code>&lt;figcaption&gt;</code>.</p>
-<div class="pg" data-title="Links e imagens">
-<textarea spellcheck="false" aria-label="Código: links e imagens">
-<nav>
-  <a href="#receita">Ir para a receita</a> |
-  <a href="https://developer.mozilla.org/pt-BR/" target="_blank">Documentação MDN</a>
-</nav>
-
-<figure>
-  <img
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' fill='%23ffd27a'/%3E%3Ccircle cx='60' cy='44' r='26' fill='%23e8742a'/%3E%3C/svg%3E"
-    alt="Ilustração de um bolo laranja sobre fundo amarelo"
-    width="240" height="160">
-  <figcaption>Bolo de cenoura pronto.</figcaption>
-</figure>
-
-<h2 id="receita">Receita</h2>
-<p>Dúvidas? Escreva para
-  <a href="mailto:receitas@exemplo.com">receitas@exemplo.com</a>.</p></textarea>
-</div>
-<div class="tip"><p>Um bom <code>alt</code> descreve o que a imagem comunica, não “imagem de”. Se a imagem é só decorativa, use <code>alt=""</code> (vazio) para o leitor de tela pular.</p></div>
-</article>
-
-<article class="les" id="a-entidades">
-<h3>Caracteres especiais e entidades</h3>
-<p>Alguns caracteres têm significado no HTML. Para mostrar um <code>&lt;</code> como texto, sem o navegador achar que é uma tag, use uma <strong>entidade</strong>:</p>
-<table class="t stack">
-<thead><tr><th>Entidade</th><th>Resultado</th><th>Uso</th></tr></thead>
-<tbody>
-<tr><td><code>&amp;lt;</code> e <code>&amp;gt;</code></td><td>&lt; e &gt;</td><td>Mostrar código HTML como texto</td></tr>
-<tr><td><code>&amp;amp;</code></td><td>&amp;</td><td>O “e comercial”</td></tr>
-<tr><td><code>&amp;nbsp;</code></td><td>espaço que não quebra</td><td>Manter juntos “R$ 10” ou “10 kg”</td></tr>
-<tr><td><code>&amp;copy;</code></td><td>©</td><td>Direitos autorais</td></tr>
-<tr><td><code>&amp;quot;</code></td><td>"</td><td>Aspas dentro de atributos</td></tr>
-</tbody></table>
-<p>Com <code>&lt;meta charset="UTF-8"&gt;</code>, acentos, ç e emojis podem ser digitados direto no texto. Só os caracteres especiais do HTML precisam de entidade.</p>
-<div class="pg" data-title="Entidades">
-<textarea spellcheck="false" aria-label="Código: entidades">
-<p>Para criar um parágrafo, use &amp;lt;p&amp;gt;.</p>
-<p>Preço: R$&amp;nbsp;49,90</p>
-<p>Arroz &amp;amp; feijão</p>
-<p>&amp;copy; 2026 Minha Empresa</p>
-<p>Ação, coração e café ☕ funcionam direto com UTF-8.</p></textarea>
-</div>
-</article>
-
-<article class="les" id="a-formatos">
-<h3>Formatos de imagem e SVG</h3>
-<table class="t stack">
-<thead><tr><th>Formato</th><th>Melhor para</th></tr></thead>
-<tbody>
-<tr><td>JPG</td><td>Fotos. Arquivos pequenos, sem transparência</td></tr>
-<tr><td>PNG</td><td>Imagens com transparência e prints de tela</td></tr>
-<tr><td>WebP</td><td>Substitui JPG e PNG com arquivos bem menores. Use como padrão</td></tr>
-<tr><td>AVIF</td><td>Ainda menor que WebP, para fotos</td></tr>
-<tr><td>SVG</td><td>Ícones, logotipos e ilustrações. É vetor: fica nítido em qualquer tamanho</td></tr>
-<tr><td>GIF</td><td>Animações simples (prefira vídeo curto, que é bem mais leve)</td></tr>
-</tbody></table>
-<p>SVG é código, então você pode escrevê-lo direto no HTML e mudar as cores com CSS:</p>
-<div class="pg" data-title="SVG no HTML">
-<textarea spellcheck="false" aria-label="Código: SVG">
-<svg width="160" height="160" viewBox="0 0 100 100" role="img" aria-label="Sol sorridente">
-  <circle cx="50" cy="50" r="30" class="sol"/>
-  <circle cx="40" cy="45" r="4" fill="#0b1f4b"/>
-  <circle cx="60" cy="45" r="4" fill="#0b1f4b"/>
-  <path d="M38 60 Q50 72 62 60" stroke="#0b1f4b" stroke-width="4" fill="none" stroke-linecap="round"/>
-</svg>
-
-<style>
-  .sol { fill: #ffc94a; transition: fill .3s; }
-  svg:hover .sol { fill: #e0115f; }
-</style></textarea>
-</div>
-<div class="tip"><p>Ferramentas como Squoosh (squoosh.app) convertem e comprimem imagens no navegador. Uma foto de 3 MB do celular costuma cair para menos de 200 KB em WebP sem perda visível.</p></div>
-</article>
-
-<article class="les" id="a-midia">
-<h3>Áudio, vídeo e conteúdo incorporado</h3>
-<p>Vídeo e áudio são nativos no HTML. O atributo <code>controls</code> mostra os botões de play, volume e tela cheia:</p>
-<div class="cb"><pre><code>&lt;video controls width="640" poster="capa.jpg" preload="metadata"&gt;
-  &lt;source src="aula.webm" type="video/webm"&gt;
-  &lt;source src="aula.mp4" type="video/mp4"&gt;
-  &lt;track kind="captions" src="legenda.vtt" srclang="pt-BR" label="Português"&gt;
-  Seu navegador não suporta vídeo.
-&lt;/video&gt;
-
-&lt;audio controls src="podcast.mp3"&gt;&lt;/audio&gt;</code></pre></div>
-<ul>
-  <li><code>poster</code>: imagem mostrada antes do play.</li>
-  <li>Vários <code>source</code>: o navegador usa o primeiro formato que suportar.</li>
-  <li><code>track</code>: legendas, essenciais para acessibilidade.</li>
-  <li><code>autoplay</code> só funciona junto com <code>muted</code>, e deve ser evitado.</li>
-</ul>
-<h4>Incorporando com iframe</h4>
-<p>Vídeos do YouTube, mapas e formulários de outros sites entram com <code>&lt;iframe&gt;</code>. Dê sempre um <code>title</code> e use <code>loading="lazy"</code>:</p>
-<div class="cb"><pre><code>&lt;iframe src="https://www.youtube.com/embed/ID_DO_VIDEO"
-        title="Aula de HTML: introdução"
-        width="560" height="315" loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</code></pre></div>
-</article>
-
-<article class="les" id="a-atributos">
-<h3>Atributos globais e elementos interativos nativos</h3>
-<p>Alguns atributos funcionam em qualquer elemento:</p>
-<ul>
-  <li><code>id</code> e <code>class</code>: identificação e estilo.</li>
-  <li><code>title</code>: dica ao passar o mouse (não confie nele para informação importante).</li>
-  <li><code>lang</code>: idioma de um trecho, como uma citação em inglês.</li>
-  <li><code>hidden</code>: esconde o elemento.</li>
-  <li><code>data-*</code>: dados seus, para o CSS ou o JavaScript ler, como <code>data-preco="49.90"</code>.</li>
-  <li><code>tabindex</code>: controla o foco pelo teclado (use <code>0</code> ou <code>-1</code>, nunca números maiores).</li>
-</ul>
-<p>E o HTML tem componentes prontos, sem JavaScript: <code>&lt;details&gt;</code> abre e fecha conteúdo, e <code>&lt;progress&gt;</code> e <code>&lt;meter&gt;</code> mostram medidas.</p>
-<div class="pg" data-title="details, progress e meter">
-<textarea spellcheck="false" aria-label="Código: elementos interativos">
-<details>
-  <summary>Qual o prazo de entrega?</summary>
-  <p>De 3 a 7 dias úteis para todo o Brasil.</p>
-</details>
-<details open>
-  <summary>Posso trocar o produto?</summary>
-  <p>Sim, em até 30 dias.</p>
-</details>
-
-<p>Download: <progress value="70" max="100">70%</progress></p>
-<p>Armazenamento: <meter value="0.85" low="0.5" high="0.8" max="1">85%</meter></p>
-<p lang="en">This sentence is in English.</p>
-
-<style>
-  details { border: 1px solid #ccd; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
-  summary { cursor: pointer; font-weight: bold; }
-</style></textarea>
-</div>
-</article>
-
-<article class="les" id="a-aprof-html">
-<h3>Escrevendo HTML limpo</h3>
-<p>Código que funciona não basta: ele também precisa ser fácil de ler e de manter. Três hábitos fazem diferença já nos primeiros projetos.</p>
-<ul>
-<li><strong>Indentação consistente:</strong> cada filho fica um nível à frente do pai, o que mostra a estrutura de relance.</li>
-<li><strong>Comentários úteis:</strong> <code>&lt;!-- Menu principal --&gt;</code> explica por que algo existe. Não comente o óbvio.</li>
-<li><strong>Atributos em ordem:</strong> <code>class</code> e <code>id</code> primeiro, depois os específicos, como <code>href</code>, <code>src</code> e <code>alt</code>.</li>
-</ul>
-<div class="cb"><pre><code>&lt;!-- Lista de receitas da semana --&gt;
-&lt;section class="receitas"&gt;
-  &lt;h2&gt;Receitas da semana&lt;/h2&gt;
-  &lt;ul&gt;
-    &lt;li&gt;
-      &lt;a href="receitas/pao-de-queijo.html"&gt;Pão de queijo&lt;/a&gt;
-    &lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/section&gt;</code></pre></div>
-<p>Depois de escrever uma página, passe o código pelo <a href="https://validator.w3.org/">validador do W3C</a>. Ele aponta tags esquecidas, elementos aninhados de forma errada e atributos inválidos, muitas vezes antes de virarem bugs visuais.</p>
-<h4>Quando usar div e span</h4>
-<p><code>div</code> é um bloco genérico que ocupa a linha inteira; <code>span</code> é genérico e fica dentro do texto. Nenhum dos dois tem significado. Se existir uma tag semântica adequada, como <code>section</code>, <code>article</code> ou <code>strong</code>, use-a, e reserve <code>div</code> e <code>span</code> para o que sobrar.</p>
-<div class="tip"><p>Um bom teste: se você tirasse o CSS da página, a estrutura ainda faria sentido? Se sim, o HTML está bem escrito.</p></div>
-<h4>Desafio</h4>
-<p>Pegue o seu <code>index.html</code>, indente tudo corretamente, adicione um comentário em cada seção principal e valide a página no W3C até não sobrar erro.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;!-- Cabeçalho do site --&gt;
-&lt;header&gt;
-  &lt;h1&gt;Meu site&lt;/h1&gt;
-&lt;/header&gt;
-
-&lt;!-- Conteúdo principal --&gt;
-&lt;main&gt;
-  &lt;p&gt;Bem-vindo!&lt;/p&gt;
-&lt;/main&gt;</code></pre></div>
-<p>O essencial é a ordem e a indentação. Quando o validador reclamar de algo, a mensagem indica a linha exata do problema.</p>
-</details>
-</article>
-
 <article class="les" id="m1-estrutura">
 <h3>Estrutura mínima de uma página</h3>
 <p>Todo arquivo HTML tem o mesmo esqueleto. Cada parte tem um papel: a declaração <code>!DOCTYPE</code> avisa o navegador que é HTML5, <code>head</code> guarda informações sobre a página e <code>body</code> guarda o que aparece na tela.</p>
@@ -988,6 +746,36 @@ perfeito para o <em>café da tarde</em>.</p>
 </details>
 </article>
 
+<article class="les" id="a-textos">
+<h3>Títulos, parágrafos e ênfase</h3>
+<p>Existem seis níveis de título, de <code>h1</code> (o mais importante) a <code>h6</code>. Use <strong>um h1 por página</strong> e não pule níveis: depois de um <code>h2</code> vem um <code>h3</code>, não um <code>h5</code>. Escolha o título pelo significado, nunca pelo tamanho; o tamanho você muda com CSS.</p>
+<div class="pg" data-title="Títulos e textos">
+<textarea spellcheck="false" aria-label="Código: títulos e textos">
+<h1>Receita de bolo de cenoura</h1>
+<p>Um bolo <strong>fofinho</strong> com cobertura de chocolate,
+perfeito para o <em>café da tarde</em>.</p>
+
+<h2>Ingredientes</h2>
+<p>Separe tudo antes de começar.</p>
+
+<h2>Modo de preparo</h2>
+<h3>Massa</h3>
+<p>Bata no liquidificador.<br>Depois misture a farinha.</p>
+<hr>
+<p><small>Rende 12 fatias.</small> Use <mark>forno médio</mark>.</p></textarea>
+</div>
+<table class="t stack">
+<thead><tr><th>Tag</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;p&gt;</code></td><td>Parágrafo</td></tr>
+<tr><td><code>&lt;strong&gt;</code></td><td>Importância forte (negrito)</td></tr>
+<tr><td><code>&lt;em&gt;</code></td><td>Ênfase na fala (itálico)</td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td>Quebra de linha dentro de um texto, como em endereços e poemas</td></tr>
+<tr><td><code>&lt;hr&gt;</code></td><td>Mudança de assunto</td></tr>
+<tr><td><code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code></td><td>Destaque e letras miúdas</td></tr>
+</tbody></table>
+</article>
+
 <article class="les" id="m1-bloco-linha">
 <h3>Elementos de bloco e de linha</h3>
 <p>Os elementos se dividem em dois grupos. Os de <strong>bloco</strong>, como <code>p</code>, <code>div</code> e <code>h1</code>, ocupam a linha inteira e empilham um embaixo do outro. Os de <strong>linha</strong>, como <code>a</code>, <code>strong</code> e <code>span</code>, ficam lado a lado dentro do texto.</p>
@@ -998,24 +786,6 @@ perfeito para o <em>café da tarde</em>.</p>
 <p>Escreva três palavras em <code>span</code> dentro de um único <code>p</code>. Elas devem aparecer na mesma linha.</p>
 <details><summary>Ver uma solução</summary>
 <div class="cb"><pre><code>&lt;p&gt;&lt;span&gt;Pão&lt;/span&gt; &lt;span&gt;de&lt;/span&gt; &lt;span&gt;queijo&lt;/span&gt;&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-id-class">
-<h3>id e class</h3>
-<p>O atributo <code>class</code> marca um grupo de elementos que deve receber o mesmo estilo; pode aparecer várias vezes na página. O <code>id</code> identifica um elemento único, e cada <code>id</code> deve existir só uma vez. Os dois serão usados no CSS e no JavaScript.</p>
-<div class="cb"><pre><code>&lt;p class="destaque"&gt;Promoção de hoje&lt;/p&gt;
-&lt;p class="destaque"&gt;Frete grátis&lt;/p&gt;
-&lt;section id="contato"&gt;...&lt;/section&gt;</code></pre></div>
-<p>Use <code>class</code> por padrão. Reserve o <code>id</code> para um elemento que você quer localizar de forma única, como uma seção de destino de um link.</p>
-<h4>Desafio</h4>
-<p>Crie dois parágrafos com a classe <code>aviso</code> e um <code>section</code> com o id <code>sobre</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p class="aviso"&gt;Loja fechada amanhã.&lt;/p&gt;
-&lt;p class="aviso"&gt;Voltamos na segunda.&lt;/p&gt;
-&lt;section id="sobre"&gt;
-  &lt;h2&gt;Sobre a loja&lt;/h2&gt;
-&lt;/section&gt;</code></pre></div>
 </details>
 </article>
 
@@ -1034,6 +804,51 @@ Bela Vista - São Paulo/SP&lt;/p&gt;
 Bela Vista&lt;br&gt;
 São Paulo - SP&lt;/p&gt;
 &lt;hr&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-destaque">
+<h3>Destaques: mark, small, sub e sup</h3>
+<p><code>mark</code> destaca um trecho como se fosse marca-texto. <code>small</code> marca texto secundário, como direitos autorais. <code>sub</code> e <code>sup</code> escrevem índice e expoente, como H<sub>2</sub>O e m<sup>2</sup>.</p>
+<div class="cb"><pre><code>&lt;p&gt;Resultado: &lt;mark&gt;aprovado&lt;/mark&gt;.&lt;/p&gt;
+&lt;p&gt;Fórmula da água: H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
+&lt;p&gt;Área: 12 m&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;
+&lt;small&gt;© 2026 Minha loja&lt;/small&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva a fórmula química do gás carbônico (CO₂) com <code>sub</code> e destaque a palavra "importante" com <code>mark</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p&gt;O CO&lt;sub&gt;2&lt;/sub&gt; é um gás &lt;mark&gt;importante&lt;/mark&gt; para o planeta.&lt;/p&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-citacoes">
+<h3>Citações</h3>
+<p><code>blockquote</code> marca um trecho longo citado de outra fonte. <code>q</code> marca uma citação curta dentro do texto, e o navegador coloca aspas sozinho. <code>cite</code> indica o título ou o autor da obra citada.</p>
+<div class="cb"><pre><code>&lt;blockquote cite="https://exemplo.com/livro"&gt;
+  &lt;p&gt;Aprender é um ato de paciência.&lt;/p&gt;
+  &lt;footer&gt;— &lt;cite&gt;Um livro qualquer&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Como dizia o autor, &lt;q&gt;a prática leva à perfeição&lt;/q&gt;.&lt;/p&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva uma citação de um professor seu dentro de um <code>blockquote</code> com <code>footer</code> e <code>cite</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;blockquote&gt;
+  &lt;p&gt;Errar faz parte do aprendizado.&lt;/p&gt;
+  &lt;footer&gt;— &lt;cite&gt;Professor Carlos&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-abbr-time">
+<h3>Abreviações e datas</h3>
+<p>A tag <code>abbr</code> marca uma sigla, e o <code>title</code> mostra o significado quando o usuário passa o mouse. A tag <code>time</code> marca uma data ou hora em um formato que o computador entende.</p>
+<div class="cb"><pre><code>&lt;p&gt;A &lt;abbr title="Organização Mundial da Saúde"&gt;OMS&lt;/abbr&gt; publicou o aviso.&lt;/p&gt;
+&lt;p&gt;Evento em &lt;time datetime="2026-12-20"&gt;20 de dezembro&lt;/time&gt;.&lt;/p&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva uma frase com a sigla <code>HTML</code> explicada e uma data marcada com <code>time</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p&gt;O &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt; é a base da web.&lt;/p&gt;
+&lt;p&gt;Entrega em &lt;time datetime="2027-01-15"&gt;15 de janeiro&lt;/time&gt;.&lt;/p&gt;</code></pre></div>
 </details>
 </article>
 
@@ -1060,45 +875,58 @@ Pão        R$ 1,50
 </details>
 </article>
 
-<article class="les" id="m1-citacoes">
-<h3>Citações</h3>
-<p><code>blockquote</code> marca um trecho longo citado de outra fonte. <code>q</code> marca uma citação curta dentro do texto, e o navegador coloca aspas sozinho. <code>cite</code> indica o título ou o autor da obra citada.</p>
-<div class="cb"><pre><code>&lt;blockquote cite="https://exemplo.com/livro"&gt;
-  &lt;p&gt;Aprender é um ato de paciência.&lt;/p&gt;
-  &lt;footer&gt;— &lt;cite&gt;Um livro qualquer&lt;/cite&gt;&lt;/footer&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Como dizia o autor, &lt;q&gt;a prática leva à perfeição&lt;/q&gt;.&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma citação de um professor seu dentro de um <code>blockquote</code> com <code>footer</code> e <code>cite</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;blockquote&gt;
-  &lt;p&gt;Errar faz parte do aprendizado.&lt;/p&gt;
-  &lt;footer&gt;— &lt;cite&gt;Professor Carlos&lt;/cite&gt;&lt;/footer&gt;
-&lt;/blockquote&gt;</code></pre></div>
-</details>
+<article class="les" id="a-entidades">
+<h3>Caracteres especiais e entidades</h3>
+<p>Alguns caracteres têm significado no HTML. Para mostrar um <code>&lt;</code> como texto, sem o navegador achar que é uma tag, use uma <strong>entidade</strong>:</p>
+<table class="t stack">
+<thead><tr><th>Entidade</th><th>Resultado</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;lt;</code> e <code>&amp;gt;</code></td><td>&lt; e &gt;</td><td>Mostrar código HTML como texto</td></tr>
+<tr><td><code>&amp;amp;</code></td><td>&amp;</td><td>O “e comercial”</td></tr>
+<tr><td><code>&amp;nbsp;</code></td><td>espaço que não quebra</td><td>Manter juntos “R$ 10” ou “10 kg”</td></tr>
+<tr><td><code>&amp;copy;</code></td><td>©</td><td>Direitos autorais</td></tr>
+<tr><td><code>&amp;quot;</code></td><td>"</td><td>Aspas dentro de atributos</td></tr>
+</tbody></table>
+<p>Com <code>&lt;meta charset="UTF-8"&gt;</code>, acentos, ç e emojis podem ser digitados direto no texto. Só os caracteres especiais do HTML precisam de entidade.</p>
+<div class="pg" data-title="Entidades">
+<textarea spellcheck="false" aria-label="Código: entidades">
+<p>Para criar um parágrafo, use &amp;lt;p&amp;gt;.</p>
+<p>Preço: R$&amp;nbsp;49,90</p>
+<p>Arroz &amp;amp; feijão</p>
+<p>&amp;copy; 2026 Minha Empresa</p>
+<p>Ação, coração e café ☕ funcionam direto com UTF-8.</p></textarea>
+</div>
 </article>
 
-<article class="les" id="m1-dl">
-<h3>Listas de definição</h3>
-<p>Quando você tem pares de termo e explicação, como um glossário, use <code>dl</code>. Cada termo vai em um <code>dt</code> e cada explicação em um <code>dd</code>.</p>
-<div class="cb"><pre><code>&lt;dl&gt;
-  &lt;dt&gt;HTML&lt;/dt&gt;
-  &lt;dd&gt;Linguagem que dá estrutura às páginas.&lt;/dd&gt;
-  &lt;dt&gt;CSS&lt;/dt&gt;
-  &lt;dd&gt;Linguagem que define a aparência.&lt;/dd&gt;
-&lt;/dl&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um glossário com três termos de informática que você já conhece.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;dl&gt;
-  &lt;dt&gt;Navegador&lt;/dt&gt;
-  &lt;dd&gt;Programa que abre páginas da internet.&lt;/dd&gt;
-  &lt;dt&gt;Link&lt;/dt&gt;
-  &lt;dd&gt;Elemento que leva a outra página ou arquivo.&lt;/dd&gt;
-  &lt;dt&gt;Site&lt;/dt&gt;
-  &lt;dd&gt;Conjunto de páginas ligadas entre si.&lt;/dd&gt;
-&lt;/dl&gt;</code></pre></div>
-</details>
+<article class="les" id="a-listas">
+<h3>Listas</h3>
+<p><code>&lt;ul&gt;</code> é uma lista sem ordem (marcadores), <code>&lt;ol&gt;</code> é numerada e <code>&lt;dl&gt;</code> é de termos e definições. Cada item fica em um <code>&lt;li&gt;</code>, e listas podem ficar dentro de outras.</p>
+<div class="pg" data-title="Listas">
+<textarea spellcheck="false" aria-label="Código: listas">
+<h2>Ingredientes</h2>
+<ul>
+  <li>3 cenouras</li>
+  <li>4 ovos</li>
+  <li>Cobertura:
+    <ul>
+      <li>chocolate em pó</li>
+      <li>manteiga</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>Preparo</h2>
+<ol>
+  <li>Bata cenoura, ovos e óleo.</li>
+  <li>Misture açúcar e farinha.</li>
+  <li>Asse por 40 minutos.</li>
+</ol>
+
+<dl>
+  <dt>Forno médio</dt>
+  <dd>Cerca de 180 °C.</dd>
+</dl></textarea>
+</div>
 </article>
 
 <article class="les" id="m1-listas-aninhadas">
@@ -1136,6 +964,76 @@ Pão        R$ 1,50
     &lt;/ul&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-dl">
+<h3>Listas de definição</h3>
+<p>Quando você tem pares de termo e explicação, como um glossário, use <code>dl</code>. Cada termo vai em um <code>dt</code> e cada explicação em um <code>dd</code>.</p>
+<div class="cb"><pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Linguagem que dá estrutura às páginas.&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Linguagem que define a aparência.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um glossário com três termos de informática que você já conhece.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;dl&gt;
+  &lt;dt&gt;Navegador&lt;/dt&gt;
+  &lt;dd&gt;Programa que abre páginas da internet.&lt;/dd&gt;
+  &lt;dt&gt;Link&lt;/dt&gt;
+  &lt;dd&gt;Elemento que leva a outra página ou arquivo.&lt;/dd&gt;
+  &lt;dt&gt;Site&lt;/dt&gt;
+  &lt;dd&gt;Conjunto de páginas ligadas entre si.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-links">
+<h3>Links e imagens</h3>
+<p>O link é o que faz da web uma <em>teia</em>. O atributo <code>href</code> diz para onde ir:</p>
+<ul>
+  <li><strong>Endereço absoluto</strong>, para outro site: <code>href="https://developer.mozilla.org"</code>.</li>
+  <li><strong>Caminho relativo</strong>, para um arquivo seu: <code>href="sobre.html"</code>, <code>href="../index.html"</code> (uma pasta acima).</li>
+  <li><strong>Âncora</strong>, para um ponto da mesma página: <code>href="#contato"</code> leva ao elemento com <code>id="contato"</code>.</li>
+  <li><strong>E-mail e telefone:</strong> <code>href="mailto:oi@site.com"</code>, <code>href="tel:+5511999999999"</code>.</li>
+  <li><code>target="_blank"</code> abre em nova aba. Use com moderação.</li>
+</ul>
+<p>Imagens usam <code>&lt;img&gt;</code> com <code>src</code> (o arquivo) e <code>alt</code> (o texto alternativo, lido por leitores de tela e mostrado se a imagem falhar). Informe <code>width</code> e <code>height</code> para a página não “pular” enquanto carrega. Para uma imagem com legenda, use <code>&lt;figure&gt;</code> e <code>&lt;figcaption&gt;</code>.</p>
+<div class="pg" data-title="Links e imagens">
+<textarea spellcheck="false" aria-label="Código: links e imagens">
+<nav>
+  <a href="#receita">Ir para a receita</a> |
+  <a href="https://developer.mozilla.org/pt-BR/" target="_blank">Documentação MDN</a>
+</nav>
+
+<figure>
+  <img
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' fill='%23ffd27a'/%3E%3Ccircle cx='60' cy='44' r='26' fill='%23e8742a'/%3E%3C/svg%3E"
+    alt="Ilustração de um bolo laranja sobre fundo amarelo"
+    width="240" height="160">
+  <figcaption>Bolo de cenoura pronto.</figcaption>
+</figure>
+
+<h2 id="receita">Receita</h2>
+<p>Dúvidas? Escreva para
+  <a href="mailto:receitas@exemplo.com">receitas@exemplo.com</a>.</p></textarea>
+</div>
+<div class="tip"><p>Um bom <code>alt</code> descreve o que a imagem comunica, não “imagem de”. Se a imagem é só decorativa, use <code>alt=""</code> (vazio) para o leitor de tela pular.</p></div>
+</article>
+
+<article class="les" id="m1-caminhos">
+<h3>Caminhos relativos e absolutos</h3>
+<p>Um caminho <strong>relativo</strong> começa da pasta do arquivo atual, como <code>img/foto.jpg</code>. Um caminho <strong>absoluto</strong> começa do endereço completo, como <code>https://site.com/img/foto.jpg</code>. Para arquivos do próprio projeto, prefira o relativo: ele continua funcionando quando o site muda de endereço.</p>
+<div class="cb"><pre><code>&lt;img src="img/foto.jpg" alt="Foto da equipe"&gt;
+&lt;a href="../contato.html"&gt;Voltar ao contato&lt;/a&gt;   &lt;!-- sobe uma pasta --&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma página <code>blog/post.html</code> precisa de uma imagem em <code>img/capa.jpg</code> e de um link para <code>index.html</code>, que fica na pasta acima. Escreva os dois atributos.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;img src="../img/capa.jpg" alt="Capa do post"&gt;
+&lt;a href="../index.html"&gt;Início&lt;/a&gt;</code></pre></div>
+<p>Como a página está dentro de <code>blog/</code>, é preciso subir uma pasta com <code>../</code> para encontrar a pasta <code>img/</code> e o <code>index.html</code>.</p>
 </details>
 </article>
 
@@ -1192,97 +1090,6 @@ Pão        R$ 1,50
 </details>
 </article>
 
-<article class="les" id="m1-caminhos">
-<h3>Caminhos relativos e absolutos</h3>
-<p>Um caminho <strong>relativo</strong> começa da pasta do arquivo atual, como <code>img/foto.jpg</code>. Um caminho <strong>absoluto</strong> começa do endereço completo, como <code>https://site.com/img/foto.jpg</code>. Para arquivos do próprio projeto, prefira o relativo: ele continua funcionando quando o site muda de endereço.</p>
-<div class="cb"><pre><code>&lt;img src="img/foto.jpg" alt="Foto da equipe"&gt;
-&lt;a href="../contato.html"&gt;Voltar ao contato&lt;/a&gt;   &lt;!-- sobe uma pasta --&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma página <code>blog/post.html</code> precisa de uma imagem em <code>img/capa.jpg</code> e de um link para <code>index.html</code>, que fica na pasta acima. Escreva os dois atributos.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;img src="../img/capa.jpg" alt="Capa do post"&gt;
-&lt;a href="../index.html"&gt;Início&lt;/a&gt;</code></pre></div>
-<p>Como a página está dentro de <code>blog/</code>, é preciso subir uma pasta com <code>../</code> para encontrar a pasta <code>img/</code> e o <code>index.html</code>.</p>
-</details>
-</article>
-
-<article class="les" id="m1-figure">
-<h3>Imagem com legenda</h3>
-<p>O <code>figure</code> agrupa uma imagem com a sua legenda, indicada pelo <code>figcaption</code>. A legenda faz parte do conteúdo, então ela continua visível e é lida pelos leitores de tela.</p>
-<div class="cb"><pre><code>&lt;figure&gt;
-  &lt;img src="img/praia.jpg" alt="Praia de Ubatuba ao entardecer" width="600" height="400"&gt;
-  &lt;figcaption&gt;Praia de Ubatuba, em março de 2026.&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Coloque uma foto de um lugar que você gosta dentro de um <code>figure</code>, com uma legenda que diga onde ela foi tirada.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;figure&gt;
-  &lt;img src="img/lugar.jpg" alt="Parque Ibirapuera visto do lago" width="600" height="400"&gt;
-  &lt;figcaption&gt;Parque Ibirapuera, São Paulo.&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-audio-video">
-<h3>Áudio e vídeo nativos</h3>
-<p>As tags <code>audio</code> e <code>video</code> tocam mídia sem plug-in. O atributo <code>controls</code> mostra os botões de play, volume e tela cheia. O texto dentro da tag só aparece em navegadores antigos.</p>
-<div class="cb"><pre><code>&lt;video controls width="480"&gt;
-  &lt;source src="videos/aula.mp4" type="video/mp4"&gt;
-  Seu navegador não suporta vídeo.
-&lt;/video&gt;
-
-&lt;audio controls&gt;
-  &lt;source src="audios/musica.mp3" type="audio/mpeg"&gt;
-&lt;/audio&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Adicione um player de áudio com controles para um arquivo chamado <code>audios/aviso.mp3</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;audio controls&gt;
-  &lt;source src="audios/aviso.mp3" type="audio/mpeg"&gt;
-&lt;/audio&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-iframe">
-<h3>Incorporar conteúdo externo</h3>
-<p>O <code>iframe</code> mostra outra página dentro da sua, como um mapa ou um vídeo publicado em outro site. Defina <code>width</code> e <code>height</code> para reservar o espaço e evitar que a página pule ao carregar.</p>
-<div class="cb"><pre><code>&lt;iframe src="https://www.openstreetmap.org/export/embed.html"
-  width="600" height="400" title="Mapa do bairro"&gt;&lt;/iframe&gt;</code></pre></div>
-<p>O atributo <code>title</code> é importante: ele descreve o conteúdo para quem usa leitor de tela.</p>
-<h4>Desafio</h4>
-<p>Pense em um conteúdo externo que você gostaria de mostrar e escreva o <code>iframe</code> com <code>title</code>, <code>width</code> e <code>height</code>, mesmo que use um endereço de exemplo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;iframe src="https://exemplo.com/mapa" width="500" height="300" title="Mapa da loja"&gt;&lt;/iframe&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-abbr-time">
-<h3>Abreviações e datas</h3>
-<p>A tag <code>abbr</code> marca uma sigla, e o <code>title</code> mostra o significado quando o usuário passa o mouse. A tag <code>time</code> marca uma data ou hora em um formato que o computador entende.</p>
-<div class="cb"><pre><code>&lt;p&gt;A &lt;abbr title="Organização Mundial da Saúde"&gt;OMS&lt;/abbr&gt; publicou o aviso.&lt;/p&gt;
-&lt;p&gt;Evento em &lt;time datetime="2026-12-20"&gt;20 de dezembro&lt;/time&gt;.&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma frase com a sigla <code>HTML</code> explicada e uma data marcada com <code>time</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;O &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt; é a base da web.&lt;/p&gt;
-&lt;p&gt;Entrega em &lt;time datetime="2027-01-15"&gt;15 de janeiro&lt;/time&gt;.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-destaque">
-<h3>Destaques: mark, small, sub e sup</h3>
-<p><code>mark</code> destaca um trecho como se fosse marca-texto. <code>small</code> marca texto secundário, como direitos autorais. <code>sub</code> e <code>sup</code> escrevem índice e expoente, como H<sub>2</sub>O e m<sup>2</sup>.</p>
-<div class="cb"><pre><code>&lt;p&gt;Resultado: &lt;mark&gt;aprovado&lt;/mark&gt;.&lt;/p&gt;
-&lt;p&gt;Fórmula da água: H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
-&lt;p&gt;Área: 12 m&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;
-&lt;small&gt;© 2026 Minha loja&lt;/small&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a fórmula química do gás carbônico (CO₂) com <code>sub</code> e destaque a palavra "importante" com <code>mark</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;O CO&lt;sub&gt;2&lt;/sub&gt; é um gás &lt;mark&gt;importante&lt;/mark&gt; para o planeta.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
 <article class="les" id="m1-navegacao">
 <h3>Várias páginas e navegação entre elas</h3>
 <p>Um site costuma ter várias páginas, cada uma com seu arquivo. Use um menu igual em todas elas, com links relativos. Assim o visitante sempre sabe onde está e consegue voltar.</p>
@@ -1304,6 +1111,177 @@ Pão        R$ 1,50
 </details>
 </article>
 
+<article class="les" id="m1-pastas">
+<h3>Organizando as pastas do projeto</h3>
+<p>Um projeto pequeno pode ter tudo na mesma pasta, mas, com dez imagens, a organização faz diferença. Separe o código e os arquivos de mídia em pastas com nomes curtos e sem acento, como <code>img/</code>, <code>css/</code> e <code>js/</code>.</p>
+<div class="cb"><pre><code>meu-site/
+├── index.html
+├── sobre.html
+├── css/
+│   └── estilo.css
+├── img/
+│   └── logo.png
+└── js/
+    └── script.js</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie a estrutura acima no seu computador e coloque um arquivo <code>index.html</code> na raiz.</p>
+<details><summary>Ver uma solução</summary>
+<p>Crie a pasta <code>meu-site</code>, depois as subpastas <code>css</code>, <code>img</code> e <code>js</code>, e salve o <code>index.html</code> direto dentro de <code>meu-site</code>. Os arquivos das subpastas podem ficar vazios por enquanto.</p>
+</details>
+</article>
+
+<article class="les" id="a-formatos">
+<h3>Formatos de imagem e SVG</h3>
+<table class="t stack">
+<thead><tr><th>Formato</th><th>Melhor para</th></tr></thead>
+<tbody>
+<tr><td>JPG</td><td>Fotos. Arquivos pequenos, sem transparência</td></tr>
+<tr><td>PNG</td><td>Imagens com transparência e prints de tela</td></tr>
+<tr><td>WebP</td><td>Substitui JPG e PNG com arquivos bem menores. Use como padrão</td></tr>
+<tr><td>AVIF</td><td>Ainda menor que WebP, para fotos</td></tr>
+<tr><td>SVG</td><td>Ícones, logotipos e ilustrações. É vetor: fica nítido em qualquer tamanho</td></tr>
+<tr><td>GIF</td><td>Animações simples (prefira vídeo curto, que é bem mais leve)</td></tr>
+</tbody></table>
+<p>SVG é código, então você pode escrevê-lo direto no HTML e mudar as cores com CSS:</p>
+<div class="pg" data-title="SVG no HTML">
+<textarea spellcheck="false" aria-label="Código: SVG">
+<svg width="160" height="160" viewBox="0 0 100 100" role="img" aria-label="Sol sorridente">
+  <circle cx="50" cy="50" r="30" class="sol"/>
+  <circle cx="40" cy="45" r="4" fill="#0b1f4b"/>
+  <circle cx="60" cy="45" r="4" fill="#0b1f4b"/>
+  <path d="M38 60 Q50 72 62 60" stroke="#0b1f4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
+
+<style>
+  .sol { fill: #ffc94a; transition: fill .3s; }
+  svg:hover .sol { fill: #e0115f; }
+</style></textarea>
+</div>
+<div class="tip"><p>Ferramentas como Squoosh (squoosh.app) convertem e comprimem imagens no navegador. Uma foto de 3 MB do celular costuma cair para menos de 200 KB em WebP sem perda visível.</p></div>
+</article>
+
+<article class="les" id="m1-figure">
+<h3>Imagem com legenda</h3>
+<p>O <code>figure</code> agrupa uma imagem com a sua legenda, indicada pelo <code>figcaption</code>. A legenda faz parte do conteúdo, então ela continua visível e é lida pelos leitores de tela.</p>
+<div class="cb"><pre><code>&lt;figure&gt;
+  &lt;img src="img/praia.jpg" alt="Praia de Ubatuba ao entardecer" width="600" height="400"&gt;
+  &lt;figcaption&gt;Praia de Ubatuba, em março de 2026.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Coloque uma foto de um lugar que você gosta dentro de um <code>figure</code>, com uma legenda que diga onde ela foi tirada.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;figure&gt;
+  &lt;img src="img/lugar.jpg" alt="Parque Ibirapuera visto do lago" width="600" height="400"&gt;
+  &lt;figcaption&gt;Parque Ibirapuera, São Paulo.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-midia">
+<h3>Áudio, vídeo e conteúdo incorporado</h3>
+<p>Vídeo e áudio são nativos no HTML. O atributo <code>controls</code> mostra os botões de play, volume e tela cheia:</p>
+<div class="cb"><pre><code>&lt;video controls width="640" poster="capa.jpg" preload="metadata"&gt;
+  &lt;source src="aula.webm" type="video/webm"&gt;
+  &lt;source src="aula.mp4" type="video/mp4"&gt;
+  &lt;track kind="captions" src="legenda.vtt" srclang="pt-BR" label="Português"&gt;
+  Seu navegador não suporta vídeo.
+&lt;/video&gt;
+
+&lt;audio controls src="podcast.mp3"&gt;&lt;/audio&gt;</code></pre></div>
+<ul>
+  <li><code>poster</code>: imagem mostrada antes do play.</li>
+  <li>Vários <code>source</code>: o navegador usa o primeiro formato que suportar.</li>
+  <li><code>track</code>: legendas, essenciais para acessibilidade.</li>
+  <li><code>autoplay</code> só funciona junto com <code>muted</code>, e deve ser evitado.</li>
+</ul>
+<h4>Incorporando com iframe</h4>
+<p>Vídeos do YouTube, mapas e formulários de outros sites entram com <code>&lt;iframe&gt;</code>. Dê sempre um <code>title</code> e use <code>loading="lazy"</code>:</p>
+<div class="cb"><pre><code>&lt;iframe src="https://www.youtube.com/embed/ID_DO_VIDEO"
+        title="Aula de HTML: introdução"
+        width="560" height="315" loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</code></pre></div>
+<span id="m1-audio-video" class="alias" aria-hidden="true"></span>
+<h4>Áudio e vídeo nativos</h4>
+<p>As tags <code>audio</code> e <code>video</code> tocam mídia sem plug-in. O atributo <code>controls</code> mostra os botões de play, volume e tela cheia. O texto dentro da tag só aparece em navegadores antigos.</p>
+<div class="cb"><pre><code>&lt;video controls width="480"&gt;
+  &lt;source src="videos/aula.mp4" type="video/mp4"&gt;
+  Seu navegador não suporta vídeo.
+&lt;/video&gt;
+
+&lt;audio controls&gt;
+  &lt;source src="audios/musica.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Adicione um player de áudio com controles para um arquivo chamado <code>audios/aviso.mp3</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;audio controls&gt;
+  &lt;source src="audios/aviso.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</code></pre></div>
+</details>
+<span id="m1-iframe" class="alias" aria-hidden="true"></span>
+<h4>Incorporar conteúdo externo</h4>
+<p>O <code>iframe</code> mostra outra página dentro da sua, como um mapa ou um vídeo publicado em outro site. Defina <code>width</code> e <code>height</code> para reservar o espaço e evitar que a página pule ao carregar.</p>
+<div class="cb"><pre><code>&lt;iframe src="https://www.openstreetmap.org/export/embed.html"
+  width="600" height="400" title="Mapa do bairro"&gt;&lt;/iframe&gt;</code></pre></div>
+<p>O atributo <code>title</code> é importante: ele descreve o conteúdo para quem usa leitor de tela.</p>
+<h4>Desafio</h4>
+<p>Pense em um conteúdo externo que você gostaria de mostrar e escreva o <code>iframe</code> com <code>title</code>, <code>width</code> e <code>height</code>, mesmo que use um endereço de exemplo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;iframe src="https://exemplo.com/mapa" width="500" height="300" title="Mapa da loja"&gt;&lt;/iframe&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-id-class">
+<h3>id e class</h3>
+<p>O atributo <code>class</code> marca um grupo de elementos que deve receber o mesmo estilo; pode aparecer várias vezes na página. O <code>id</code> identifica um elemento único, e cada <code>id</code> deve existir só uma vez. Os dois serão usados no CSS e no JavaScript.</p>
+<div class="cb"><pre><code>&lt;p class="destaque"&gt;Promoção de hoje&lt;/p&gt;
+&lt;p class="destaque"&gt;Frete grátis&lt;/p&gt;
+&lt;section id="contato"&gt;...&lt;/section&gt;</code></pre></div>
+<p>Use <code>class</code> por padrão. Reserve o <code>id</code> para um elemento que você quer localizar de forma única, como uma seção de destino de um link.</p>
+<h4>Desafio</h4>
+<p>Crie dois parágrafos com a classe <code>aviso</code> e um <code>section</code> com o id <code>sobre</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p class="aviso"&gt;Loja fechada amanhã.&lt;/p&gt;
+&lt;p class="aviso"&gt;Voltamos na segunda.&lt;/p&gt;
+&lt;section id="sobre"&gt;
+  &lt;h2&gt;Sobre a loja&lt;/h2&gt;
+&lt;/section&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-atributos">
+<h3>Atributos globais e elementos interativos nativos</h3>
+<p>Alguns atributos funcionam em qualquer elemento:</p>
+<ul>
+  <li><code>id</code> e <code>class</code>: identificação e estilo.</li>
+  <li><code>title</code>: dica ao passar o mouse (não confie nele para informação importante).</li>
+  <li><code>lang</code>: idioma de um trecho, como uma citação em inglês.</li>
+  <li><code>hidden</code>: esconde o elemento.</li>
+  <li><code>data-*</code>: dados seus, para o CSS ou o JavaScript ler, como <code>data-preco="49.90"</code>.</li>
+  <li><code>tabindex</code>: controla o foco pelo teclado (use <code>0</code> ou <code>-1</code>, nunca números maiores).</li>
+</ul>
+<p>E o HTML tem componentes prontos, sem JavaScript: <code>&lt;details&gt;</code> abre e fecha conteúdo, e <code>&lt;progress&gt;</code> e <code>&lt;meter&gt;</code> mostram medidas.</p>
+<div class="pg" data-title="details, progress e meter">
+<textarea spellcheck="false" aria-label="Código: elementos interativos">
+<details>
+  <summary>Qual o prazo de entrega?</summary>
+  <p>De 3 a 7 dias úteis para todo o Brasil.</p>
+</details>
+<details open>
+  <summary>Posso trocar o produto?</summary>
+  <p>Sim, em até 30 dias.</p>
+</details>
+
+<p>Download: <progress value="70" max="100">70%</progress></p>
+<p>Armazenamento: <meter value="0.85" low="0.5" high="0.8" max="1">85%</meter></p>
+<p lang="en">This sentence is in English.</p>
+
+<style>
+  details { border: 1px solid #ccd; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  summary { cursor: pointer; font-weight: bold; }
+</style></textarea>
+</div>
+</article>
+
 <article class="les" id="m1-botoes">
 <h3>Botões no HTML</h3>
 <p>O <code>button</code> executa uma ação, e o <code>a</code> leva a outra página. Use <code>button</code> para ações na mesma página, como abrir um menu, e <code>a</code> para navegação. Sempre defina o <code>type</code> para evitar comportamentos inesperados dentro de formulários.</p>
@@ -1314,6 +1292,60 @@ Pão        R$ 1,50
 <details><summary>Ver uma solução</summary>
 <div class="cb"><pre><code>&lt;button type="button"&gt;Enviar&lt;/button&gt;
 &lt;a href="index.html"&gt;Voltar&lt;/a&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-acessibilidade">
+<h3>Acessibilidade básica no HTML</h3>
+<p>Acessibilidade significa que qualquer pessoa consegue usar o site, inclusive quem usa leitor de tela ou navega só pelo teclado. Três atitudes simples já fazem grande diferença: <code>alt</code> descritivo nas imagens, links com texto claro e idioma definido.</p>
+<div class="cb"><pre><code>&lt;!-- ruim --&gt;
+&lt;a href="contato.html"&gt;Clique aqui&lt;/a&gt;
+
+&lt;!-- bom --&gt;
+&lt;a href="contato.html"&gt;Fale com a nossa equipe&lt;/a&gt;
+
+&lt;img src="img/cafe.jpg" alt="Xícara de café com espuma"&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Reescreva o link "Saiba mais" de forma que o texto explique para onde ele leva, sem depender do contexto ao redor.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;a href="sobre.html"&gt;Saiba mais sobre a nossa história&lt;/a&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-aprof-html">
+<h3>Escrevendo HTML limpo</h3>
+<p>Código que funciona não basta: ele também precisa ser fácil de ler e de manter. Três hábitos fazem diferença já nos primeiros projetos.</p>
+<ul>
+<li><strong>Indentação consistente:</strong> cada filho fica um nível à frente do pai, o que mostra a estrutura de relance.</li>
+<li><strong>Comentários úteis:</strong> <code>&lt;!-- Menu principal --&gt;</code> explica por que algo existe. Não comente o óbvio.</li>
+<li><strong>Atributos em ordem:</strong> <code>class</code> e <code>id</code> primeiro, depois os específicos, como <code>href</code>, <code>src</code> e <code>alt</code>.</li>
+</ul>
+<div class="cb"><pre><code>&lt;!-- Lista de receitas da semana --&gt;
+&lt;section class="receitas"&gt;
+  &lt;h2&gt;Receitas da semana&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;a href="receitas/pao-de-queijo.html"&gt;Pão de queijo&lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre></div>
+<p>Depois de escrever uma página, passe o código pelo <a href="https://validator.w3.org/">validador do W3C</a>. Ele aponta tags esquecidas, elementos aninhados de forma errada e atributos inválidos, muitas vezes antes de virarem bugs visuais.</p>
+<h4>Quando usar div e span</h4>
+<p><code>div</code> é um bloco genérico que ocupa a linha inteira; <code>span</code> é genérico e fica dentro do texto. Nenhum dos dois tem significado. Se existir uma tag semântica adequada, como <code>section</code>, <code>article</code> ou <code>strong</code>, use-a, e reserve <code>div</code> e <code>span</code> para o que sobrar.</p>
+<div class="tip"><p>Um bom teste: se você tirasse o CSS da página, a estrutura ainda faria sentido? Se sim, o HTML está bem escrito.</p></div>
+<h4>Desafio</h4>
+<p>Pegue o seu <code>index.html</code>, indente tudo corretamente, adicione um comentário em cada seção principal e valide a página no W3C até não sobrar erro.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;!-- Cabeçalho do site --&gt;
+&lt;header&gt;
+  &lt;h1&gt;Meu site&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;!-- Conteúdo principal --&gt;
+&lt;main&gt;
+  &lt;p&gt;Bem-vindo!&lt;/p&gt;
+&lt;/main&gt;</code></pre></div>
+<p>O essencial é a ordem e a indentação. Quando o validador reclamar de algo, a mensagem indica a linha exata do problema.</p>
 </details>
 </article>
 
@@ -1347,39 +1379,14 @@ Pão        R$ 1,50
 </details>
 </article>
 
-<article class="les" id="m1-pastas">
-<h3>Organizando as pastas do projeto</h3>
-<p>Um projeto pequeno pode ter tudo na mesma pasta, mas, com dez imagens, a organização faz diferença. Separe o código e os arquivos de mídia em pastas com nomes curtos e sem acento, como <code>img/</code>, <code>css/</code> e <code>js/</code>.</p>
-<div class="cb"><pre><code>meu-site/
-├── index.html
-├── sobre.html
-├── css/
-│   └── estilo.css
-├── img/
-│   └── logo.png
-└── js/
-    └── script.js</code></pre></div>
+<article class="les" id="m1-ler-codigo">
+<h3>Como ler o código de outra pessoa</h3>
+<p>Quando abrir uma página de outra pessoa e quiser entender como ela foi feita, não tente ler tudo de uma vez. Comece pelo esqueleto: <code>head</code>, depois as seções principais, pelos <code>id</code> e pelos comentários. Depois olhe um bloco de cada vez.</p>
+<div class="tip"><p>No navegador, clique com o botão direito em qualquer ponto da página e escolha <em>Ver código-fonte</em>. Para ver a estrutura montada, use a inspeção com F12.</p></div>
 <h4>Desafio</h4>
-<p>Crie a estrutura acima no seu computador e coloque um arquivo <code>index.html</code> na raiz.</p>
+<p>Abra o código-fonte de uma página simples, como a de um órgão público, e liste as três seções principais que você encontrar.</p>
 <details><summary>Ver uma solução</summary>
-<p>Crie a pasta <code>meu-site</code>, depois as subpastas <code>css</code>, <code>img</code> e <code>js</code>, e salve o <code>index.html</code> direto dentro de <code>meu-site</code>. Os arquivos das subpastas podem ficar vazios por enquanto.</p>
-</details>
-</article>
-
-<article class="les" id="m1-acessibilidade">
-<h3>Acessibilidade básica no HTML</h3>
-<p>Acessibilidade significa que qualquer pessoa consegue usar o site, inclusive quem usa leitor de tela ou navega só pelo teclado. Três atitudes simples já fazem grande diferença: <code>alt</code> descritivo nas imagens, links com texto claro e idioma definido.</p>
-<div class="cb"><pre><code>&lt;!-- ruim --&gt;
-&lt;a href="contato.html"&gt;Clique aqui&lt;/a&gt;
-
-&lt;!-- bom --&gt;
-&lt;a href="contato.html"&gt;Fale com a nossa equipe&lt;/a&gt;
-
-&lt;img src="img/cafe.jpg" alt="Xícara de café com espuma"&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Reescreva o link "Saiba mais" de forma que o texto explique para onde ele leva, sem depender do contexto ao redor.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;a href="sobre.html"&gt;Saiba mais sobre a nossa história&lt;/a&gt;</code></pre></div>
+<p>A resposta depende da página escolhida. Em geral, procure <code>header</code> (topo), <code>main</code> (conteúdo) e <code>footer</code> (rodapé). Se não existirem, procure os <code>h2</code> da página, que indicam as seções.</p>
 </details>
 </article>
 
@@ -1495,17 +1502,6 @@ Pão        R$ 1,50
 </details>
 </article>
 
-<article class="les" id="m1-ler-codigo">
-<h3>Como ler o código de outra pessoa</h3>
-<p>Quando abrir uma página de outra pessoa e quiser entender como ela foi feita, não tente ler tudo de uma vez. Comece pelo esqueleto: <code>head</code>, depois as seções principais, pelos <code>id</code> e pelos comentários. Depois olhe um bloco de cada vez.</p>
-<div class="tip"><p>No navegador, clique com o botão direito em qualquer ponto da página e escolha <em>Ver código-fonte</em>. Para ver a estrutura montada, use a inspeção com F12.</p></div>
-<h4>Desafio</h4>
-<p>Abra o código-fonte de uma página simples, como a de um órgão público, e liste as três seções principais que você encontrar.</p>
-<details><summary>Ver uma solução</summary>
-<p>A resposta depende da página escolhida. Em geral, procure <code>header</code> (topo), <code>main</code> (conteúdo) e <code>footer</code> (rodapé). Se não existirem, procure os <code>h2</code> da página, que indicam as seções.</p>
-</details>
-</article>
-
 <article class="les" id="m1-picture">
 <h3>Imagens para telas diferentes: picture e source</h3>
 <p>Um celular e um monitor grande não precisam da mesma imagem. O <code>picture</code> deixa você oferecer várias versões de uma foto, e cada <code>source</code> indica uma versão e a condição em que ela deve ser usada. A <code>img</code> dentro é a versão padrão, para navegadores que não entendem <code>picture</code>.</p>
@@ -1522,6 +1518,21 @@ Pão        R$ 1,50
   &lt;source media="(min-width: 600px)" srcset="img/praia-larga.jpg"&gt;
   &lt;img src="img/praia.jpg" alt="Praia ao amanhecer"&gt;
 &lt;/picture&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-lazy">
+<h3>Carregar imagens sob demanda: loading</h3>
+<p>Quando a página tem muitas fotos, o navegador pode baixar primeiro as que aparecem na tela. O atributo <code>loading="lazy"</code> adia o download das imagens que estão fora da tela até o visitante se aproximar delas. Use <code>lazy</code> nas imagens de baixo da página; a primeira, que aparece logo de início, deve ficar sem ele.</p>
+<div class="cb"><pre><code>&lt;img src="img/capa.jpg" alt="Capa do livro"&gt;
+&lt;img src="img/galeria-1.jpg" alt="Foto 1 da galeria" loading="lazy"&gt;
+&lt;img src="img/galeria-2.jpg" alt="Foto 2 da galeria" loading="lazy"&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Numa galeria de três fotos, deixe a primeira sem <code>lazy</code> e as outras duas com <code>lazy</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;img src="img/1.jpg" alt="Foto 1"&gt;
+&lt;img src="img/2.jpg" alt="Foto 2" loading="lazy"&gt;
+&lt;img src="img/3.jpg" alt="Foto 3" loading="lazy"&gt;</code></pre></div>
 </details>
 </article>
 
@@ -1595,6 +1606,17 @@ Pão        R$ 1,50
 </details>
 </article>
 
+<article class="les" id="m1-s-riscado">
+<h3>Texto que não vale mais: s</h3>
+<p>A <code>s</code> marca um texto que não é mais correto ou relevante, como um preço antigo. Diferente da <code>del</code>, ela não diz que o texto foi removido de um documento; ela só indica que o conteúdo perdeu validade.</p>
+<div class="cb"><pre><code>&lt;p&gt;Preço antigo: &lt;s&gt;R$ 50,00&lt;/s&gt;&lt;/p&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva uma oferta com o preço antigo de <code>R$ 90,00</code> riscado com <code>s</code> e o novo preço de <code>R$ 70,00</code> em negrito.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p&gt;&lt;s&gt;R$ 90,00&lt;/s&gt; &lt;strong&gt;R$ 70,00&lt;/strong&gt;&lt;/p&gt;</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="m1-address">
 <h3>Endereço de contato: address</h3>
 <p>A tag <code>address</code> agrupa os dados de contato de quem é dono da página ou do artigo: nome, endereço, e-mail ou telefone. Ela não serve para qualquer endereço de texto, como um endereço citado numa notícia.</p>
@@ -1611,80 +1633,6 @@ Pão        R$ 1,50
     &lt;a href="mailto:loja@exemplo.com"&gt;loja@exemplo.com&lt;/a&gt;
   &lt;/address&gt;
 &lt;/footer&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-lazy">
-<h3>Carregar imagens sob demanda: loading</h3>
-<p>Quando a página tem muitas fotos, o navegador pode baixar primeiro as que aparecem na tela. O atributo <code>loading="lazy"</code> adia o download das imagens que estão fora da tela até o visitante se aproximar delas. Use <code>lazy</code> nas imagens de baixo da página; a primeira, que aparece logo de início, deve ficar sem ele.</p>
-<div class="cb"><pre><code>&lt;img src="img/capa.jpg" alt="Capa do livro"&gt;
-&lt;img src="img/galeria-1.jpg" alt="Foto 1 da galeria" loading="lazy"&gt;
-&lt;img src="img/galeria-2.jpg" alt="Foto 2 da galeria" loading="lazy"&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Numa galeria de três fotos, deixe a primeira sem <code>lazy</code> e as outras duas com <code>lazy</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;img src="img/1.jpg" alt="Foto 1"&gt;
-&lt;img src="img/2.jpg" alt="Foto 2" loading="lazy"&gt;
-&lt;img src="img/3.jpg" alt="Foto 3" loading="lazy"&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-dialog">
-<h3>Caixa de diálogo nativa: dialog</h3>
-<p>O <code>dialog</code> cria uma caixa de mensagem, como um aviso ou um formulário rápido. Ele fica escondido até que o JavaScript o abra. Sem JavaScript, o <code>dialog</code> continua escondido, por isso use-o só quando houver um botão que o abra.</p>
-<div class="cb"><pre><code>&lt;button type="button" id="abrir"&gt;Ver aviso&lt;/button&gt;
-&lt;dialog id="aviso"&gt;
-  &lt;p&gt;Loja fechada no feriado.&lt;/p&gt;
-  &lt;button type="button" id="fechar"&gt;Fechar&lt;/button&gt;
-&lt;/dialog&gt;
-&lt;script&gt;
-  document.getElementById("abrir").onclick = () =&gt; aviso.showModal();
-  document.getElementById("fechar").onclick = () =&gt; aviso.close();
-&lt;/script&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um <code>dialog</code> com a mensagem "Obrigado pelo contato" e um botão para fechá-lo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;dialog id="ok"&gt;
-  &lt;p&gt;Obrigado pelo contato&lt;/p&gt;
-  &lt;button type="button" onclick="ok.close()"&gt;Fechar&lt;/button&gt;
-&lt;/dialog&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-base">
-<h3>Endereço padrão: base</h3>
-<p>A tag <code>base</code> define um endereço padrão para todos os caminhos relativos da página. Ela fica dentro do <code>head</code> e deve existir no máximo uma vez. Com ela, <code>img/foto.jpg</code> passa a ser buscado dentro do endereço indicado.</p>
-<div class="cb"><pre><code>&lt;head&gt;
-  &lt;base href="https://meusite.com/"&gt;
-&lt;/head&gt;
-&lt;!-- agora img/logo.png aponta para https://meusite.com/img/logo.png --&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva o <code>base</code> para um site cujas imagens ficam em <code>https://exemplo.com/fotos/</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;base href="https://exemplo.com/fotos/"&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-bdi-bdo">
-<h3>Direção do texto: bdi e bdo</h3>
-<p>Algumas línguas são escritas da direita para a esquerda, como árabe e hebraico. A <code>bdi</code> isola um trecho com direção diferente, para que ele não bagunçe o restante da frase. A <code>bdo</code> força a direção do texto com o atributo <code>dir</code>.</p>
-<div class="cb"><pre><code>&lt;p&gt;Comentário de &lt;bdi&gt;Mohamed&lt;/bdi&gt;: ótimo!&lt;/p&gt;
-&lt;p&gt;Código: &lt;bdo dir="rtl"&gt;123&lt;/bdo&gt;&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma frase que mostre o nome de um usuário isolado com <code>bdi</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;Usuário &lt;bdi&gt;Samir&lt;/bdi&gt; entrou na sala.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-ruby">
-<h3>Pronúncia ao lado do texto: ruby, rt e rp</h3>
-<p>A <code>ruby</code> mostra uma anotação pequena acima ou ao lado de um texto, usada para pronúncia, principalmente em japonês e chinês. A <code>rt</code> contém a anotação. A <code>rp</code> contém parênteses que aparecem só em navegadores que não mostram a anotação em cima do texto.</p>
-<div class="cb"><pre><code>&lt;ruby&gt;漢&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;kan&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a palavra 「字」 (ji, de kanji) com a pronúncia <code>ji</code> usando <code>ruby</code>, <code>rt</code> e <code>rp</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;ruby&gt;字&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;ji&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre></div>
 </details>
 </article>
 
@@ -1711,6 +1659,51 @@ Pão        R$ 1,50
 </details>
 </article>
 
+<article class="les" id="m1-bdi-bdo">
+<h3>Direção do texto: bdi e bdo</h3>
+<p>Algumas línguas são escritas da direita para a esquerda, como árabe e hebraico. A <code>bdi</code> isola um trecho com direção diferente, para que ele não bagunçe o restante da frase. A <code>bdo</code> força a direção do texto com o atributo <code>dir</code>.</p>
+<div class="cb"><pre><code>&lt;p&gt;Comentário de &lt;bdi&gt;Mohamed&lt;/bdi&gt;: ótimo!&lt;/p&gt;
+&lt;p&gt;Código: &lt;bdo dir="rtl"&gt;123&lt;/bdo&gt;&lt;/p&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva uma frase que mostre o nome de um usuário isolado com <code>bdi</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p&gt;Usuário &lt;bdi&gt;Samir&lt;/bdi&gt; entrou na sala.&lt;/p&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-ruby">
+<h3>Pronúncia ao lado do texto: ruby, rt e rp</h3>
+<p>A <code>ruby</code> mostra uma anotação pequena acima ou ao lado de um texto, usada para pronúncia, principalmente em japonês e chinês. A <code>rt</code> contém a anotação. A <code>rp</code> contém parênteses que aparecem só em navegadores que não mostram a anotação em cima do texto.</p>
+<div class="cb"><pre><code>&lt;ruby&gt;漢&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;kan&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva a palavra 「字」 (ji, de kanji) com a pronúncia <code>ji</code> usando <code>ruby</code>, <code>rt</code> e <code>rp</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;ruby&gt;字&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;ji&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-dialog">
+<h3>Caixa de diálogo nativa: dialog</h3>
+<p>O <code>dialog</code> cria uma caixa de mensagem, como um aviso ou um formulário rápido. Ele fica escondido até que o JavaScript o abra. Sem JavaScript, o <code>dialog</code> continua escondido, por isso use-o só quando houver um botão que o abra.</p>
+<div class="cb"><pre><code>&lt;button type="button" id="abrir"&gt;Ver aviso&lt;/button&gt;
+&lt;dialog id="aviso"&gt;
+  &lt;p&gt;Loja fechada no feriado.&lt;/p&gt;
+  &lt;button type="button" id="fechar"&gt;Fechar&lt;/button&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+  document.getElementById("abrir").onclick = () =&gt; aviso.showModal();
+  document.getElementById("fechar").onclick = () =&gt; aviso.close();
+&lt;/script&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um <code>dialog</code> com a mensagem "Obrigado pelo contato" e um botão para fechá-lo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;dialog id="ok"&gt;
+  &lt;p&gt;Obrigado pelo contato&lt;/p&gt;
+  &lt;button type="button" onclick="ok.close()"&gt;Fechar&lt;/button&gt;
+&lt;/dialog&gt;</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="m1-menu">
 <h3>Lista de comandos: menu</h3>
 <p>A <code>menu</code> agrupa comandos ou ações, como uma barra de ferramentas. Na prática, uma <code>ul</code> com botões funciona para quase tudo, e a <code>menu</code> aparece pouco. Use-a quando os itens forem comandos de uma ferramenta.</p>
@@ -1726,91 +1719,6 @@ Pão        R$ 1,50
   &lt;li&gt;&lt;button type="button"&gt;Colar&lt;/button&gt;&lt;/li&gt;
   &lt;li&gt;&lt;button type="button"&gt;Recortar&lt;/button&gt;&lt;/li&gt;
 &lt;/menu&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-mapa-imagem">
-<h3>Mapa clicável em imagem: map e area</h3>
-<p>Um mapa de imagem transforma partes de uma figura em links. A <code>img</code> recebe <code>usemap</code>, e o <code>map</code> com o mesmo <code>name</code> traz uma <code>area</code> para cada região clicável. As coordenadas indicam onde fica a região.</p>
-<div class="cb"><pre><code>&lt;img src="img/mapa.png" usemap="#estados" alt="Mapa do Sudeste"&gt;
-&lt;map name="estados"&gt;
-  &lt;area shape="rect" coords="0,0,100,100" href="sp.html" alt="São Paulo"&gt;
-  &lt;area shape="circle" coords="150,50,40" href="rj.html" alt="Rio de Janeiro"&gt;
-&lt;/map&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um mapa com um retângulo que leve a <code>sobre.html</code>, usando <code>img</code>, <code>map</code> e <code>area</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;img src="img/mapa.png" usemap="#mapa" alt="Mapa"&gt;
-&lt;map name="mapa"&gt;
-  &lt;area shape="rect" coords="10,10,120,80" href="sobre.html" alt="Sobre"&gt;
-&lt;/map&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-embed-object">
-<h3>Outros conteúdos: embed e object</h3>
-<p>A <code>object</code> e a <code>embed</code> incorporam arquivos externos, como um PDF. Hoje, para PDF e vídeo, o mais usado é o <code>iframe</code> ou o <code>video</code>, que têm mais controle. Conheça essas duas para ler códigos antigos.</p>
-<div class="cb"><pre><code>&lt;object data="docs/manual.pdf" type="application/pdf" width="600" height="400"&gt;
-  &lt;a href="docs/manual.pdf"&gt;Baixar o manual&lt;/a&gt;
-&lt;/object&gt;
-&lt;embed src="docs/manual.pdf" type="application/pdf" width="600" height="400"&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Com um PDF chamado <code>tabela.pdf</code>, escreva a forma atual de exibi-lo, usando <code>iframe</code> com <code>title</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;iframe src="tabela.pdf" width="600" height="400" title="Tabela de preços"&gt;&lt;/iframe&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-math">
-<h3>Fórmulas: math</h3>
-<p>A <code>math</code> escreve fórmulas matemáticas usando MathML, que o navegador desenha com qualidade. Dentro dela, <code>mi</code> marca uma variável, <code>mn</code> um número, <code>mo</code> um operador e <code>mfrac</code> uma fração.</p>
-<div class="cb"><pre><code>&lt;math&gt;
-  &lt;mi&gt;x&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;
-  &lt;mfrac&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mfrac&gt;
-&lt;/math&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a fórmula <code>y = 3</code> com <code>math</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;math&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/math&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-canvas-noscript">
-<h3>Desenho com JavaScript e alternativa: canvas e noscript</h3>
-<p>O <code>canvas</code> é uma área de desenho controlada pelo JavaScript, usada em jogos e gráficos. Seu conteúdo interno só aparece se o navegador não suportar o <code>canvas</code>. A <code>noscript</code> mostra um conteúdo quando o JavaScript está desligado.</p>
-<div class="cb"><pre><code>&lt;canvas id="tela" width="300" height="150"&gt;
-  Seu navegador não mostra este desenho.
-&lt;/canvas&gt;
-&lt;noscript&gt;
-  &lt;p&gt;Ative o JavaScript para ver o gráfico.&lt;/p&gt;
-&lt;/noscript&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva um <code>canvas</code> com id <code>grafico</code> e uma <code>noscript</code> com uma mensagem para quem tem o JavaScript desligado.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;canvas id="grafico" width="400" height="200"&gt;Gráfico indisponível.&lt;/canvas&gt;
-&lt;noscript&gt;&lt;p&gt;Ative o JavaScript para ver o gráfico.&lt;/p&gt;&lt;/noscript&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-col-colgroup">
-<h3>Colunas de tabela: col e colgroup</h3>
-<p>Antes de estilizar cada célula, você pode definir uma coluna inteira com <code>col</code>. Um <code>colgroup</code> agrupa várias colunas. Essas tags não mostram nada na tela; elas só aplicam estilo às colunas.</p>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;colgroup&gt;
-    &lt;col&gt;
-    &lt;col span="2" style="background: #eee"&gt;
-  &lt;/colgroup&gt;
-  &lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
-&lt;/table&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Numa tabela de três colunas, destaque as duas últimas com um <code>col</code> que tenha <code>span="2"</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;colgroup&gt;
-    &lt;col&gt;
-    &lt;col span="2" style="background: #ffe"&gt;
-  &lt;/colgroup&gt;
-&lt;/table&gt;</code></pre></div>
 </details>
 </article>
 
@@ -1878,6 +1786,28 @@ Pão        R$ 1,50
 </details>
 </article>
 
+<article class="les" id="m1-col-colgroup">
+<h3>Colunas de tabela: col e colgroup</h3>
+<p>Antes de estilizar cada célula, você pode definir uma coluna inteira com <code>col</code>. Um <code>colgroup</code> agrupa várias colunas. Essas tags não mostram nada na tela; elas só aplicam estilo às colunas.</p>
+<div class="cb"><pre><code>&lt;table&gt;
+  &lt;colgroup&gt;
+    &lt;col&gt;
+    &lt;col span="2" style="background: #eee"&gt;
+  &lt;/colgroup&gt;
+  &lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Numa tabela de três colunas, destaque as duas últimas com um <code>col</code> que tenha <code>span="2"</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;table&gt;
+  &lt;colgroup&gt;
+    &lt;col&gt;
+    &lt;col span="2" style="background: #ffe"&gt;
+  &lt;/colgroup&gt;
+&lt;/table&gt;</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="m1-template-slot">
 <h3>Modelos reutilizáveis: template e slot</h3>
 <p>O <code>template</code> guarda um trecho de HTML que não aparece na página. O JavaScript pode copiá-lo quantas vezes precisar. O <code>slot</code> é o espaço reservado dentro de um componente, onde entra o conteúdo que você colocar ali.</p>
@@ -1894,14 +1824,80 @@ Pão        R$ 1,50
 </details>
 </article>
 
-<article class="les" id="m1-s-riscado">
-<h3>Texto que não vale mais: s</h3>
-<p>A <code>s</code> marca um texto que não é mais correto ou relevante, como um preço antigo. Diferente da <code>del</code>, ela não diz que o texto foi removido de um documento; ela só indica que o conteúdo perdeu validade.</p>
-<div class="cb"><pre><code>&lt;p&gt;Preço antigo: &lt;s&gt;R$ 50,00&lt;/s&gt;&lt;/p&gt;</code></pre></div>
+<article class="les" id="m1-canvas-noscript">
+<h3>Desenho com JavaScript e alternativa: canvas e noscript</h3>
+<p>O <code>canvas</code> é uma área de desenho controlada pelo JavaScript, usada em jogos e gráficos. Seu conteúdo interno só aparece se o navegador não suportar o <code>canvas</code>. A <code>noscript</code> mostra um conteúdo quando o JavaScript está desligado.</p>
+<div class="cb"><pre><code>&lt;canvas id="tela" width="300" height="150"&gt;
+  Seu navegador não mostra este desenho.
+&lt;/canvas&gt;
+&lt;noscript&gt;
+  &lt;p&gt;Ative o JavaScript para ver o gráfico.&lt;/p&gt;
+&lt;/noscript&gt;</code></pre></div>
 <h4>Desafio</h4>
-<p>Escreva uma oferta com o preço antigo de <code>R$ 90,00</code> riscado com <code>s</code> e o novo preço de <code>R$ 70,00</code> em negrito.</p>
+<p>Escreva um <code>canvas</code> com id <code>grafico</code> e uma <code>noscript</code> com uma mensagem para quem tem o JavaScript desligado.</p>
 <details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;&lt;s&gt;R$ 90,00&lt;/s&gt; &lt;strong&gt;R$ 70,00&lt;/strong&gt;&lt;/p&gt;</code></pre></div>
+<div class="cb"><pre><code>&lt;canvas id="grafico" width="400" height="200"&gt;Gráfico indisponível.&lt;/canvas&gt;
+&lt;noscript&gt;&lt;p&gt;Ative o JavaScript para ver o gráfico.&lt;/p&gt;&lt;/noscript&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-mapa-imagem">
+<h3>Mapa clicável em imagem: map e area</h3>
+<p>Um mapa de imagem transforma partes de uma figura em links. A <code>img</code> recebe <code>usemap</code>, e o <code>map</code> com o mesmo <code>name</code> traz uma <code>area</code> para cada região clicável. As coordenadas indicam onde fica a região.</p>
+<div class="cb"><pre><code>&lt;img src="img/mapa.png" usemap="#estados" alt="Mapa do Sudeste"&gt;
+&lt;map name="estados"&gt;
+  &lt;area shape="rect" coords="0,0,100,100" href="sp.html" alt="São Paulo"&gt;
+  &lt;area shape="circle" coords="150,50,40" href="rj.html" alt="Rio de Janeiro"&gt;
+&lt;/map&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um mapa com um retângulo que leve a <code>sobre.html</code>, usando <code>img</code>, <code>map</code> e <code>area</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;img src="img/mapa.png" usemap="#mapa" alt="Mapa"&gt;
+&lt;map name="mapa"&gt;
+  &lt;area shape="rect" coords="10,10,120,80" href="sobre.html" alt="Sobre"&gt;
+&lt;/map&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-embed-object">
+<h3>Outros conteúdos: embed e object</h3>
+<p>A <code>object</code> e a <code>embed</code> incorporam arquivos externos, como um PDF. Hoje, para PDF e vídeo, o mais usado é o <code>iframe</code> ou o <code>video</code>, que têm mais controle. Conheça essas duas para ler códigos antigos.</p>
+<div class="cb"><pre><code>&lt;object data="docs/manual.pdf" type="application/pdf" width="600" height="400"&gt;
+  &lt;a href="docs/manual.pdf"&gt;Baixar o manual&lt;/a&gt;
+&lt;/object&gt;
+&lt;embed src="docs/manual.pdf" type="application/pdf" width="600" height="400"&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Com um PDF chamado <code>tabela.pdf</code>, escreva a forma atual de exibi-lo, usando <code>iframe</code> com <code>title</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;iframe src="tabela.pdf" width="600" height="400" title="Tabela de preços"&gt;&lt;/iframe&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-math">
+<h3>Fórmulas: math</h3>
+<p>A <code>math</code> escreve fórmulas matemáticas usando MathML, que o navegador desenha com qualidade. Dentro dela, <code>mi</code> marca uma variável, <code>mn</code> um número, <code>mo</code> um operador e <code>mfrac</code> uma fração.</p>
+<div class="cb"><pre><code>&lt;math&gt;
+  &lt;mi&gt;x&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;
+  &lt;mfrac&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mfrac&gt;
+&lt;/math&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva a fórmula <code>y = 3</code> com <code>math</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;math&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/math&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m1-base">
+<h3>Endereço padrão: base</h3>
+<p>A tag <code>base</code> define um endereço padrão para todos os caminhos relativos da página. Ela fica dentro do <code>head</code> e deve existir no máximo uma vez. Com ela, <code>img/foto.jpg</code> passa a ser buscado dentro do endereço indicado.</p>
+<div class="cb"><pre><code>&lt;head&gt;
+  &lt;base href="https://meusite.com/"&gt;
+&lt;/head&gt;
+&lt;!-- agora img/logo.png aponta para https://meusite.com/img/logo.png --&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva o <code>base</code> para um site cujas imagens ficam em <code>https://exemplo.com/fotos/</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;base href="https://exemplo.com/fotos/"&gt;</code></pre></div>
 </details>
 </article>
 

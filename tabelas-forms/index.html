@@ -700,6 +700,96 @@ body.locked > :not(#gate){display:none!important}
 <p><code>scope</code> diz se o <code>th</code> é cabeçalho de coluna ou de linha, o que ajuda leitores de tela. <code>colspan</code> e <code>rowspan</code> fazem uma célula ocupar várias colunas ou linhas.</p>
 </article>
 
+<article class="les" id="m3-celulas">
+<h3>Células mescladas: colspan e rowspan</h3>
+<p>Quando um título ocupa mais de uma coluna ou uma célula ocupa mais de uma linha, use <code>colspan</code> e <code>rowspan</code>. O número indica quantas colunas ou linhas a célula cobre. Ao mesclar, conte as células que sobraram em cada linha: a soma precisa bater com o total de colunas.</p>
+<div class="cb"><pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th colspan="2"&gt;Vendas de 2026&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td rowspan="2"&gt;Janeiro&lt;/td&gt;
+    &lt;td&gt;Loja A: 120&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Loja B: 95&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Monte uma tabela de duas colunas em que o título "Frutas" ocupa as duas colunas e "Banana" e "Manga" aparecem abaixo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;th colspan="2"&gt;Frutas&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Banana&lt;/td&gt;&lt;td&gt;Manga&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m3-tabela-acessivel">
+<h3>Tabelas acessíveis: caption e scope</h3>
+<p>Um leitor de tela lê uma tabela célula por célula, e precisa saber a qual cabeçalho cada dado pertence. O <code>caption</code> dá um título à tabela. O <code>scope="col"</code> ou <code>scope="row"</code> no <code>th</code> diz se o cabeçalho vale para a coluna ou para a linha.</p>
+<div class="cb"><pre><code>&lt;table&gt;
+  &lt;caption&gt;Preços de janeiro&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Produto&lt;/th&gt;&lt;th scope="col"&gt;Preço&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Pão&lt;/th&gt;&lt;td&gt;R$ 1,50&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva uma tabela de três alunos com nota de matemática e de português, com <code>caption</code> e <code>scope</code> em todos os cabeçalhos.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;table&gt;
+  &lt;caption&gt;Notas do 1º bimestre&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Aluno&lt;/th&gt;&lt;th scope="col"&gt;Matemática&lt;/th&gt;&lt;th scope="col"&gt;Português&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Ana&lt;/th&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Bruno&lt;/th&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Clara&lt;/th&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-tabela-css">
+<h3>Tabelas bonitas e responsivas</h3>
+<p>Uma tabela bem estilizada é fácil de ler: linhas alternadas, números alinhados à direita, cabeçalho fixo e, no celular, rolagem lateral dentro de um contêiner (nunca a página inteira).</p>
+<div class="pg" data-title="Tabela estilizada">
+<textarea spellcheck="false" aria-label="Código: tabela estilizada">
+<div class="rolagem">
+  <table>
+    <caption>Vendas do trimestre (exemplo)</caption>
+    <thead>
+      <tr><th>Produto</th><th>Jan</th><th>Fev</th><th>Mar</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Camiseta</td><td>120</td><td>98</td><td>143</td><td>361</td></tr>
+      <tr><td>Boné</td><td>45</td><td>60</td><td>52</td><td>157</td></tr>
+      <tr><td>Mochila</td><td>30</td><td>41</td><td>38</td><td>109</td></tr>
+      <tr><td>Garrafa</td><td>88</td><td>75</td><td>91</td><td>254</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  body { font-family: system-ui; }
+  .rolagem { overflow-x: auto; max-height: 220px; }
+  table { border-collapse: collapse; width: 100%; min-width: 420px; }
+  caption { text-align: left; font-weight: bold; padding-bottom: 8px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #e2e5f0; }
+  th { position: sticky; top: 0; background: #0b1f4b; color: white; text-align: left; }
+  td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:nth-child(even) { background: #f4f6fb; }
+  tbody tr:hover { background: #ffe0ec; }
+  td:last-child { font-weight: bold; }
+</style></textarea>
+</div>
+<p><code>font-variant-numeric: tabular-nums</code> faz todos os algarismos terem a mesma largura, alinhando os números em colunas.</p>
+</article>
+
 <article class="les" id="a-forms">
 <h3>Formulários</h3>
 <p>Um <code>&lt;form&gt;</code> agrupa campos e os envia para o endereço do atributo <code>action</code>. Cada campo precisa de um <code>name</code> (o nome do dado enviado) e de um <code>&lt;label&gt;</code> ligado a ele pelo <code>for</code> igual ao <code>id</code> do campo. Clicar no rótulo foca o campo, e o leitor de tela lê o rótulo.</p>
@@ -745,42 +835,6 @@ body.locked > :not(#gate){display:none!important}
 <div class="tip"><p><code>placeholder</code> não substitui <code>label</code>: ele some quando a pessoa digita e costuma ter pouco contraste.</p></div>
 </article>
 
-<article class="les" id="a-tabela-css">
-<h3>Tabelas bonitas e responsivas</h3>
-<p>Uma tabela bem estilizada é fácil de ler: linhas alternadas, números alinhados à direita, cabeçalho fixo e, no celular, rolagem lateral dentro de um contêiner (nunca a página inteira).</p>
-<div class="pg" data-title="Tabela estilizada">
-<textarea spellcheck="false" aria-label="Código: tabela estilizada">
-<div class="rolagem">
-  <table>
-    <caption>Vendas do trimestre (exemplo)</caption>
-    <thead>
-      <tr><th>Produto</th><th>Jan</th><th>Fev</th><th>Mar</th><th>Total</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Camiseta</td><td>120</td><td>98</td><td>143</td><td>361</td></tr>
-      <tr><td>Boné</td><td>45</td><td>60</td><td>52</td><td>157</td></tr>
-      <tr><td>Mochila</td><td>30</td><td>41</td><td>38</td><td>109</td></tr>
-      <tr><td>Garrafa</td><td>88</td><td>75</td><td>91</td><td>254</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<style>
-  body { font-family: system-ui; }
-  .rolagem { overflow-x: auto; max-height: 220px; }
-  table { border-collapse: collapse; width: 100%; min-width: 420px; }
-  caption { text-align: left; font-weight: bold; padding-bottom: 8px; }
-  th, td { padding: 10px 12px; border-bottom: 1px solid #e2e5f0; }
-  th { position: sticky; top: 0; background: #0b1f4b; color: white; text-align: left; }
-  td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
-  tbody tr:nth-child(even) { background: #f4f6fb; }
-  tbody tr:hover { background: #ffe0ec; }
-  td:last-child { font-weight: bold; }
-</style></textarea>
-</div>
-<p><code>font-variant-numeric: tabular-nums</code> faz todos os algarismos terem a mesma largura, alinhando os números em colunas.</p>
-</article>
-
 <article class="les" id="a-inputs">
 <h3>Tipos de input em detalhe</h3>
 <p>Escolher o tipo certo dá validação automática, o teclado certo no celular e componentes prontos, como calendário e seletor de cor.</p>
@@ -812,6 +866,109 @@ body.locked > :not(#gate){display:none!important}
 <p>O <code>&lt;datalist&gt;</code> sugere opções mas deixa a pessoa digitar outra coisa, diferente do <code>&lt;select&gt;</code>. E <code>accept</code> limita os tipos de arquivo no seletor.</p>
 </article>
 
+<article class="les" id="m3-checkbox">
+<h3>Caixas de seleção em grupo</h3>
+<p>Use <code>checkbox</code> quando o usuário pode marcar <strong>várias</strong> opções, e <code>radio</code> quando só pode escolher <strong>uma</strong>. Os checkboxes de um grupo recebem o mesmo <code>name</code>, e cada um envia o seu <code>value</code> quando marcado. Coloque o grupo dentro de um <code>fieldset</code> com <code>legend</code>.</p>
+<div class="cb"><pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Ingredientes extras&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="extra" value="queijo"&gt; Queijo&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="extra" value="bacon"&gt; Bacon&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um grupo de checkboxes para escolher dias da semana em que o usuário quer receber e-mails, com <code>fieldset</code> e <code>legend</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Dias para receber e-mails&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="dia" value="seg"&gt; Segunda&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="dia" value="qua"&gt; Quarta&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="dia" value="sex"&gt; Sexta&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m3-range-number">
+<h3>Valores numéricos: number e range</h3>
+<p>Para um número exato, use <code>type="number"</code> com <code>min</code>, <code>max</code> e <code>step</code>. Para escolher um valor aproximado numa faixa, como volume, use <code>type="range"</code>. O <code>step</code> define o salto permitido: com <code>step="2"</code>, o campo aceita 2, 4, 6 e assim por diante.</p>
+<div class="cb"><pre><code>&lt;label&gt;Quantidade &lt;input type="number" name="qtd" min="1" max="10" step="1" value="1"&gt;&lt;/label&gt;
+&lt;label&gt;Volume &lt;input type="range" name="volume" min="0" max="100" value="50"&gt;&lt;/label&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um campo de quantidade de ingressos de 1 a 6 e um controle de brilho de 0 a 100 que comece em 70.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label&gt;Ingressos &lt;input type="number" name="ingressos" min="1" max="6" value="1"&gt;&lt;/label&gt;
+&lt;label&gt;Brilho &lt;input type="range" name="brilho" min="0" max="100" value="70"&gt;&lt;/label&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m3-date-time">
+<h3>Datas e horas nos formulários</h3>
+<p>Os tipos <code>date</code>, <code>time</code>, <code>datetime-local</code> e <code>month</code> abrem um seletor nativo no navegador, o que evita formatos confusos. O valor enviado segue um formato padrão, como <code>2026-12-25</code>, e não depende da forma como o usuário escreveu.</p>
+<div class="cb"><pre><code>&lt;label&gt;Data da entrega &lt;input type="date" name="entrega"&gt;&lt;/label&gt;
+&lt;label&gt;Horário &lt;input type="time" name="hora"&gt;&lt;/label&gt;
+&lt;label&gt;Agendamento &lt;input type="datetime-local" name="quando"&gt;&lt;/label&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um campo para escolher o mês de uma assinatura e um campo de data que não aceite datas anteriores a 2026-01-01.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label&gt;Mês de início &lt;input type="month" name="inicio"&gt;&lt;/label&gt;
+&lt;label&gt;Data &lt;input type="date" name="data" min="2026-01-01"&gt;&lt;/label&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m3-textarea">
+<h3>Textos longos: textarea com limite</h3>
+<p>O <code>textarea</code> aceita um texto de várias linhas. Use <code>rows</code> para a altura inicial e <code>maxlength</code> para limitar o tamanho. O contador de caracteres, quando existir, deve estar ligado ao campo com <code>aria-describedby</code>, para que o leitor de tela o anuncie.</p>
+<div class="cb"><pre><code>&lt;label for="msg"&gt;Mensagem&lt;/label&gt;
+&lt;textarea id="msg" name="msg" rows="4" maxlength="200" aria-describedby="contador"&gt;&lt;/textarea&gt;
+&lt;p id="contador"&gt;Até 200 caracteres&lt;/p&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um textarea de comentário com 5 linhas, limite de 300 caracteres e uma dica de ajuda ligada por <code>aria-describedby</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label for="coment"&gt;Comentário&lt;/label&gt;
+&lt;textarea id="coment" name="coment" rows="5" maxlength="300" aria-describedby="ajuda"&gt;&lt;/textarea&gt;
+&lt;p id="ajuda"&gt;Até 300 caracteres.&lt;/p&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m3-file">
+<h3>Envio de arquivos: input file</h3>
+<p>O <code>input type="file"</code> deixa o usuário escolher um arquivo do computador. O atributo <code>accept</code> limita os tipos aceitos, e <code>multiple</code> permite escolher mais de um arquivo. Para enviar arquivos, o <code>form</code> precisa usar <code>method="post"</code> e <code>enctype="multipart/form-data"</code>.</p>
+<div class="cb"><pre><code>&lt;form action="enviar.html" method="post" enctype="multipart/form-data"&gt;
+  &lt;label&gt;Foto do prato &lt;input type="file" name="foto" accept="image/*"&gt;&lt;/label&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um campo que aceite vários PDFs ao mesmo tempo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label&gt;Documentos &lt;input type="file" name="docs" accept="application/pdf" multiple&gt;&lt;/label&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m3-disabled-readonly">
+<h3>Campo desabilitado e campo somente leitura</h3>
+<p>Um campo com <code>disabled</code> aparece apagado, não pode ser editado e não é enviado com o formulário. Um campo com <code>readonly</code> continua sendo enviado, mas o usuário não consegue alterá-lo. Use <code>readonly</code> para mostrar um valor que já foi definido, como um número de pedido.</p>
+<div class="cb"><pre><code>&lt;label&gt;Pedido &lt;input type="text" name="pedido" value="4821" readonly&gt;&lt;/label&gt;
+&lt;label&gt;Cupom &lt;input type="text" name="cupom" disabled&gt;&lt;/label&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Mostre um campo de código de rastreio com valor <code>BR123</code> que o usuário não possa alterar, mas que seja enviado junto com o formulário.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label&gt;Rastreio &lt;input type="text" name="rastreio" value="BR123" readonly&gt;&lt;/label&gt;</code></pre></div>
+<p>Com <code>disabled</code> o valor não seria enviado; por isso escolhemos <code>readonly</code>.</p>
+</details>
+</article>
+
+<article class="les" id="m3-autocomplete">
+<h3>Preenchimento automático: autocomplete</h3>
+<p>O atributo <code>autocomplete</code> diz ao navegador qual informação pessoal vai em cada campo, para que ele preencha sozinho. Use os valores padronizados, como <code>name</code>, <code>email</code>, <code>tel</code>, <code>street-address</code> e <code>postal-code</code>. Isso poupa tempo e ajuda quem tem dificuldade para digitar.</p>
+<div class="cb"><pre><code>&lt;label&gt;Nome &lt;input type="text" name="nome" autocomplete="name"&gt;&lt;/label&gt;
+&lt;label&gt;E-mail &lt;input type="email" name="email" autocomplete="email"&gt;&lt;/label&gt;
+&lt;label&gt;CEP &lt;input type="text" name="cep" autocomplete="postal-code"&gt;&lt;/label&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Adicione <code>autocomplete</code> aos campos de telefone e CEP de um formulário de entrega.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label&gt;Telefone &lt;input type="tel" name="tel" autocomplete="tel"&gt;&lt;/label&gt;
+&lt;label&gt;CEP &lt;input type="text" name="cep" autocomplete="postal-code"&gt;&lt;/label&gt;</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="a-validacao">
 <h3>Validação e mensagens de erro</h3>
 <p>O navegador valida sozinho com atributos. <code>pattern</code> aceita uma expressão regular, e a pseudo-classe <code>:user-invalid</code> estiliza o campo só depois que a pessoa interagiu com ele (sem pintar tudo de vermelho antes de ela começar).</p>
@@ -839,6 +996,67 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>Ligue a dica ao campo com <code>aria-describedby</code>: o leitor de tela lê o rótulo e depois a dica. Mensagens de erro devem dizer <strong>como corrigir</strong>: “Digite os 8 números do CEP”, não só “Campo inválido”.</p>
+</article>
+
+<article class="les" id="m3-pattern">
+<h3>Formato obrigatório: pattern</h3>
+<p>O atributo <code>pattern</code> aceita uma expressão regular que o valor precisa seguir. Por exemplo, um código com 4 dígitos. Ele funciona junto com <code>required</code> e mostra uma mensagem do navegador quando o formato não bate. Deixe claro no texto de ajuda qual formato é esperado, porque a mensagem do navegador nem sempre é clara.</p>
+<div class="cb"><pre><code>&lt;label&gt;Código do pedido
+  &lt;input type="text" name="codigo" pattern="[0-9]{4}" required aria-describedby="ajuda-codigo"&gt;
+&lt;/label&gt;
+&lt;p id="ajuda-codigo"&gt;Digite 4 números.&lt;/p&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um campo para um código de 3 letras maiúsculas, com <code>pattern</code> e uma ajuda ligada por <code>aria-describedby</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label&gt;Código &lt;input type="text" name="cod" pattern="[A-Z]{3}" required aria-describedby="ajuda"&gt;&lt;/label&gt;
+&lt;p id="ajuda"&gt;Três letras maiúsculas, sem números.&lt;/p&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-aprof-forms">
+<h3>Enviando dados: method, action e o caminho da informação</h3>
+<p>Quando alguém clica em “Enviar”, o navegador reúne os campos que têm <code>name</code> e os manda para o endereço do <code>action</code>, usando o método definido em <code>method</code>.</p>
+<div class="cb"><pre><code>&lt;form action="/buscar" method="get"&gt;
+  &lt;input name="termo" placeholder="O que você procura?"&gt;
+  &lt;button&gt;Buscar&lt;/button&gt;
+&lt;/form&gt;
+&lt;!-- ao enviar "bolo", a URL vira: /buscar?termo=bolo --&gt;</code></pre></div>
+<table class="t stack">
+<thead><tr><th>Método</th><th>Onde vão os dados</th><th>Use para</th></tr></thead>
+<tbody>
+<tr><td><code>get</code></td><td>Na URL, depois do <code>?</code></td><td>Buscas e filtros, que podem ser salvos como link</td></tr>
+<tr><td><code>post</code></td><td>No corpo da requisição, invisível na URL</td><td>Cadastros, login, mensagens e qualquer dado sensível</td></tr>
+</tbody></table>
+<p>Um campo sem <code>name</code> não é enviado, mesmo que tenha <code>id</code> e <code>label</code>. É um erro comum em formulários que parecem funcionar, mas chegam vazios ao servidor.</p>
+<div class="tip"><p>Dados enviados por GET ficam no histórico do navegador e em registros de servidores. Por isso nunca use GET para senhas.</p></div>
+<h4>Agrupando campos relacionados</h4>
+<p><code>fieldset</code> agrupa campos e <code>legend</code> dá o nome do grupo. Leitores de tela leem esse nome antes de cada opção, o que é essencial em rádios e checkboxes:</p>
+<div class="cb"><pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Forma de entrega&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="entrega" value="retirada"&gt; Retirar na loja&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="entrega" value="casa"&gt; Receber em casa&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um formulário de inscrição em newsletter com nome, e-mail e uma escolha de frequência (diária, semanal ou mensal) agrupada em <code>fieldset</code>. Confira se todos os campos têm <code>name</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;form action="/inscrever" method="post"&gt;
+  &lt;label for="nome"&gt;Nome&lt;/label&gt;
+  &lt;input id="nome" name="nome" required&gt;
+
+  &lt;label for="email"&gt;E-mail&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Frequência&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="frequencia" value="diaria"&gt; Diária&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="frequencia" value="semanal" checked&gt; Semanal&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="frequencia" value="mensal"&gt; Mensal&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;button&gt;Quero receber&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p>Usei <code>post</code> porque o formulário envia dados pessoais. Os rádios compartilham o mesmo <code>name</code>, o que garante que apenas uma opção seja enviada.</p>
+</details>
 </article>
 
 <article class="les" id="a-form-css">
@@ -895,224 +1113,6 @@ body.locked > :not(#gate){display:none!important}
 
 &lt;label for="cep2"&gt;CEP&lt;/label&gt;
 &lt;input id="cep2" name="cep" inputmode="numeric" autocomplete="postal-code"&gt;</code></pre></div>
-</article>
-
-<article class="les" id="a-aprof-forms">
-<h3>Enviando dados: method, action e o caminho da informação</h3>
-<p>Quando alguém clica em “Enviar”, o navegador reúne os campos que têm <code>name</code> e os manda para o endereço do <code>action</code>, usando o método definido em <code>method</code>.</p>
-<div class="cb"><pre><code>&lt;form action="/buscar" method="get"&gt;
-  &lt;input name="termo" placeholder="O que você procura?"&gt;
-  &lt;button&gt;Buscar&lt;/button&gt;
-&lt;/form&gt;
-&lt;!-- ao enviar "bolo", a URL vira: /buscar?termo=bolo --&gt;</code></pre></div>
-<table class="t stack">
-<thead><tr><th>Método</th><th>Onde vão os dados</th><th>Use para</th></tr></thead>
-<tbody>
-<tr><td><code>get</code></td><td>Na URL, depois do <code>?</code></td><td>Buscas e filtros, que podem ser salvos como link</td></tr>
-<tr><td><code>post</code></td><td>No corpo da requisição, invisível na URL</td><td>Cadastros, login, mensagens e qualquer dado sensível</td></tr>
-</tbody></table>
-<p>Um campo sem <code>name</code> não é enviado, mesmo que tenha <code>id</code> e <code>label</code>. É um erro comum em formulários que parecem funcionar, mas chegam vazios ao servidor.</p>
-<div class="tip"><p>Dados enviados por GET ficam no histórico do navegador e em registros de servidores. Por isso nunca use GET para senhas.</p></div>
-<h4>Agrupando campos relacionados</h4>
-<p><code>fieldset</code> agrupa campos e <code>legend</code> dá o nome do grupo. Leitores de tela leem esse nome antes de cada opção, o que é essencial em rádios e checkboxes:</p>
-<div class="cb"><pre><code>&lt;fieldset&gt;
-  &lt;legend&gt;Forma de entrega&lt;/legend&gt;
-  &lt;label&gt;&lt;input type="radio" name="entrega" value="retirada"&gt; Retirar na loja&lt;/label&gt;
-  &lt;label&gt;&lt;input type="radio" name="entrega" value="casa"&gt; Receber em casa&lt;/label&gt;
-&lt;/fieldset&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um formulário de inscrição em newsletter com nome, e-mail e uma escolha de frequência (diária, semanal ou mensal) agrupada em <code>fieldset</code>. Confira se todos os campos têm <code>name</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;form action="/inscrever" method="post"&gt;
-  &lt;label for="nome"&gt;Nome&lt;/label&gt;
-  &lt;input id="nome" name="nome" required&gt;
-
-  &lt;label for="email"&gt;E-mail&lt;/label&gt;
-  &lt;input id="email" name="email" type="email" required&gt;
-
-  &lt;fieldset&gt;
-    &lt;legend&gt;Frequência&lt;/legend&gt;
-    &lt;label&gt;&lt;input type="radio" name="frequencia" value="diaria"&gt; Diária&lt;/label&gt;
-    &lt;label&gt;&lt;input type="radio" name="frequencia" value="semanal" checked&gt; Semanal&lt;/label&gt;
-    &lt;label&gt;&lt;input type="radio" name="frequencia" value="mensal"&gt; Mensal&lt;/label&gt;
-  &lt;/fieldset&gt;
-
-  &lt;button&gt;Quero receber&lt;/button&gt;
-&lt;/form&gt;</code></pre></div>
-<p>Usei <code>post</code> porque o formulário envia dados pessoais. Os rádios compartilham o mesmo <code>name</code>, o que garante que apenas uma opção seja enviada.</p>
-</details>
-</article>
-
-<article class="les" id="m3-celulas">
-<h3>Células mescladas: colspan e rowspan</h3>
-<p>Quando um título ocupa mais de uma coluna ou uma célula ocupa mais de uma linha, use <code>colspan</code> e <code>rowspan</code>. O número indica quantas colunas ou linhas a célula cobre. Ao mesclar, conte as células que sobraram em cada linha: a soma precisa bater com o total de colunas.</p>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;tr&gt;
-    &lt;th colspan="2"&gt;Vendas de 2026&lt;/th&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-    &lt;td rowspan="2"&gt;Janeiro&lt;/td&gt;
-    &lt;td&gt;Loja A: 120&lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-    &lt;td&gt;Loja B: 95&lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/table&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Monte uma tabela de duas colunas em que o título "Frutas" ocupa as duas colunas e "Banana" e "Manga" aparecem abaixo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;tr&gt;&lt;th colspan="2"&gt;Frutas&lt;/th&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;Banana&lt;/td&gt;&lt;td&gt;Manga&lt;/td&gt;&lt;/tr&gt;
-&lt;/table&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-tabela-acessivel">
-<h3>Tabelas acessíveis: caption e scope</h3>
-<p>Um leitor de tela lê uma tabela célula por célula, e precisa saber a qual cabeçalho cada dado pertence. O <code>caption</code> dá um título à tabela. O <code>scope="col"</code> ou <code>scope="row"</code> no <code>th</code> diz se o cabeçalho vale para a coluna ou para a linha.</p>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;caption&gt;Preços de janeiro&lt;/caption&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;&lt;th scope="col"&gt;Produto&lt;/th&gt;&lt;th scope="col"&gt;Preço&lt;/th&gt;&lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;&lt;th scope="row"&gt;Pão&lt;/th&gt;&lt;td&gt;R$ 1,50&lt;/td&gt;&lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma tabela de três alunos com nota de matemática e de português, com <code>caption</code> e <code>scope</code> em todos os cabeçalhos.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;caption&gt;Notas do 1º bimestre&lt;/caption&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;&lt;th scope="col"&gt;Aluno&lt;/th&gt;&lt;th scope="col"&gt;Matemática&lt;/th&gt;&lt;th scope="col"&gt;Português&lt;/th&gt;&lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;&lt;th scope="row"&gt;Ana&lt;/th&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;th scope="row"&gt;Bruno&lt;/th&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;th scope="row"&gt;Clara&lt;/th&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-checkbox">
-<h3>Caixas de seleção em grupo</h3>
-<p>Use <code>checkbox</code> quando o usuário pode marcar <strong>várias</strong> opções, e <code>radio</code> quando só pode escolher <strong>uma</strong>. Os checkboxes de um grupo recebem o mesmo <code>name</code>, e cada um envia o seu <code>value</code> quando marcado. Coloque o grupo dentro de um <code>fieldset</code> com <code>legend</code>.</p>
-<div class="cb"><pre><code>&lt;fieldset&gt;
-  &lt;legend&gt;Ingredientes extras&lt;/legend&gt;
-  &lt;label&gt;&lt;input type="checkbox" name="extra" value="queijo"&gt; Queijo&lt;/label&gt;
-  &lt;label&gt;&lt;input type="checkbox" name="extra" value="bacon"&gt; Bacon&lt;/label&gt;
-&lt;/fieldset&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um grupo de checkboxes para escolher dias da semana em que o usuário quer receber e-mails, com <code>fieldset</code> e <code>legend</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;fieldset&gt;
-  &lt;legend&gt;Dias para receber e-mails&lt;/legend&gt;
-  &lt;label&gt;&lt;input type="checkbox" name="dia" value="seg"&gt; Segunda&lt;/label&gt;
-  &lt;label&gt;&lt;input type="checkbox" name="dia" value="qua"&gt; Quarta&lt;/label&gt;
-  &lt;label&gt;&lt;input type="checkbox" name="dia" value="sex"&gt; Sexta&lt;/label&gt;
-&lt;/fieldset&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-range-number">
-<h3>Valores numéricos: number e range</h3>
-<p>Para um número exato, use <code>type="number"</code> com <code>min</code>, <code>max</code> e <code>step</code>. Para escolher um valor aproximado numa faixa, como volume, use <code>type="range"</code>. O <code>step</code> define o salto permitido: com <code>step="2"</code>, o campo aceita 2, 4, 6 e assim por diante.</p>
-<div class="cb"><pre><code>&lt;label&gt;Quantidade &lt;input type="number" name="qtd" min="1" max="10" step="1" value="1"&gt;&lt;/label&gt;
-&lt;label&gt;Volume &lt;input type="range" name="volume" min="0" max="100" value="50"&gt;&lt;/label&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um campo de quantidade de ingressos de 1 a 6 e um controle de brilho de 0 a 100 que comece em 70.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label&gt;Ingressos &lt;input type="number" name="ingressos" min="1" max="6" value="1"&gt;&lt;/label&gt;
-&lt;label&gt;Brilho &lt;input type="range" name="brilho" min="0" max="100" value="70"&gt;&lt;/label&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-file">
-<h3>Envio de arquivos: input file</h3>
-<p>O <code>input type="file"</code> deixa o usuário escolher um arquivo do computador. O atributo <code>accept</code> limita os tipos aceitos, e <code>multiple</code> permite escolher mais de um arquivo. Para enviar arquivos, o <code>form</code> precisa usar <code>method="post"</code> e <code>enctype="multipart/form-data"</code>.</p>
-<div class="cb"><pre><code>&lt;form action="enviar.html" method="post" enctype="multipart/form-data"&gt;
-  &lt;label&gt;Foto do prato &lt;input type="file" name="foto" accept="image/*"&gt;&lt;/label&gt;
-  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
-&lt;/form&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um campo que aceite vários PDFs ao mesmo tempo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label&gt;Documentos &lt;input type="file" name="docs" accept="application/pdf" multiple&gt;&lt;/label&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-date-time">
-<h3>Datas e horas nos formulários</h3>
-<p>Os tipos <code>date</code>, <code>time</code>, <code>datetime-local</code> e <code>month</code> abrem um seletor nativo no navegador, o que evita formatos confusos. O valor enviado segue um formato padrão, como <code>2026-12-25</code>, e não depende da forma como o usuário escreveu.</p>
-<div class="cb"><pre><code>&lt;label&gt;Data da entrega &lt;input type="date" name="entrega"&gt;&lt;/label&gt;
-&lt;label&gt;Horário &lt;input type="time" name="hora"&gt;&lt;/label&gt;
-&lt;label&gt;Agendamento &lt;input type="datetime-local" name="quando"&gt;&lt;/label&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um campo para escolher o mês de uma assinatura e um campo de data que não aceite datas anteriores a 2026-01-01.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label&gt;Mês de início &lt;input type="month" name="inicio"&gt;&lt;/label&gt;
-&lt;label&gt;Data &lt;input type="date" name="data" min="2026-01-01"&gt;&lt;/label&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-textarea">
-<h3>Textos longos: textarea com limite</h3>
-<p>O <code>textarea</code> aceita um texto de várias linhas. Use <code>rows</code> para a altura inicial e <code>maxlength</code> para limitar o tamanho. O contador de caracteres, quando existir, deve estar ligado ao campo com <code>aria-describedby</code>, para que o leitor de tela o anuncie.</p>
-<div class="cb"><pre><code>&lt;label for="msg"&gt;Mensagem&lt;/label&gt;
-&lt;textarea id="msg" name="msg" rows="4" maxlength="200" aria-describedby="contador"&gt;&lt;/textarea&gt;
-&lt;p id="contador"&gt;Até 200 caracteres&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um textarea de comentário com 5 linhas, limite de 300 caracteres e uma dica de ajuda ligada por <code>aria-describedby</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label for="coment"&gt;Comentário&lt;/label&gt;
-&lt;textarea id="coment" name="coment" rows="5" maxlength="300" aria-describedby="ajuda"&gt;&lt;/textarea&gt;
-&lt;p id="ajuda"&gt;Até 300 caracteres.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-autocomplete">
-<h3>Preenchimento automático: autocomplete</h3>
-<p>O atributo <code>autocomplete</code> diz ao navegador qual informação pessoal vai em cada campo, para que ele preencha sozinho. Use os valores padronizados, como <code>name</code>, <code>email</code>, <code>tel</code>, <code>street-address</code> e <code>postal-code</code>. Isso poupa tempo e ajuda quem tem dificuldade para digitar.</p>
-<div class="cb"><pre><code>&lt;label&gt;Nome &lt;input type="text" name="nome" autocomplete="name"&gt;&lt;/label&gt;
-&lt;label&gt;E-mail &lt;input type="email" name="email" autocomplete="email"&gt;&lt;/label&gt;
-&lt;label&gt;CEP &lt;input type="text" name="cep" autocomplete="postal-code"&gt;&lt;/label&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Adicione <code>autocomplete</code> aos campos de telefone e CEP de um formulário de entrega.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label&gt;Telefone &lt;input type="tel" name="tel" autocomplete="tel"&gt;&lt;/label&gt;
-&lt;label&gt;CEP &lt;input type="text" name="cep" autocomplete="postal-code"&gt;&lt;/label&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-pattern">
-<h3>Formato obrigatório: pattern</h3>
-<p>O atributo <code>pattern</code> aceita uma expressão regular que o valor precisa seguir. Por exemplo, um código com 4 dígitos. Ele funciona junto com <code>required</code> e mostra uma mensagem do navegador quando o formato não bate. Deixe claro no texto de ajuda qual formato é esperado, porque a mensagem do navegador nem sempre é clara.</p>
-<div class="cb"><pre><code>&lt;label&gt;Código do pedido
-  &lt;input type="text" name="codigo" pattern="[0-9]{4}" required aria-describedby="ajuda-codigo"&gt;
-&lt;/label&gt;
-&lt;p id="ajuda-codigo"&gt;Digite 4 números.&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um campo para um código de 3 letras maiúsculas, com <code>pattern</code> e uma ajuda ligada por <code>aria-describedby</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label&gt;Código &lt;input type="text" name="cod" pattern="[A-Z]{3}" required aria-describedby="ajuda"&gt;&lt;/label&gt;
-&lt;p id="ajuda"&gt;Três letras maiúsculas, sem números.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m3-disabled-readonly">
-<h3>Campo desabilitado e campo somente leitura</h3>
-<p>Um campo com <code>disabled</code> aparece apagado, não pode ser editado e não é enviado com o formulário. Um campo com <code>readonly</code> continua sendo enviado, mas o usuário não consegue alterá-lo. Use <code>readonly</code> para mostrar um valor que já foi definido, como um número de pedido.</p>
-<div class="cb"><pre><code>&lt;label&gt;Pedido &lt;input type="text" name="pedido" value="4821" readonly&gt;&lt;/label&gt;
-&lt;label&gt;Cupom &lt;input type="text" name="cupom" disabled&gt;&lt;/label&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Mostre um campo de código de rastreio com valor <code>BR123</code> que o usuário não possa alterar, mas que seja enviado junto com o formulário.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label&gt;Rastreio &lt;input type="text" name="rastreio" value="BR123" readonly&gt;&lt;/label&gt;</code></pre></div>
-<p>Com <code>disabled</code> o valor não seria enviado; por isso escolhemos <code>readonly</code>.</p>
-</details>
 </article>
 
 <article class="les" id="m3-login">

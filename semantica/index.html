@@ -729,19 +729,20 @@ body.locked > :not(#gate){display:none!important}
 </div>
 </article>
 
-<article class="les" id="a-acess">
-<h3>Acessibilidade desde o começo</h3>
-<p>Cerca de 1 em cada 6 pessoas no mundo tem alguma deficiência (estimativa da OMS). Um site acessível funciona para todas elas, e quase sempre fica melhor para todo mundo. As regras básicas:</p>
-<ul>
-  <li><strong>Textos alternativos</strong> em toda imagem que informa algo.</li>
-  <li><strong>Títulos em ordem</strong>: leitores de tela navegam por eles como um sumário.</li>
-  <li><strong><code>&lt;button&gt;</code> para ações e <code>&lt;a&gt;</code> para navegação.</strong> Uma <code>div</code> clicável não recebe foco do teclado nem é anunciada como botão.</li>
-  <li><strong>Todo campo de formulário com <code>&lt;label&gt;</code></strong> (você verá no próximo módulo).</li>
-  <li><strong>Links com texto que faz sentido sozinho</strong>: “Ver preços dos planos”, não “clique aqui”.</li>
-  <li><strong>Idioma declarado</strong> com <code>lang="pt-BR"</code>.</li>
-  <li><strong>Primeira regra do ARIA:</strong> não use ARIA se existe um elemento HTML que já faz aquilo. <code>&lt;button&gt;</code> é sempre melhor que <code>&lt;div role="button"&gt;</code>.</li>
-</ul>
-<div class="tip"><p>Teste agora: abra qualquer site e navegue só com <code>Tab</code>, <code>Shift+Tab</code> e <code>Enter</code>. Se você se perder, um usuário de teclado também vai se perder.</p></div>
+<article class="les" id="m2-regioes">
+<h3>Regiões da página para leitores de tela</h3>
+<p>Leitores de tela pulam de uma região para outra, chamadas de <em>landmarks</em>. Elementos como <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code> e <code>footer</code> criam essas regiões sozinhos. Uma página deve ter um único <code>main</code>, que contém o conteúdo principal, e cada <code>nav</code> precisa de um nome quando houver mais de uma.</p>
+<div class="cb"><pre><code>&lt;header&gt;...&lt;/header&gt;
+&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;aside aria-label="Relacionados"&gt;...&lt;/aside&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Numa página com dois menus, um no topo e outro no rodapé, dê um nome a cada <code>nav</code> para que o leitor de tela os diferencie.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Rodapé"&gt;...&lt;/nav&gt;</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-texto-sem">
@@ -797,6 +798,121 @@ body.locked > :not(#gate){display:none!important}
 </div>
 </article>
 
+<article class="les" id="m2-botao-link">
+<h3>Botão ou link?</h3>
+<p>Um <code>a</code> leva a outra página ou a um lugar da mesma página. Um <code>button</code> executa uma ação, como abrir um menu ou enviar um formulário. Essa diferença define o comportamento com o teclado: o <code>button</code> já responde a Enter e a Espaço, e o <code>a</code> responde a Enter.</p>
+<div class="cb"><pre><code>&lt;a href="contato.html"&gt;Fale conosco&lt;/a&gt;
+&lt;button type="button"&gt;Abrir menu&lt;/button&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Um elemento <code>div</code> com a classe <code>botao-menu</code> abre o menu quando clicado. Troque-o por um elemento correto.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;button type="button" class="botao-menu"&gt;Abrir menu&lt;/button&gt;</code></pre></div>
+<p>Com <code>button</code>, o teclado funciona sem código extra e o leitor de tela anuncia o papel correto.</p>
+</details>
+</article>
+
+<article class="les" id="a-acess">
+<h3>Acessibilidade desde o começo</h3>
+<p>Cerca de 1 em cada 6 pessoas no mundo tem alguma deficiência (estimativa da OMS). Um site acessível funciona para todas elas, e quase sempre fica melhor para todo mundo. As regras básicas:</p>
+<ul>
+  <li><strong>Textos alternativos</strong> em toda imagem que informa algo.</li>
+  <li><strong>Títulos em ordem</strong>: leitores de tela navegam por eles como um sumário.</li>
+  <li><strong><code>&lt;button&gt;</code> para ações e <code>&lt;a&gt;</code> para navegação.</strong> Uma <code>div</code> clicável não recebe foco do teclado nem é anunciada como botão.</li>
+  <li><strong>Todo campo de formulário com <code>&lt;label&gt;</code></strong> (você verá no próximo módulo).</li>
+  <li><strong>Links com texto que faz sentido sozinho</strong>: “Ver preços dos planos”, não “clique aqui”.</li>
+  <li><strong>Idioma declarado</strong> com <code>lang="pt-BR"</code>.</li>
+  <li><strong>Primeira regra do ARIA:</strong> não use ARIA se existe um elemento HTML que já faz aquilo. <code>&lt;button&gt;</code> é sempre melhor que <code>&lt;div role="button"&gt;</code>.</li>
+</ul>
+<div class="tip"><p>Teste agora: abra qualquer site e navegue só com <code>Tab</code>, <code>Shift+Tab</code> e <code>Enter</code>. Se você se perder, um usuário de teclado também vai se perder.</p></div>
+</article>
+
+<article class="les" id="m2-alt">
+<h3>Texto alternativo: informativo ou decorativo</h3>
+<p>Uma imagem informativa precisa de um <code>alt</code> que diga o que ela mostra e por que importa. Uma imagem decorativa, que não acrescenta nada ao conteúdo, recebe <code>alt=""</code>, vazio, para que o leitor de tela a ignore.</p>
+<div class="cb"><pre><code>&lt;img src="grafico.png" alt="Vendas dobraram de janeiro a junho"&gt;
+&lt;img src="linha-decorativa.png" alt=""&gt;</code></pre></div>
+<div class="tip"><p>Se a imagem traz um dado importante, como um gráfico, descreva o dado no <code>alt</code> ou no texto ao lado. Não escreva "imagem de" no início.</p></div>
+<h4>Desafio</h4>
+<p>Classifique estas três imagens como informativas ou decorativas e escreva o <code>alt</code> de cada uma: uma foto de um prato de comida, um ícone de seta sem significado e um mapa que indica o caminho até a loja.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;img src="prato.jpg" alt="Prato de arroz com feijão e bife"&gt;
+&lt;img src="seta.svg" alt=""&gt;
+&lt;img src="mapa.png" alt="Mapa: da estação, siga 300 m para a Rua Verde"&gt;</code></pre></div>
+<p>A foto e o mapa são informativos. A seta não acrescenta nada, então fica com <code>alt</code> vazio.</p>
+</details>
+</article>
+
+<article class="les" id="m2-svg-icone">
+<h3>Ícones e SVG acessíveis</h3>
+<p>Ícones costumam ser SVG, e eles precisam de um nome quando transmitem informação. Se o ícone estiver sozinho num botão, o <code>aria-label</code> no botão basta. Dentro de um SVG informativo, use <code>role="img"</code> com <code>aria-label</code>, ou um elemento <code>title</code>.</p>
+<div class="cb"><pre><code>&lt;button type="button" aria-label="Buscar"&gt;
+  &lt;svg aria-hidden="true" width="16" height="16"&gt;...&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;svg role="img" aria-label="Alerta: estoque baixo" width="16" height="16"&gt;...&lt;/svg&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um botão de lixeira com um ícone SVG que tenha nome acessível para leitores de tela.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;button type="button" aria-label="Excluir item"&gt;
+  &lt;svg aria-hidden="true" width="16" height="16"&gt;...&lt;/svg&gt;
+&lt;/button&gt;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m2-foco">
+<h3>Ordem de foco e navegação pelo teclado</h3>
+<p>Muita gente navega com <kbd>Tab</kbd>. A ordem de foco segue a ordem do HTML, por isso a ordem do código importa. O <code>tabindex="0"</code> coloca um elemento na sequência de foco, e o <code>tabindex="-1"</code> só permite foco por script. Evite valores positivos como <code>tabindex="3"</code>, porque eles quebram a ordem natural.</p>
+<div class="cb"><pre><code>&lt;div tabindex="0" role="button"&gt;Abrir&lt;/div&gt;   &lt;!-- prefira &lt;button&gt; --&gt;</code></pre></div>
+<p>Nunca remova o contorno de foco sem colocar outro no lugar. Use <code>:focus-visible</code> no CSS para mostrar o contorno apenas na navegação pelo teclado.</p>
+<h4>Desafio</h4>
+<p>Percorra a sua página de receita com <kbd>Tab</kbd> e anote se a ordem de foco faz sentido. Se algo estiver fora de ordem, corrija o HTML, sem usar <code>tabindex</code> positivo.</p>
+<details><summary>Ver uma solução</summary>
+<p>A ordem certa segue a leitura da página, de cima para baixo. Se um botão aparece antes de um título no HTML, mova-o no código; não use <code>tabindex</code> para reordenar.</p>
+</details>
+</article>
+
+<article class="les" id="m2-contraste">
+<h3>Contraste de cor</h3>
+<p>Texto com pouco contraste com o fundo fica difícil de ler, principalmente para quem tem baixa visão. Como regra geral, o texto normal precisa de contraste de pelo menos <strong>4,5:1</strong> com o fundo, e o texto grande (a partir de 24 px, ou 18,66 px em negrito) precisa de <strong>3:1</strong>. Além disso, não use só a cor para transmitir uma informação: um erro precisa de texto ou ícone, não só de vermelho.</p>
+<div class="tip"><p>Ferramentas como o WebAIM Contrast Checker mostram a razão de contraste entre duas cores. Teste a sua paleta antes de publicar.</p></div>
+<h4>Desafio</h4>
+<p>Um campo de erro aparece só em vermelho, sem texto. Escreva o HTML que mostre a mensagem "E-mail inválido" com um ícone e texto.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p class="erro"&gt;&lt;span aria-hidden="true"&gt;⚠&lt;/span&gt; E-mail inválido&lt;/p&gt;</code></pre></div>
+<p>O texto transmite o erro mesmo para quem não enxerga a cor.</p>
+</details>
+</article>
+
+<article class="les" id="m2-movimento-zoom">
+<h3>Movimento reduzido e zoom</h3>
+<p>Algumas pessoas sentem enjoo com animações, e outras ampliam o texto do navegador. Para respeitar essas necessidades, use <code>prefers-reduced-motion</code> no CSS, e defina tamanhos de texto em <code>rem</code>, que crescem com a preferência do usuário. Nunca bloqueie o zoom com <code>user-scalable=no</code> na <code>meta viewport</code>.</p>
+<div class="cb"><pre><code>@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+body { font-size: 1rem; }</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva a regra CSS que desliga animações para quem pediu movimento reduzido, e confira se a sua <code>meta viewport</code> permite o zoom.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+&lt;!-- na head: --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre></div>
+<p>A <code>meta viewport</code> sem <code>user-scalable=no</code> mantém o zoom liberado.</p>
+</details>
+</article>
+
+<article class="les" id="m2-lang-trecho">
+<h3>Idioma de um trecho: lang no span</h3>
+<p>Se uma palavra ou frase está num idioma diferente da página, marque-a com <code>lang</code>. O leitor de tela muda a pronúncia, e o tradutor do navegador não tenta traduzi-la.</p>
+<div class="cb"><pre><code>&lt;p&gt;Na aula, aprendemos o termo &lt;span lang="en"&gt;responsive design&lt;/span&gt;.&lt;/p&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva uma frase em português que contenha a palavra <em>deadline</em> em inglês, marcada com <code>lang</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p&gt;O &lt;span lang="en"&gt;deadline&lt;/span&gt; do projeto é sexta.&lt;/p&gt;</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="a-aria">
 <h3>ARIA na medida certa</h3>
 <p>ARIA são atributos que dão informações extras para tecnologias assistivas quando o HTML sozinho não basta. Regra de ouro: <strong>HTML nativo primeiro, ARIA só quando necessário</strong>. ARIA errado é pior que nenhum.</p>
@@ -818,6 +934,19 @@ body.locked > :not(#gate){display:none!important}
 &lt;/section&gt;
 
 &lt;p aria-live="polite" id="status"&gt;&lt;/p&gt;</code></pre></div>
+</article>
+
+<article class="les" id="m2-aria-live">
+<h3>Mensagens que aparecem sem recarregar: aria-live</h3>
+<p>Quando uma mensagem surge na tela sem a página recarregar, como "Item adicionado ao carrinho", o leitor de tela pode não anunciá-la. A região <code>aria-live="polite"</code> anuncia a mudança quando o leitor estiver livre. Use <code>role="status"</code>, que já tem esse comportamento. Para erros urgentes, <code>aria-live="assertive"</code> interrompe a leitura, por isso use com moderação.</p>
+<div class="cb"><pre><code>&lt;div role="status" id="aviso"&gt;&lt;/div&gt;
+&lt;!-- depois, pelo JavaScript: --&gt;
+&lt;!-- aviso.textContent = "Item adicionado ao carrinho"; --&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie uma região de status vazia com id <code>mensagem</code> que anuncie mudanças sem interromper o leitor.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;div role="status" id="mensagem"&gt;&lt;/div&gt;</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-leitor">
@@ -873,135 +1002,6 @@ body.locked > :not(#gate){display:none!important}
   &lt;span aria-hidden="true"&gt;❝&lt;/span&gt;
 &lt;/section&gt;</code></pre></div>
 <p>O <code>aria-labelledby</code> dá nome à seção usando o próprio título, e o ícone decorativo fica escondido dos leitores de tela.</p>
-</details>
-</article>
-
-<article class="les" id="m2-regioes">
-<h3>Regiões da página para leitores de tela</h3>
-<p>Leitores de tela pulam de uma região para outra, chamadas de <em>landmarks</em>. Elementos como <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code> e <code>footer</code> criam essas regiões sozinhos. Uma página deve ter um único <code>main</code>, que contém o conteúdo principal, e cada <code>nav</code> precisa de um nome quando houver mais de uma.</p>
-<div class="cb"><pre><code>&lt;header&gt;...&lt;/header&gt;
-&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
-&lt;main&gt;...&lt;/main&gt;
-&lt;aside aria-label="Relacionados"&gt;...&lt;/aside&gt;
-&lt;footer&gt;...&lt;/footer&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Numa página com dois menus, um no topo e outro no rodapé, dê um nome a cada <code>nav</code> para que o leitor de tela os diferencie.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
-&lt;nav aria-label="Rodapé"&gt;...&lt;/nav&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m2-foco">
-<h3>Ordem de foco e navegação pelo teclado</h3>
-<p>Muita gente navega com <kbd>Tab</kbd>. A ordem de foco segue a ordem do HTML, por isso a ordem do código importa. O <code>tabindex="0"</code> coloca um elemento na sequência de foco, e o <code>tabindex="-1"</code> só permite foco por script. Evite valores positivos como <code>tabindex="3"</code>, porque eles quebram a ordem natural.</p>
-<div class="cb"><pre><code>&lt;div tabindex="0" role="button"&gt;Abrir&lt;/div&gt;   &lt;!-- prefira &lt;button&gt; --&gt;</code></pre></div>
-<p>Nunca remova o contorno de foco sem colocar outro no lugar. Use <code>:focus-visible</code> no CSS para mostrar o contorno apenas na navegação pelo teclado.</p>
-<h4>Desafio</h4>
-<p>Percorra a sua página de receita com <kbd>Tab</kbd> e anote se a ordem de foco faz sentido. Se algo estiver fora de ordem, corrija o HTML, sem usar <code>tabindex</code> positivo.</p>
-<details><summary>Ver uma solução</summary>
-<p>A ordem certa segue a leitura da página, de cima para baixo. Se um botão aparece antes de um título no HTML, mova-o no código; não use <code>tabindex</code> para reordenar.</p>
-</details>
-</article>
-
-<article class="les" id="m2-botao-link">
-<h3>Botão ou link?</h3>
-<p>Um <code>a</code> leva a outra página ou a um lugar da mesma página. Um <code>button</code> executa uma ação, como abrir um menu ou enviar um formulário. Essa diferença define o comportamento com o teclado: o <code>button</code> já responde a Enter e a Espaço, e o <code>a</code> responde a Enter.</p>
-<div class="cb"><pre><code>&lt;a href="contato.html"&gt;Fale conosco&lt;/a&gt;
-&lt;button type="button"&gt;Abrir menu&lt;/button&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Um elemento <code>div</code> com a classe <code>botao-menu</code> abre o menu quando clicado. Troque-o por um elemento correto.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;button type="button" class="botao-menu"&gt;Abrir menu&lt;/button&gt;</code></pre></div>
-<p>Com <code>button</code>, o teclado funciona sem código extra e o leitor de tela anuncia o papel correto.</p>
-</details>
-</article>
-
-<article class="les" id="m2-alt">
-<h3>Texto alternativo: informativo ou decorativo</h3>
-<p>Uma imagem informativa precisa de um <code>alt</code> que diga o que ela mostra e por que importa. Uma imagem decorativa, que não acrescenta nada ao conteúdo, recebe <code>alt=""</code>, vazio, para que o leitor de tela a ignore.</p>
-<div class="cb"><pre><code>&lt;img src="grafico.png" alt="Vendas dobraram de janeiro a junho"&gt;
-&lt;img src="linha-decorativa.png" alt=""&gt;</code></pre></div>
-<div class="tip"><p>Se a imagem traz um dado importante, como um gráfico, descreva o dado no <code>alt</code> ou no texto ao lado. Não escreva "imagem de" no início.</p></div>
-<h4>Desafio</h4>
-<p>Classifique estas três imagens como informativas ou decorativas e escreva o <code>alt</code> de cada uma: uma foto de um prato de comida, um ícone de seta sem significado e um mapa que indica o caminho até a loja.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;img src="prato.jpg" alt="Prato de arroz com feijão e bife"&gt;
-&lt;img src="seta.svg" alt=""&gt;
-&lt;img src="mapa.png" alt="Mapa: da estação, siga 300 m para a Rua Verde"&gt;</code></pre></div>
-<p>A foto e o mapa são informativos. A seta não acrescenta nada, então fica com <code>alt</code> vazio.</p>
-</details>
-</article>
-
-<article class="les" id="m2-svg-icone">
-<h3>Ícones e SVG acessíveis</h3>
-<p>Ícones costumam ser SVG, e eles precisam de um nome quando transmitem informação. Se o ícone estiver sozinho num botão, o <code>aria-label</code> no botão basta. Dentro de um SVG informativo, use <code>role="img"</code> com <code>aria-label</code>, ou um elemento <code>title</code>.</p>
-<div class="cb"><pre><code>&lt;button type="button" aria-label="Buscar"&gt;
-  &lt;svg aria-hidden="true" width="16" height="16"&gt;...&lt;/svg&gt;
-&lt;/button&gt;
-
-&lt;svg role="img" aria-label="Alerta: estoque baixo" width="16" height="16"&gt;...&lt;/svg&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um botão de lixeira com um ícone SVG que tenha nome acessível para leitores de tela.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;button type="button" aria-label="Excluir item"&gt;
-  &lt;svg aria-hidden="true" width="16" height="16"&gt;...&lt;/svg&gt;
-&lt;/button&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m2-aria-live">
-<h3>Mensagens que aparecem sem recarregar: aria-live</h3>
-<p>Quando uma mensagem surge na tela sem a página recarregar, como "Item adicionado ao carrinho", o leitor de tela pode não anunciá-la. A região <code>aria-live="polite"</code> anuncia a mudança quando o leitor estiver livre. Use <code>role="status"</code>, que já tem esse comportamento. Para erros urgentes, <code>aria-live="assertive"</code> interrompe a leitura, por isso use com moderação.</p>
-<div class="cb"><pre><code>&lt;div role="status" id="aviso"&gt;&lt;/div&gt;
-&lt;!-- depois, pelo JavaScript: --&gt;
-&lt;!-- aviso.textContent = "Item adicionado ao carrinho"; --&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie uma região de status vazia com id <code>mensagem</code> que anuncie mudanças sem interromper o leitor.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;div role="status" id="mensagem"&gt;&lt;/div&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m2-contraste">
-<h3>Contraste de cor</h3>
-<p>Texto com pouco contraste com o fundo fica difícil de ler, principalmente para quem tem baixa visão. Como regra geral, o texto normal precisa de contraste de pelo menos <strong>4,5:1</strong> com o fundo, e o texto grande (a partir de 24 px, ou 18,66 px em negrito) precisa de <strong>3:1</strong>. Além disso, não use só a cor para transmitir uma informação: um erro precisa de texto ou ícone, não só de vermelho.</p>
-<div class="tip"><p>Ferramentas como o WebAIM Contrast Checker mostram a razão de contraste entre duas cores. Teste a sua paleta antes de publicar.</p></div>
-<h4>Desafio</h4>
-<p>Um campo de erro aparece só em vermelho, sem texto. Escreva o HTML que mostre a mensagem "E-mail inválido" com um ícone e texto.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p class="erro"&gt;&lt;span aria-hidden="true"&gt;⚠&lt;/span&gt; E-mail inválido&lt;/p&gt;</code></pre></div>
-<p>O texto transmite o erro mesmo para quem não enxerga a cor.</p>
-</details>
-</article>
-
-<article class="les" id="m2-movimento-zoom">
-<h3>Movimento reduzido e zoom</h3>
-<p>Algumas pessoas sentem enjoo com animações, e outras ampliam o texto do navegador. Para respeitar essas necessidades, use <code>prefers-reduced-motion</code> no CSS, e defina tamanhos de texto em <code>rem</code>, que crescem com a preferência do usuário. Nunca bloqueie o zoom com <code>user-scalable=no</code> na <code>meta viewport</code>.</p>
-<div class="cb"><pre><code>@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-body { font-size: 1rem; }</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a regra CSS que desliga animações para quem pediu movimento reduzido, e confira se a sua <code>meta viewport</code> permite o zoom.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-&lt;!-- na head: --&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre></div>
-<p>A <code>meta viewport</code> sem <code>user-scalable=no</code> mantém o zoom liberado.</p>
-</details>
-</article>
-
-<article class="les" id="m2-lang-trecho">
-<h3>Idioma de um trecho: lang no span</h3>
-<p>Se uma palavra ou frase está num idioma diferente da página, marque-a com <code>lang</code>. O leitor de tela muda a pronúncia, e o tradutor do navegador não tenta traduzi-la.</p>
-<div class="cb"><pre><code>&lt;p&gt;Na aula, aprendemos o termo &lt;span lang="en"&gt;responsive design&lt;/span&gt;.&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma frase em português que contenha a palavra <em>deadline</em> em inglês, marcada com <code>lang</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;O &lt;span lang="en"&gt;deadline&lt;/span&gt; do projeto é sexta.&lt;/p&gt;</code></pre></div>
 </details>
 </article>
 

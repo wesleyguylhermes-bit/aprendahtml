@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layout com Flexbox: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Alinhar e distribuir itens numa direção: menus, barras, cards lado a lado, centralizar qualquer coisa. 16 aulas com editor de código ao vivo, quiz e…">
+<meta name="description" content="Alinhar e distribuir itens numa direção: menus, barras, cards lado a lado, centralizar qualquer coisa. 14 aulas com editor de código ao vivo, quiz e…">
 <link rel="canonical" href="https://aprendahtml.com.br/flexbox/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/flexbox/">
 <meta property="og:title" content="Layout com Flexbox: aulas e exercícios grátis">
-<meta property="og:description" content="Alinhar e distribuir itens numa direção: menus, barras, cards lado a lado, centralizar qualquer coisa. 16 aulas com editor de código ao vivo, quiz e…">
+<meta property="og:description" content="Alinhar e distribuir itens numa direção: menus, barras, cards lado a lado, centralizar qualquer coisa. 14 aulas com editor de código ao vivo, quiz e…">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Layout com Flexbox","description":"Alinhar e distribuir itens numa direção: menus, barras, cards lado a lado, centralizar qualquer coisa. 16 aulas com editor de código ao vivo, quiz e…","url":"https://aprendahtml.com.br/flexbox/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Layout com Flexbox","description":"Alinhar e distribuir itens numa direção: menus, barras, cards lado a lado, centralizar qualquer coisa. 14 aulas com editor de código ao vivo, quiz e…","url":"https://aprendahtml.com.br/flexbox/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -696,50 +696,50 @@ body.locked > :not(#gate){display:none!important}
 </ul>
 </article>
 
-<article class="les" id="a-flex-padroes">
-<h3>Padrões do dia a dia</h3>
-<div class="pg" data-title="Menu, centralização e cards">
-<textarea spellcheck="false" aria-label="Código: padrões com flexbox">
-<nav class="menu">
-  <strong>Logo</strong>
-  <a href="#">Início</a>
-  <a href="#">Sobre</a>
-  <a class="cta" href="#">Contato</a>
-</nav>
-
-<div class="cards">
-  <article><h3>Básico</h3><p>Pouco texto.</p><a href="#">Assinar</a></article>
-  <article><h3>Pro</h3><p>Um texto bem maior, que ocupa várias linhas para mostrar que o botão continua alinhado embaixo.</p><a href="#">Assinar</a></article>
-  <article><h3>Equipe</h3><p>Texto médio aqui.</p><a href="#">Assinar</a></article>
-</div>
-
-<style>
-  body { font-family: system-ui; }
-  .menu {
-    display: flex; align-items: center; gap: 16px;
-    padding: 12px 16px; background: #0b1f4b;
-  }
-  .menu a { color: white; }
-  .menu strong { color: white; margin-right: auto; } /* empurra os links */
-  .cta { background: #e0115f; padding: 6px 14px; border-radius: 99px; }
-
-  .cards { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
-  .cards article {
-    flex: 1 1 180px;              /* cresce, encolhe, base 180px */
-    display: flex; flex-direction: column;
-    border: 1px solid #ccd; border-radius: 12px; padding: 16px;
-  }
-  .cards a { margin-top: auto; }  /* botão sempre no fim */
-</style></textarea>
-</div>
-<p>E a centralização perfeita, que antes era um quebra-cabeça:</p>
-<div class="cb"><pre><code>.pai {
+<article class="les" id="m7-eixos">
+<h3>Eixo principal e eixo transversal</h3>
+<p>Todo Flexbox tem dois eixos. O <strong>eixo principal</strong> segue a direção do <code>flex-direction</code>: em <code>row</code>, ele é horizontal; em <code>column</code>, vertical. O <strong>eixo transversal</strong> é o perpendicular. Por isso <code>justify-content</code> alinha no eixo principal e <code>align-items</code> no transversal. Quando um alinhamento parecer não funcionar, verifique qual eixo está ativo.</p>
+<div class="cb"><pre><code>.barra {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+  justify-content: space-between;  /* eixo principal: horizontal */
+  align-items: center;            /* eixo transversal: vertical */
 }</code></pre></div>
-<div class="tip"><p>Para treinar brincando, jogue o <a href="https://flexboxfroggy.com/#pt-br">Flexbox Froggy</a>, que tem versão em português.</p></div>
+<h4>Desafio</h4>
+<p>Numa coluna (<code>flex-direction: column</code>), quais propriedades centralizam os itens na vertical e na horizontal?</p>
+<details><summary>Ver uma solução</summary>
+<p>Na vertical, o eixo principal é o da coluna: use <code>justify-content: center</code>. Na horizontal, o eixo transversal: use <code>align-items: center</code>.</p>
+</details>
+</article>
+
+<article class="les" id="m7-gap">
+<h3>Espaçamento com gap</h3>
+<p>Antes, o espaço entre itens de Flexbox vinha de <code>margin</code>, e o primeiro e o último item ficavam com margem sobrando. Com <code>gap</code>, o espaço vai apenas entre os itens, e funciona bem com <code>wrap</code>, porque vale também entre as linhas.</p>
+<div class="cb"><pre><code>.lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;   /* espaço entre colunas e entre linhas */
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma lista de tags deve ter 8 px entre as tags horizontalmente e 12 px entre as linhas, quando quebrar. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 8px;   /* linha e coluna */
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m7-space">
+<h3>Distribuindo o espaço: space-between, space-around e space-evenly</h3>
+<p><code>justify-content</code> decide como o espaço livre se distribui. <code>space-between</code> cola o primeiro item à esquerda e o último à direita. <code>space-around</code> dá metade do espaço nas bordas. <code>space-evenly</code> dá o mesmo espaço em todos os lados.</p>
+<div class="cb"><pre><code>.rodape { display: flex; justify-content: space-between; }
+.botoes { display: flex; justify-content: space-evenly; }</code></pre></div>
+<h4>Desafio</h4>
+<p>Três botões devem ficar com o mesmo espaço em volta de cada um, incluindo as bordas. Qual valor usar?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>justify-content: space-evenly</code>, porque dá o mesmo espaço em todos os lados, inclusive as bordas.</p>
+</details>
 </article>
 
 <article class="les" id="a-flex-col">
@@ -805,6 +805,39 @@ body.locked > :not(#gate){display:none!important}
 <p><code>min-width: 0</code> no campo é importante: por padrão um item flex não encolhe abaixo do tamanho do seu conteúdo, o que causa estouros misteriosos.</p>
 </article>
 
+<article class="les" id="m7-flex-1-auto">
+<h3>flex: 1 e flex: auto</h3>
+<p>O atalho <code>flex</code> junta grow, shrink e basis. <code>flex: 1</code> quer dizer que o item cresce para ocupar o espaço livre e tem o mesmo tamanho dos outros com <code>flex: 1</code>. <code>flex: auto</code> parte do tamanho do conteúdo e só cresce se sobrar espaço. A diferença aparece quando os itens têm textos de tamanhos diferentes.</p>
+<div class="cb"><pre><code>.igual { flex: 1; }   /* todos ocupam a mesma parte do espaço */
+.conteudo { flex: auto; }   /* cada um ocupa o que precisa */</code></pre></div>
+<h4>Desafio</h4>
+<p>Três colunas precisam ter a mesma largura, independentemente do texto. Qual valor de <code>flex</code> usar?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>flex: 1</code>, porque ele divide o espaço livre igualmente entre as colunas.</p>
+</details>
+</article>
+
+<article class="les" id="m7-min-width">
+<h3>Textos longos dentro de Flexbox: min-width</h3>
+<p>Um item de Flexbox não encolhe menor que o seu conteúdo por padrão. Um título muito longo pode estourar a linha e empurrar os outros itens. A solução é <code>min-width: 0</code> no item, que libera o encolhimento e permite cortar ou quebrar o texto.</p>
+<div class="cb"><pre><code>.item {
+  flex: 1;
+  min-width: 0;   /* permite que o texto encolha e quebre */
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um cabeçalho tem um nome de produto longo e um botão. O nome estoura a linha. Escreva a regra que corrige isso no nome.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.nome {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}</code></pre></div>
+<p>O <code>min-width: 0</code> deixa o nome encolher, e o <code>ellipsis</code> mostra as reticências quando ele não cabe.</p>
+</details>
+</article>
+
 <article class="les" id="a-flex-wrap">
 <h3>Quebrando linhas: flex-wrap e align-content</h3>
 <p>Com <code>flex-wrap: wrap</code>, os itens que não cabem descem para a linha seguinte. É perfeito para listas de etiquetas, botões e cards de largura flexível.</p>
@@ -849,6 +882,42 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <div class="tip"><p>Cuidado: <code>order</code> e <code>flex-direction: row-reverse</code> mudam só o visual. Leitores de tela e a tecla <code>Tab</code> seguem a ordem do HTML. Se a ordem importa para entender o conteúdo, mude o HTML.</p></div>
+<span id="m7-ordem-leitura" class="alias" aria-hidden="true"></span>
+<h4>Ordem visual e ordem de leitura</h4>
+<p><code>flex-direction: row-reverse</code> e <code>order</code> mudam a ordem visual dos itens, mas não mudam a ordem do HTML. Leitores de tela e a navegação pelo teclado seguem o HTML. Se a ordem visual ficar muito diferente, quem usa teclado pode se perder. Use essas propriedades com moderação e mantenha o HTML na ordem lógica.</p>
+<div class="tip"><p>Uma regra prática: se a ordem visual precisa ser diferente da ordem do HTML para o texto fazer sentido, reescreva o HTML.</p></div>
+<h4>Desafio</h4>
+<p>Um formulário tem o botão "Enviar" antes dos campos no HTML, mas precisa aparecer no fim. O que é melhor: mudar a ordem no HTML ou usar <code>order</code>? Justifique.</p>
+<details><summary>Ver uma solução</summary>
+<p>Mudar a ordem no HTML, porque <code>order</code> deixaria a ordem de leitura e de foco diferente da ordem visual, o que confunde quem usa teclado ou leitor de tela.</p>
+</details>
+</article>
+
+<article class="les" id="m7-centralizar-card">
+<h3>Centralizando um item com margin: auto</h3>
+<p>Dentro de um container flex, <code>margin: auto</code> em um item absorve todo o espaço livre ao redor dele. Isso permite centralizar um item sozinho, ou empurrá-lo para um lado, sem mexer no <code>justify-content</code> dos outros. É o mesmo truque do <code>margin-left: auto</code> da aula de busca, mas com as quatro margens.</p>
+<div class="cb"><pre><code>.container { display: flex; }
+.centro { margin: auto; }   /* centraliza o item nas duas direções */</code></pre></div>
+<h4>Desafio</h4>
+<p>Um único botão dentro de um container flex precisa ficar no centro horizontal, enquanto os outros itens ficam à esquerda. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.container { display: flex; }
+.botao-central { margin-left: auto; margin-right: auto; }</code></pre></div>
+<p>Com margens automáticas nos dois lados, o botão fica centralizado no espaço livre.</p>
+</details>
+</article>
+
+<article class="les" id="m7-cards-altura">
+<h3>Cards com a mesma altura</h3>
+<p>Por padrão, <code>align-items: stretch</code> faz todos os itens de uma linha esticarem até a altura do mais alto. Assim, os cards de uma linha ficam com a mesma altura, mesmo com textos diferentes. Se o item tiver <code>align-self</code> ou <code>align-items</code> diferente, essa igualdade some.</p>
+<div class="cb"><pre><code>.linha { display: flex; align-items: stretch; gap: 16px; }
+.cartao { flex: 1; }   /* cada cartao ocupa a mesma largura e a mesma altura */</code></pre></div>
+<h4>Desafio</h4>
+<p>Três cards com textos de tamanhos diferentes precisam ter a mesma altura. Escreva as regras do container e dos cards.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.linha { display: flex; gap: 16px; align-items: stretch; }
+.cartao { flex: 1; }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-flex-comp">
@@ -888,6 +957,50 @@ body.locked > :not(#gate){display:none!important}
   .pontos { flex: 1; border-bottom: 2px dotted #bbc; }
 </style></textarea>
 </div>
+<span id="a-flex-padroes" class="alias" aria-hidden="true"></span>
+<h4>Padrões do dia a dia</h4>
+<div class="pg" data-title="Menu, centralização e cards">
+<textarea spellcheck="false" aria-label="Código: padrões com flexbox">
+<nav class="menu">
+  <strong>Logo</strong>
+  <a href="#">Início</a>
+  <a href="#">Sobre</a>
+  <a class="cta" href="#">Contato</a>
+</nav>
+
+<div class="cards">
+  <article><h3>Básico</h3><p>Pouco texto.</p><a href="#">Assinar</a></article>
+  <article><h3>Pro</h3><p>Um texto bem maior, que ocupa várias linhas para mostrar que o botão continua alinhado embaixo.</p><a href="#">Assinar</a></article>
+  <article><h3>Equipe</h3><p>Texto médio aqui.</p><a href="#">Assinar</a></article>
+</div>
+
+<style>
+  body { font-family: system-ui; }
+  .menu {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 16px; background: #0b1f4b;
+  }
+  .menu a { color: white; }
+  .menu strong { color: white; margin-right: auto; } /* empurra os links */
+  .cta { background: #e0115f; padding: 6px 14px; border-radius: 99px; }
+
+  .cards { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+  .cards article {
+    flex: 1 1 180px;              /* cresce, encolhe, base 180px */
+    display: flex; flex-direction: column;
+    border: 1px solid #ccd; border-radius: 12px; padding: 16px;
+  }
+  .cards a { margin-top: auto; }  /* botão sempre no fim */
+</style></textarea>
+</div>
+<p>E a centralização perfeita, que antes era um quebra-cabeça:</p>
+<div class="cb"><pre><code>.pai {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}</code></pre></div>
+<div class="tip"><p>Para treinar brincando, jogue o <a href="https://flexboxfroggy.com/#pt-br">Flexbox Froggy</a>, que tem versão em português.</p></div>
 </article>
 
 <article class="les" id="a-aprof-flex">
@@ -930,123 +1043,6 @@ body.locked > :not(#gate){display:none!important}
   margin-left: auto;   /* a margem automática ocupa todo o espaço livre à esquerda */
 }</code></pre></div>
 <p>Quando a linha quebra no celular, o botão continua encostado à direita da linha onde ele caiu.</p>
-</details>
-</article>
-
-<article class="les" id="m7-eixos">
-<h3>Eixo principal e eixo transversal</h3>
-<p>Todo Flexbox tem dois eixos. O <strong>eixo principal</strong> segue a direção do <code>flex-direction</code>: em <code>row</code>, ele é horizontal; em <code>column</code>, vertical. O <strong>eixo transversal</strong> é o perpendicular. Por isso <code>justify-content</code> alinha no eixo principal e <code>align-items</code> no transversal. Quando um alinhamento parecer não funcionar, verifique qual eixo está ativo.</p>
-<div class="cb"><pre><code>.barra {
-  display: flex;
-  justify-content: space-between;  /* eixo principal: horizontal */
-  align-items: center;            /* eixo transversal: vertical */
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Numa coluna (<code>flex-direction: column</code>), quais propriedades centralizam os itens na vertical e na horizontal?</p>
-<details><summary>Ver uma solução</summary>
-<p>Na vertical, o eixo principal é o da coluna: use <code>justify-content: center</code>. Na horizontal, o eixo transversal: use <code>align-items: center</code>.</p>
-</details>
-</article>
-
-<article class="les" id="m7-flex-1-auto">
-<h3>flex: 1 e flex: auto</h3>
-<p>O atalho <code>flex</code> junta grow, shrink e basis. <code>flex: 1</code> quer dizer que o item cresce para ocupar o espaço livre e tem o mesmo tamanho dos outros com <code>flex: 1</code>. <code>flex: auto</code> parte do tamanho do conteúdo e só cresce se sobrar espaço. A diferença aparece quando os itens têm textos de tamanhos diferentes.</p>
-<div class="cb"><pre><code>.igual { flex: 1; }   /* todos ocupam a mesma parte do espaço */
-.conteudo { flex: auto; }   /* cada um ocupa o que precisa */</code></pre></div>
-<h4>Desafio</h4>
-<p>Três colunas precisam ter a mesma largura, independentemente do texto. Qual valor de <code>flex</code> usar?</p>
-<details><summary>Ver uma solução</summary>
-<p><code>flex: 1</code>, porque ele divide o espaço livre igualmente entre as colunas.</p>
-</details>
-</article>
-
-<article class="les" id="m7-min-width">
-<h3>Textos longos dentro de Flexbox: min-width</h3>
-<p>Um item de Flexbox não encolhe menor que o seu conteúdo por padrão. Um título muito longo pode estourar a linha e empurrar os outros itens. A solução é <code>min-width: 0</code> no item, que libera o encolhimento e permite cortar ou quebrar o texto.</p>
-<div class="cb"><pre><code>.item {
-  flex: 1;
-  min-width: 0;   /* permite que o texto encolha e quebre */
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Um cabeçalho tem um nome de produto longo e um botão. O nome estoura a linha. Escreva a regra que corrige isso no nome.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.nome {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}</code></pre></div>
-<p>O <code>min-width: 0</code> deixa o nome encolher, e o <code>ellipsis</code> mostra as reticências quando ele não cabe.</p>
-</details>
-</article>
-
-<article class="les" id="m7-gap">
-<h3>Espaçamento com gap</h3>
-<p>Antes, o espaço entre itens de Flexbox vinha de <code>margin</code>, e o primeiro e o último item ficavam com margem sobrando. Com <code>gap</code>, o espaço vai apenas entre os itens, e funciona bem com <code>wrap</code>, porque vale também entre as linhas.</p>
-<div class="cb"><pre><code>.lista {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;   /* espaço entre colunas e entre linhas */
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma lista de tags deve ter 8 px entre as tags horizontalmente e 12 px entre as linhas, quando quebrar. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 8px;   /* linha e coluna */
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m7-space">
-<h3>Distribuindo o espaço: space-between, space-around e space-evenly</h3>
-<p><code>justify-content</code> decide como o espaço livre se distribui. <code>space-between</code> cola o primeiro item à esquerda e o último à direita. <code>space-around</code> dá metade do espaço nas bordas. <code>space-evenly</code> dá o mesmo espaço em todos os lados.</p>
-<div class="cb"><pre><code>.rodape { display: flex; justify-content: space-between; }
-.botoes { display: flex; justify-content: space-evenly; }</code></pre></div>
-<h4>Desafio</h4>
-<p>Três botões devem ficar com o mesmo espaço em volta de cada um, incluindo as bordas. Qual valor usar?</p>
-<details><summary>Ver uma solução</summary>
-<p><code>justify-content: space-evenly</code>, porque dá o mesmo espaço em todos os lados, inclusive as bordas.</p>
-</details>
-</article>
-
-<article class="les" id="m7-cards-altura">
-<h3>Cards com a mesma altura</h3>
-<p>Por padrão, <code>align-items: stretch</code> faz todos os itens de uma linha esticarem até a altura do mais alto. Assim, os cards de uma linha ficam com a mesma altura, mesmo com textos diferentes. Se o item tiver <code>align-self</code> ou <code>align-items</code> diferente, essa igualdade some.</p>
-<div class="cb"><pre><code>.linha { display: flex; align-items: stretch; gap: 16px; }
-.cartao { flex: 1; }   /* cada cartao ocupa a mesma largura e a mesma altura */</code></pre></div>
-<h4>Desafio</h4>
-<p>Três cards com textos de tamanhos diferentes precisam ter a mesma altura. Escreva as regras do container e dos cards.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.linha { display: flex; gap: 16px; align-items: stretch; }
-.cartao { flex: 1; }</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m7-ordem-leitura">
-<h3>Ordem visual e ordem de leitura</h3>
-<p><code>flex-direction: row-reverse</code> e <code>order</code> mudam a ordem visual dos itens, mas não mudam a ordem do HTML. Leitores de tela e a navegação pelo teclado seguem o HTML. Se a ordem visual ficar muito diferente, quem usa teclado pode se perder. Use essas propriedades com moderação e mantenha o HTML na ordem lógica.</p>
-<div class="tip"><p>Uma regra prática: se a ordem visual precisa ser diferente da ordem do HTML para o texto fazer sentido, reescreva o HTML.</p></div>
-<h4>Desafio</h4>
-<p>Um formulário tem o botão "Enviar" antes dos campos no HTML, mas precisa aparecer no fim. O que é melhor: mudar a ordem no HTML ou usar <code>order</code>? Justifique.</p>
-<details><summary>Ver uma solução</summary>
-<p>Mudar a ordem no HTML, porque <code>order</code> deixaria a ordem de leitura e de foco diferente da ordem visual, o que confunde quem usa teclado ou leitor de tela.</p>
-</details>
-</article>
-
-<article class="les" id="m7-centralizar-card">
-<h3>Centralizando um item com margin: auto</h3>
-<p>Dentro de um container flex, <code>margin: auto</code> em um item absorve todo o espaço livre ao redor dele. Isso permite centralizar um item sozinho, ou empurrá-lo para um lado, sem mexer no <code>justify-content</code> dos outros. É o mesmo truque do <code>margin-left: auto</code> da aula de busca, mas com as quatro margens.</p>
-<div class="cb"><pre><code>.container { display: flex; }
-.centro { margin: auto; }   /* centraliza o item nas duas direções */</code></pre></div>
-<h4>Desafio</h4>
-<p>Um único botão dentro de um container flex precisa ficar no centro horizontal, enquanto os outros itens ficam à esquerda. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.container { display: flex; }
-.botao-central { margin-left: auto; margin-right: auto; }</code></pre></div>
-<p>Com margens automáticas nos dois lados, o botão fica centralizado no espaço livre.</p>
 </details>
 </article>
 <div class="ex"><h3>Exercício do módulo</h3>

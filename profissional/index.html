@@ -701,100 +701,38 @@ p, h1, h2, h3 { overflow-wrap: break-word; }
 .card--destaque { border: 2px solid var(--cor-marca); }</code></pre></div>
 </article>
 
-<article class="les" id="a-qualidade">
-<h3>Qualidade: acessibilidade, desempenho e SEO</h3>
-<h4>Checklist de entrega</h4>
-<ul>
-  <li>O HTML passa no <a href="https://validator.w3.org/">validador do W3C</a> sem erros.</li>
-  <li>Toda imagem tem <code>alt</code>; todo campo tem <code>label</code>; há um único <code>h1</code>.</li>
-  <li>Dá para usar tudo só com teclado, e o foco é sempre visível.</li>
-  <li>Contraste de texto de pelo menos 4,5:1.</li>
-  <li>Sem rolagem horizontal de 320px a 1920px.</li>
-  <li>Imagens em WebP ou AVIF, com <code>width</code>, <code>height</code> e <code>loading="lazy"</code> abaixo da primeira tela.</li>
-  <li>Fontes com <code>display=swap</code>, e no máximo duas famílias.</li>
-  <li>Nota alta no <strong>Lighthouse</strong> (DevTools → aba Lighthouse) em desempenho, acessibilidade, boas práticas e SEO.</li>
-</ul>
-<h4>SEO e compartilhamento</h4>
-<p>No <code>head</code> de cada página: um <code>title</code> único, uma descrição e as tags Open Graph, que definem a prévia quando o link é compartilhado no WhatsApp ou no LinkedIn.</p>
-<div class="cb"><pre><code>&lt;title&gt;Ana Souza | Desenvolvedora front-end&lt;/title&gt;
-&lt;meta name="description" content="Portfólio de Ana Souza: sites rápidos e acessíveis."&gt;
-&lt;meta property="og:title" content="Ana Souza | Desenvolvedora front-end"&gt;
-&lt;meta property="og:description" content="Sites rápidos e acessíveis."&gt;
-&lt;meta property="og:image" content="https://anasouza.dev/capa.jpg"&gt;
-&lt;link rel="icon" href="favicon.svg"&gt;</code></pre></div>
+<article class="les" id="m11-bem">
+<h3>Nomes de classe com BEM</h3>
+<p>BEM significa <em>Bloco, Elemento e Modificador</em>. O bloco é o componente (<code>cartao</code>), o elemento é uma parte dele (<code>cartao__titulo</code>), e o modificador muda a aparência (<code>cartao--destaque</code>). Os nomes ficam longos, mas deixam claro de onde cada regra vem e evitam conflitos em projetos grandes.</p>
+<div class="cb"><pre><code>.cartao { }
+.cartao__titulo { }
+.cartao--destaque { }</code></pre></div>
+<h4>Desafio</h4>
+<p>Nomeie em BEM um card de produto com um título e uma versão destacada.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.produto { }
+.produto__titulo { }
+.produto--destaque { }</code></pre></div>
+</details>
 </article>
 
-<article class="les" id="a-publicar">
-<h3>Git, GitHub e publicação</h3>
-<p>Todo profissional versiona o código com <strong>Git</strong>: cada alteração vira um ponto salvo ao qual você pode voltar. O <strong>GitHub</strong> guarda esse histórico na nuvem e serve de vitrine para recrutadores.</p>
-<div class="cb"><pre><code># uma vez por computador
-git config --global user.name "Seu Nome"
-git config --global user.email "voce@exemplo.com"
-
-# dentro da pasta do projeto
-git init
-git add .
-git commit -m "Primeira versão do site"
-
-# crie um repositório vazio no github.com e depois:
-git remote add origin https://github.com/seu-usuario/meu-site.git
-git branch -M main
-git push -u origin main
-
-# a cada alteração
-git add .
-git commit -m "Adiciona página de contato"
-git push</code></pre></div>
-<p><strong>Para publicar de graça:</strong></p>
-<ul>
-  <li><strong>GitHub Pages:</strong> no repositório, vá em <em>Settings → Pages</em>, escolha a branch <code>main</code> e salve. O site fica em <code>seu-usuario.github.io/meu-site</code>.</li>
-  <li><strong>Netlify</strong> ou <strong>Vercel:</strong> conecte o repositório e cada <code>git push</code> publica sozinho.</li>
-  <li><strong>Domínio próprio:</strong> um <code>.com.br</code> é registrado no Registro.br e apontado para o serviço escolhido.</li>
-</ul>
-</article>
-
-<article class="les" id="a-mercado">
-<h3>Ferramentas do mercado e erros comuns</h3>
-<p>Depois de dominar o CSS puro, você vai encontrar estas ferramentas em vagas:</p>
-<ul>
-  <li><strong>Figma:</strong> onde designers desenham as telas. Saiba inspecionar medidas, cores e exportar imagens.</li>
-  <li><strong>Sass:</strong> CSS com recursos extras (mixins, funções). Muito do que ele oferecia o CSS nativo já faz.</li>
-  <li><strong>Tailwind CSS:</strong> estilos aplicados com classes utilitárias direto no HTML. Muito usado em empresas.</li>
-  <li><strong>Bootstrap:</strong> componentes prontos, comum em sistemas antigos e painéis.</li>
-</ul>
-<p>Aprenda os frameworks <strong>depois</strong> do CSS puro: quem entende a base aprende qualquer um em dias.</p>
-<h4>Erros que todo iniciante comete</h4>
-<table class="t stack">
-<thead><tr><th>Erro</th><th>Correção</th></tr></thead>
-<tbody>
-<tr><td>Usar <code>&lt;br&gt;</code> para dar espaço</td><td>Use <code>margin</code> ou <code>gap</code></td></tr>
-<tr><td>Escolher o título pelo tamanho</td><td>Escolha pelo nível; ajuste o tamanho no CSS</td></tr>
-<tr><td>Larguras fixas em px no layout</td><td><code>max-width</code>, <code>%</code>, <code>fr</code></td></tr>
-<tr><td><code>height</code> fixa em caixas de texto</td><td>Deixe a altura vir do conteúdo, ou use <code>min-height</code></td></tr>
-<tr><td>Remover o contorno de foco</td><td>Estilize com <code>:focus-visible</code>, nunca remova</td></tr>
-<tr><td>Copiar código sem entender</td><td>Mude um valor de cada vez nas DevTools e veja o efeito</td></tr>
-</tbody></table>
-</article>
-
-<article class="les" id="a-performance">
-<h3>Desempenho: Core Web Vitals</h3>
-<p>O Google mede a experiência de uso com três métricas, as <strong>Core Web Vitals</strong>, que influenciam a posição nas buscas:</p>
-<table class="t stack">
-<thead><tr><th>Métrica</th><th>Mede</th><th>Bom</th><th>Como melhorar</th></tr></thead>
-<tbody>
-<tr><td>LCP</td><td>Tempo até o maior elemento visível aparecer</td><td>Até 2,5 s</td><td>Imagens otimizadas, sem <code>lazy</code> na imagem principal, CSS enxuto</td></tr>
-<tr><td>INP</td><td>Rapidez de resposta a cliques e toques</td><td>Até 200 ms</td><td>Menos JavaScript pesado, tarefas divididas</td></tr>
-<tr><td>CLS</td><td>Quanto a página “pula” enquanto carrega</td><td>Até 0,1</td><td><code>width</code> e <code>height</code> em imagens, espaço reservado para anúncios e fontes</td></tr>
-</tbody></table>
-<h4>Os maiores ganhos, em ordem</h4>
-<ol>
-  <li><strong>Imagens:</strong> WebP ou AVIF, no tamanho em que são exibidas, com <code>srcset</code>. Costumam ser a maior parte do peso da página.</li>
-  <li><strong>Imagem principal:</strong> sem <code>loading="lazy"</code> e com <code>fetchpriority="high"</code>.</li>
-  <li><strong>Fontes:</strong> poucas, WOFF2, com <code>font-display: swap</code>.</li>
-  <li><strong>Scripts:</strong> com <code>defer</code>, e só os necessários. Cada biblioteca tem um custo.</li>
-  <li><strong>Hospedagem com CDN e compressão</strong>, que Netlify, Vercel e GitHub Pages já fazem.</li>
-</ol>
-<p>Meça com o Lighthouse e com o PageSpeed Insights (pagespeed.web.dev), que mostra também dados de usuários reais.</p>
+<article class="les" id="m11-organizacao-arquivos">
+<h3>Organizando arquivos CSS por responsabilidade</h3>
+<p>Em projetos maiores, um único arquivo CSS vira difícil de manter. Separe em partes: reset, variáveis, base (elementos), componentes (cartões, botões) e páginas. Comentários curtos no topo de cada arquivo dizem o que ele contém.</p>
+<div class="cb"><pre><code>css/
+├── reset.css
+├── variaveis.css
+├── base.css
+├── componentes/
+│   ├── botao.css
+│   └── cartao.css
+└── paginas/
+    └── home.css</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva a estrutura de pastas e arquivos para um site com página inicial, botões e cartões.</p>
+<details><summary>Ver uma solução</summary>
+<p>Use a estrutura do exemplo acima, com <code>componentes/botao.css</code>, <code>componentes/cartao.css</code> e <code>paginas/home.css</code>.</p>
+</details>
 </article>
 
 <article class="les" id="a-sass-tailwind">
@@ -848,61 +786,43 @@ $marca: #e0115f;
 <p>Exemplos públicos para estudar: Material Design (Google), Carbon (IBM) e o Padrão Digital de Governo do Brasil (gov.br/ds).</p>
 </article>
 
-<article class="les" id="a-aprof-prof">
-<h3>Publicando no GitHub Pages sem dor de cabeça</h3>
-<p>Um site de projeto no GitHub Pages fica num endereço como <code>usuario.github.io/nome-do-repositorio/</code>. Isso muda a regra dos caminhos, e é a causa mais comum de site publicado sem CSS:</p>
-<div class="cb"><pre><code>&lt;!-- quebra: a barra inicial aponta para usuario.github.io/css --&gt;
-&lt;link rel="stylesheet" href="/css/style.css"&gt;
-
-&lt;!-- funciona em qualquer endereço --&gt;
-&lt;link rel="stylesheet" href="css/style.css"&gt;</code></pre></div>
-<p>Antes de publicar, confira esta lista:</p>
-<ol>
-<li>O <code>index.html</code> está na raiz da branch que o Pages publica.</li>
-<li>Todos os caminhos são relativos, sem barra inicial.</li>
-<li>Nomes de arquivos batem exatamente com as maiúsculas e minúsculas: <code>style.css</code> é diferente de <code>Style.css</code>.</li>
-<li>Depois de publicar, teste numa aba anônima, porque o navegador guarda versões antigas em cache.</li>
-<li>Rode o Lighthouse no endereço publicado, e não no seu computador.</li>
-</ol>
-<div class="tip"><p>Se o site abre mas parece sem estilo, abra as DevTools e veja na aba Network se o arquivo CSS deu 404. Essa é a pista mais rápida.</p></div>
+<article class="les" id="m11-tokens">
+<h3>Tokens de design: do Figma para as variáveis CSS</h3>
+<p>No Figma, as cores e os tamanhos de texto ficam em estilos ou variáveis. Um <em>token</em> é o nome que liga esse valor ao código. Quando a equipe muda a cor de marca no Figma, basta mudar o token no CSS, e todas as telas acompanham. Use nomes que descrevem a função, e não a cor.</p>
+<div class="cb"><pre><code>/* nome pela função, não pela cor */
+:root {
+  --cor-acao: #2563eb;
+  --cor-erro: #c00;
+  --espaco-cartao: 16px;
+}</code></pre></div>
 <h4>Desafio</h4>
-<p>Seu site publicado mostra a página sem estilo, e o caminho do CSS está <code>/css/Style.css</code>. Quais são as duas causas possíveis?</p>
+<p>Por que "--cor-acao" é um nome melhor que "--azul" para o botão principal?</p>
 <details><summary>Ver uma solução</summary>
-<p>A barra inicial faz o caminho partir da raiz do domínio, e não da pasta do projeto. Além disso, o nome do arquivo tem <code>S</code> maiúsculo, e o servidor diferencia maiúsculas de minúsculas. A correção é usar <code>css/style.css</code>, com o nome exato do arquivo.</p>
-</details>
-</article>
-<article class="les" id="m11-bem">
-<h3>Nomes de classe com BEM</h3>
-<p>BEM significa <em>Bloco, Elemento e Modificador</em>. O bloco é o componente (<code>cartao</code>), o elemento é uma parte dele (<code>cartao__titulo</code>), e o modificador muda a aparência (<code>cartao--destaque</code>). Os nomes ficam longos, mas deixam claro de onde cada regra vem e evitam conflitos em projetos grandes.</p>
-<div class="cb"><pre><code>.cartao { }
-.cartao__titulo { }
-.cartao--destaque { }</code></pre></div>
-<h4>Desafio</h4>
-<p>Nomeie em BEM um card de produto com um título e uma versão destacada.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.produto { }
-.produto__titulo { }
-.produto--destaque { }</code></pre></div>
+<p>Porque o nome descreve a função, e o valor pode mudar sem que o nome fique errado. Se a marca trocar o azul por verde, "--azul" passaria a mentir.</p>
 </details>
 </article>
 
-<article class="les" id="m11-organizacao-arquivos">
-<h3>Organizando arquivos CSS por responsabilidade</h3>
-<p>Em projetos maiores, um único arquivo CSS vira difícil de manter. Separe em partes: reset, variáveis, base (elementos), componentes (cartões, botões) e páginas. Comentários curtos no topo de cada arquivo dizem o que ele contém.</p>
-<div class="cb"><pre><code>css/
-├── reset.css
-├── variaveis.css
-├── base.css
-├── componentes/
-│   ├── botao.css
-│   └── cartao.css
-└── paginas/
-    └── home.css</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a estrutura de pastas e arquivos para um site com página inicial, botões e cartões.</p>
-<details><summary>Ver uma solução</summary>
-<p>Use a estrutura do exemplo acima, com <code>componentes/botao.css</code>, <code>componentes/cartao.css</code> e <code>paginas/home.css</code>.</p>
-</details>
+<article class="les" id="a-qualidade">
+<h3>Qualidade: acessibilidade, desempenho e SEO</h3>
+<h4>Checklist de entrega</h4>
+<ul>
+  <li>O HTML passa no <a href="https://validator.w3.org/">validador do W3C</a> sem erros.</li>
+  <li>Toda imagem tem <code>alt</code>; todo campo tem <code>label</code>; há um único <code>h1</code>.</li>
+  <li>Dá para usar tudo só com teclado, e o foco é sempre visível.</li>
+  <li>Contraste de texto de pelo menos 4,5:1.</li>
+  <li>Sem rolagem horizontal de 320px a 1920px.</li>
+  <li>Imagens em WebP ou AVIF, com <code>width</code>, <code>height</code> e <code>loading="lazy"</code> abaixo da primeira tela.</li>
+  <li>Fontes com <code>display=swap</code>, e no máximo duas famílias.</li>
+  <li>Nota alta no <strong>Lighthouse</strong> (DevTools → aba Lighthouse) em desempenho, acessibilidade, boas práticas e SEO.</li>
+</ul>
+<h4>SEO e compartilhamento</h4>
+<p>No <code>head</code> de cada página: um <code>title</code> único, uma descrição e as tags Open Graph, que definem a prévia quando o link é compartilhado no WhatsApp ou no LinkedIn.</p>
+<div class="cb"><pre><code>&lt;title&gt;Ana Souza | Desenvolvedora front-end&lt;/title&gt;
+&lt;meta name="description" content="Portfólio de Ana Souza: sites rápidos e acessíveis."&gt;
+&lt;meta property="og:title" content="Ana Souza | Desenvolvedora front-end"&gt;
+&lt;meta property="og:description" content="Sites rápidos e acessíveis."&gt;
+&lt;meta property="og:image" content="https://anasouza.dev/capa.jpg"&gt;
+&lt;link rel="icon" href="favicon.svg"&gt;</code></pre></div>
 </article>
 
 <article class="les" id="m11-seo-basico">
@@ -918,6 +838,27 @@ $marca: #e0115f;
 &lt;meta name="description" content="Receita de pão de queijo crocante e macio, com passo a passo."&gt;
 &lt;h1&gt;Pão de queijo caseiro&lt;/h1&gt;</code></pre></div>
 </details>
+</article>
+
+<article class="les" id="a-performance">
+<h3>Desempenho: Core Web Vitals</h3>
+<p>O Google mede a experiência de uso com três métricas, as <strong>Core Web Vitals</strong>, que influenciam a posição nas buscas:</p>
+<table class="t stack">
+<thead><tr><th>Métrica</th><th>Mede</th><th>Bom</th><th>Como melhorar</th></tr></thead>
+<tbody>
+<tr><td>LCP</td><td>Tempo até o maior elemento visível aparecer</td><td>Até 2,5 s</td><td>Imagens otimizadas, sem <code>lazy</code> na imagem principal, CSS enxuto</td></tr>
+<tr><td>INP</td><td>Rapidez de resposta a cliques e toques</td><td>Até 200 ms</td><td>Menos JavaScript pesado, tarefas divididas</td></tr>
+<tr><td>CLS</td><td>Quanto a página “pula” enquanto carrega</td><td>Até 0,1</td><td><code>width</code> e <code>height</code> em imagens, espaço reservado para anúncios e fontes</td></tr>
+</tbody></table>
+<h4>Os maiores ganhos, em ordem</h4>
+<ol>
+  <li><strong>Imagens:</strong> WebP ou AVIF, no tamanho em que são exibidas, com <code>srcset</code>. Costumam ser a maior parte do peso da página.</li>
+  <li><strong>Imagem principal:</strong> sem <code>loading="lazy"</code> e com <code>fetchpriority="high"</code>.</li>
+  <li><strong>Fontes:</strong> poucas, WOFF2, com <code>font-display: swap</code>.</li>
+  <li><strong>Scripts:</strong> com <code>defer</code>, e só os necessários. Cada biblioteca tem um custo.</li>
+  <li><strong>Hospedagem com CDN e compressão</strong>, que Netlify, Vercel e GitHub Pages já fazem.</li>
+</ol>
+<p>Meça com o Lighthouse e com o PageSpeed Insights (pagespeed.web.dev), que mostra também dados de usuários reais.</p>
 </article>
 
 <article class="les" id="m11-cls">
@@ -946,6 +887,35 @@ $marca: #e0115f;
 </details>
 </article>
 
+<article class="les" id="a-publicar">
+<h3>Git, GitHub e publicação</h3>
+<p>Todo profissional versiona o código com <strong>Git</strong>: cada alteração vira um ponto salvo ao qual você pode voltar. O <strong>GitHub</strong> guarda esse histórico na nuvem e serve de vitrine para recrutadores.</p>
+<div class="cb"><pre><code># uma vez por computador
+git config --global user.name "Seu Nome"
+git config --global user.email "voce@exemplo.com"
+
+# dentro da pasta do projeto
+git init
+git add .
+git commit -m "Primeira versão do site"
+
+# crie um repositório vazio no github.com e depois:
+git remote add origin https://github.com/seu-usuario/meu-site.git
+git branch -M main
+git push -u origin main
+
+# a cada alteração
+git add .
+git commit -m "Adiciona página de contato"
+git push</code></pre></div>
+<p><strong>Para publicar de graça:</strong></p>
+<ul>
+  <li><strong>GitHub Pages:</strong> no repositório, vá em <em>Settings → Pages</em>, escolha a branch <code>main</code> e salve. O site fica em <code>seu-usuario.github.io/meu-site</code>.</li>
+  <li><strong>Netlify</strong> ou <strong>Vercel:</strong> conecte o repositório e cada <code>git push</code> publica sozinho.</li>
+  <li><strong>Domínio próprio:</strong> um <code>.com.br</code> é registrado no Registro.br e apontado para o serviço escolhido.</li>
+</ul>
+</article>
+
 <article class="les" id="m11-commits">
 <h3>Commits com mensagens claras</h3>
 <p>Um commit registra uma mudança no projeto, e a mensagem explica o que mudou e por quê. Uma boa mensagem começa com um verbo no imperativo e cabe em uma linha, como <code>Adiciona menu responsivo</code>. Evite mensagens como "ajustes", que não dizem nada para quem lê o histórico depois.</p>
@@ -971,20 +941,51 @@ git push -u origin ajuste/cores</code></pre></div>
 </details>
 </article>
 
-<article class="les" id="m11-tokens">
-<h3>Tokens de design: do Figma para as variáveis CSS</h3>
-<p>No Figma, as cores e os tamanhos de texto ficam em estilos ou variáveis. Um <em>token</em> é o nome que liga esse valor ao código. Quando a equipe muda a cor de marca no Figma, basta mudar o token no CSS, e todas as telas acompanham. Use nomes que descrevem a função, e não a cor.</p>
-<div class="cb"><pre><code>/* nome pela função, não pela cor */
-:root {
-  --cor-acao: #2563eb;
-  --cor-erro: #c00;
-  --espaco-cartao: 16px;
-}</code></pre></div>
+<article class="les" id="a-aprof-prof">
+<h3>Publicando no GitHub Pages sem dor de cabeça</h3>
+<p>Um site de projeto no GitHub Pages fica num endereço como <code>usuario.github.io/nome-do-repositorio/</code>. Isso muda a regra dos caminhos, e é a causa mais comum de site publicado sem CSS:</p>
+<div class="cb"><pre><code>&lt;!-- quebra: a barra inicial aponta para usuario.github.io/css --&gt;
+&lt;link rel="stylesheet" href="/css/style.css"&gt;
+
+&lt;!-- funciona em qualquer endereço --&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;</code></pre></div>
+<p>Antes de publicar, confira esta lista:</p>
+<ol>
+<li>O <code>index.html</code> está na raiz da branch que o Pages publica.</li>
+<li>Todos os caminhos são relativos, sem barra inicial.</li>
+<li>Nomes de arquivos batem exatamente com as maiúsculas e minúsculas: <code>style.css</code> é diferente de <code>Style.css</code>.</li>
+<li>Depois de publicar, teste numa aba anônima, porque o navegador guarda versões antigas em cache.</li>
+<li>Rode o Lighthouse no endereço publicado, e não no seu computador.</li>
+</ol>
+<div class="tip"><p>Se o site abre mas parece sem estilo, abra as DevTools e veja na aba Network se o arquivo CSS deu 404. Essa é a pista mais rápida.</p></div>
 <h4>Desafio</h4>
-<p>Por que "--cor-acao" é um nome melhor que "--azul" para o botão principal?</p>
+<p>Seu site publicado mostra a página sem estilo, e o caminho do CSS está <code>/css/Style.css</code>. Quais são as duas causas possíveis?</p>
 <details><summary>Ver uma solução</summary>
-<p>Porque o nome descreve a função, e o valor pode mudar sem que o nome fique errado. Se a marca trocar o azul por verde, "--azul" passaria a mentir.</p>
+<p>A barra inicial faz o caminho partir da raiz do domínio, e não da pasta do projeto. Além disso, o nome do arquivo tem <code>S</code> maiúsculo, e o servidor diferencia maiúsculas de minúsculas. A correção é usar <code>css/style.css</code>, com o nome exato do arquivo.</p>
 </details>
+</article>
+
+<article class="les" id="a-mercado">
+<h3>Ferramentas do mercado e erros comuns</h3>
+<p>Depois de dominar o CSS puro, você vai encontrar estas ferramentas em vagas:</p>
+<ul>
+  <li><strong>Figma:</strong> onde designers desenham as telas. Saiba inspecionar medidas, cores e exportar imagens.</li>
+  <li><strong>Sass:</strong> CSS com recursos extras (mixins, funções). Muito do que ele oferecia o CSS nativo já faz.</li>
+  <li><strong>Tailwind CSS:</strong> estilos aplicados com classes utilitárias direto no HTML. Muito usado em empresas.</li>
+  <li><strong>Bootstrap:</strong> componentes prontos, comum em sistemas antigos e painéis.</li>
+</ul>
+<p>Aprenda os frameworks <strong>depois</strong> do CSS puro: quem entende a base aprende qualquer um em dias.</p>
+<h4>Erros que todo iniciante comete</h4>
+<table class="t stack">
+<thead><tr><th>Erro</th><th>Correção</th></tr></thead>
+<tbody>
+<tr><td>Usar <code>&lt;br&gt;</code> para dar espaço</td><td>Use <code>margin</code> ou <code>gap</code></td></tr>
+<tr><td>Escolher o título pelo tamanho</td><td>Escolha pelo nível; ajuste o tamanho no CSS</td></tr>
+<tr><td>Larguras fixas em px no layout</td><td><code>max-width</code>, <code>%</code>, <code>fr</code></td></tr>
+<tr><td><code>height</code> fixa em caixas de texto</td><td>Deixe a altura vir do conteúdo, ou use <code>min-height</code></td></tr>
+<tr><td>Remover o contorno de foco</td><td>Estilize com <code>:focus-visible</code>, nunca remova</td></tr>
+<tr><td>Copiar código sem entender</td><td>Mude um valor de cada vez nas DevTools e veja o efeito</td></tr>
+</tbody></table>
 </article>
 
 <article class="les" id="m11-revisao">

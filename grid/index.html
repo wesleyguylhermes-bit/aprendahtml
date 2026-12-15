@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layout com CSS Grid: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Layouts em duas dimensões, linhas e colunas ao mesmo tempo: galerias, painéis, páginas inteiras. 17 aulas com editor de código ao vivo, quiz e exercícios, em…">
+<meta name="description" content="Layouts em duas dimensões, linhas e colunas ao mesmo tempo: galerias, painéis, páginas inteiras. 14 aulas com editor de código ao vivo, quiz e exercícios, em…">
 <link rel="canonical" href="https://aprendahtml.com.br/grid/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/grid/">
 <meta property="og:title" content="Layout com CSS Grid: aulas e exercícios grátis">
-<meta property="og:description" content="Layouts em duas dimensões, linhas e colunas ao mesmo tempo: galerias, painéis, páginas inteiras. 17 aulas com editor de código ao vivo, quiz e exercícios, em…">
+<meta property="og:description" content="Layouts em duas dimensões, linhas e colunas ao mesmo tempo: galerias, painéis, páginas inteiras. 14 aulas com editor de código ao vivo, quiz e exercícios, em…">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Layout com CSS Grid","description":"Layouts em duas dimensões, linhas e colunas ao mesmo tempo: galerias, painéis, páginas inteiras. 17 aulas com editor de código ao vivo, quiz e exercícios, em…","url":"https://aprendahtml.com.br/grid/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Layout com CSS Grid","description":"Layouts em duas dimensões, linhas e colunas ao mesmo tempo: galerias, painéis, páginas inteiras. 14 aulas com editor de código ao vivo, quiz e exercícios, em…","url":"https://aprendahtml.com.br/grid/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -702,6 +702,78 @@ body.locked > :not(#gate){display:none!important}
 <div class="tip"><p>A linha <code>repeat(auto-fit, minmax(…, 1fr))</code> é uma das mais úteis do CSS: cria uma grade que se adapta a qualquer tela sem uma única media query.</p></div>
 </article>
 
+<article class="les" id="m8-minmax">
+<h3>minmax e a grade que se adapta sozinha</h3>
+<p><code>minmax(min, max)</code> define um tamanho mínimo e um máximo para uma coluna. Combinado com <code>repeat(auto-fit, ...)</code>, o navegador cria quantas colunas couberem na largura disponível, sem nenhum <code>media query</code>. Cada coluna nunca fica menor que o mínimo.</p>
+<div class="cb"><pre><code>.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma lista de produtos deve ter colunas de no mínimo 260 px, que ocupem o espaço livre e se ajustem à tela. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m8-autofit-autofill">
+<h3>auto-fit e auto-fill</h3>
+<p>As duas palavras criam colunas automaticamente, mas se comportam de forma diferente quando sobra espaço. <code>auto-fit</code> estica as colunas existentes para ocupar a linha inteira. <code>auto-fill</code> cria colunas vazias no lugar do espaço livre. Na maioria dos cards, <code>auto-fit</code> é o que se espera.</p>
+<div class="cb"><pre><code>/* auto-fit: os cards se esticam quando sobra espaço */
+.a { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+/* auto-fill: sobra espaço vazio no fim da linha */
+.b { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }</code></pre></div>
+<h4>Desafio</h4>
+<p>Com três cards em uma tela larga, eles devem ocupar toda a linha, sem espaço vazio. Qual valor usar?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>auto-fit</code>, porque estica as colunas existentes para preencher a linha.</p>
+</details>
+</article>
+
+<article class="les" id="a-grid-linhas">
+<h3>Linhas numeradas e posicionamento</h3>
+<p>Um grid de 3 colunas tem 4 <strong>linhas verticais</strong>, numeradas de 1 a 4 (ou de -1 a -4, contando do fim). Você posiciona itens dizendo em qual linha começam e terminam:</p>
+<div class="pg" data-title="Posicionando por linhas">
+<textarea spellcheck="false" aria-label="Código: linhas do grid">
+<div class="g">
+  <div class="destaque">Destaque (colunas 1 a 3, linhas 1 a 3)</div>
+  <div>B</div>
+  <div>C</div>
+  <div class="largo">D (de ponta a ponta: 1 / -1)</div>
+  <div>E</div><div>F</div><div>G</div>
+</div>
+
+<style>
+  body { font-family: system-ui; }
+  .g { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 70px; gap: 8px; }
+  .g div { background: #0b1f4b; color: white; border-radius: 8px; padding: 8px; }
+  .destaque { grid-column: 1 / 3; grid-row: 1 / 3; background: #e0115f !important; }
+  .largo { grid-column: 1 / -1; background: #3a4f8f !important; }
+</style></textarea>
+</div>
+<p>Atalhos: <code>grid-column: 2 / span 2</code> (começa na linha 2 e ocupa duas colunas) e <code>grid-area: 1 / 1 / 3 / 3</code> (linha inicial, coluna inicial, linha final, coluna final).</p>
+<div class="tip"><p>Itens podem ocupar a mesma célula e se sobrepor: coloque dois itens em <code>grid-area: 1 / 1</code> para sobrepor texto a uma imagem sem usar <code>position: absolute</code>.</p></div>
+</article>
+
+<article class="les" id="m8-span">
+<h3>Ocupando várias colunas: span</h3>
+<p>Um item pode ocupar mais de uma coluna ou linha com <code>grid-column: span 2</code> ou <code>grid-row: span 2</code>. O <code>span</code> conta o espaço a partir de onde o item começa, e não precisa dizer em que linha ele termina.</p>
+<div class="cb"><pre><code>.destaque {
+  grid-column: span 2;
+  grid-row: span 2;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Numa grade de 4 colunas, um banner deve ocupar as 4 colunas inteiras. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.banner { grid-column: span 4; }</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="a-areas">
 <h3>Áreas nomeadas: o layout da página inteira</h3>
 <p>Com <code>grid-template-areas</code>, você literalmente desenha o layout com nomes:</p>
@@ -751,29 +823,41 @@ body.locked > :not(#gate){display:none!important}
 <p>Na prática, você usa os dois juntos: Grid para a estrutura, Flexbox dentro dos componentes.</p>
 </article>
 
-<article class="les" id="a-grid-linhas">
-<h3>Linhas numeradas e posicionamento</h3>
-<p>Um grid de 3 colunas tem 4 <strong>linhas verticais</strong>, numeradas de 1 a 4 (ou de -1 a -4, contando do fim). Você posiciona itens dizendo em qual linha começam e terminam:</p>
-<div class="pg" data-title="Posicionando por linhas">
-<textarea spellcheck="false" aria-label="Código: linhas do grid">
-<div class="g">
-  <div class="destaque">Destaque (colunas 1 a 3, linhas 1 a 3)</div>
-  <div>B</div>
-  <div>C</div>
-  <div class="largo">D (de ponta a ponta: 1 / -1)</div>
-  <div>E</div><div>F</div><div>G</div>
-</div>
-
-<style>
-  body { font-family: system-ui; }
-  .g { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 70px; gap: 8px; }
-  .g div { background: #0b1f4b; color: white; border-radius: 8px; padding: 8px; }
-  .destaque { grid-column: 1 / 3; grid-row: 1 / 3; background: #e0115f !important; }
-  .largo { grid-column: 1 / -1; background: #3a4f8f !important; }
-</style></textarea>
-</div>
-<p>Atalhos: <code>grid-column: 2 / span 2</code> (começa na linha 2 e ocupa duas colunas) e <code>grid-area: 1 / 1 / 3 / 3</code> (linha inicial, coluna inicial, linha final, coluna final).</p>
-<div class="tip"><p>Itens podem ocupar a mesma célula e se sobrepor: coloque dois itens em <code>grid-area: 1 / 1</code> para sobrepor texto a uma imagem sem usar <code>position: absolute</code>.</p></div>
+<article class="les" id="m8-areas-responsivo">
+<h3>Áreas nomeadas que mudam com a tela</h3>
+<p><code>grid-template-areas</code> desenha o layout com nomes, e você pode redefinir o desenho dentro de um <code>media query</code>. Assim, a mesma página muda de duas colunas para uma só, apenas trocando o desenho das áreas, sem mexer no HTML.</p>
+<div class="cb"><pre><code>.pagina {
+  display: grid;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu conteudo";
+}
+@media (max-width: 600px) {
+  .pagina {
+    grid-template-areas:
+      "cabecalho"
+      "menu"
+      "conteudo";
+  }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma página com cabeçalho, menu lateral e conteúdo deve ter o menu ao lado do conteúdo em telas largas, e embaixo dele em telas estreitas. Escreva as áreas nas duas situações.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.pagina {
+  display: grid;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu conteudo";
+}
+@media (max-width: 600px) {
+  .pagina {
+    grid-template-areas:
+      "cabecalho"
+      "menu"
+      "conteudo";
+  }
+}</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-grid-auto">
@@ -801,6 +885,20 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p><code>grid-auto-flow: dense</code> preenche os buracos com itens menores que vêm depois. Ótimo para galerias; evite em conteúdo com ordem importante, porque a ordem visual deixa de seguir o HTML.</p>
+<span id="m8-dense" class="alias" aria-hidden="true"></span>
+<h4>Preenchendo buracos com grid-auto-flow: dense</h4>
+<p>Quando um item grande não cabe na linha atual, o Grid deixa um buraco e segue para a próxima. <code>grid-auto-flow: dense</code> pede que os itens menores preencham esses buracos. A ordem visual muda, então use isso só em galerias em que a ordem não importa para a leitura.</p>
+<div class="cb"><pre><code>.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
+}</code></pre></div>
+<div class="tip"><p>Se a ordem dos itens transmite informação, como uma linha do tempo, não use <code>dense</code>.</p></div>
+<h4>Desafio</h4>
+<p>Por que uma linha do tempo com datas não deve usar <code>dense</code>?</p>
+<details><summary>Ver uma solução</summary>
+<p>Porque <code>dense</code> reordena os itens para preencher buracos, e a sequência das datas deixaria de fazer sentido para quem lê.</p>
+</details>
 </article>
 
 <article class="les" id="a-grid-align">
@@ -834,6 +932,23 @@ body.locked > :not(#gate){display:none!important}
   .e { place-self: end; background: #3a4f8f !important; }
 </style></textarea>
 </div>
+<span id="m8-place-items" class="alias" aria-hidden="true"></span>
+<h4>Alinhamento com place-items e place-content</h4>
+<p>Em vez de usar <code>align-items</code> e <code>justify-items</code> separadamente, <code>place-items</code> define os dois de uma vez, no formato <code>align justify</code>. <code>place-content</code> faz o mesmo para o conjunto de linhas e colunas dentro do container.</p>
+<div class="cb"><pre><code>.grade {
+  display: grid;
+  place-items: center;       /* centraliza cada item na sua célula */
+  place-content: start;      /* as linhas começam no topo */
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Os itens de uma grade devem ficar centralizados em suas células, e a grade toda deve ficar encostada no topo. Escreva as duas regras.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.grade {
+  display: grid;
+  place-items: center;
+  place-content: start;
+}</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-subgrid">
@@ -861,6 +976,30 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p><code>subgrid</code> funciona em todos os navegadores modernos desde 2023.</p>
+<span id="m8-subgrid" class="alias" aria-hidden="true"></span>
+<h4>Subgrid: alinhar cards aninhados</h4>
+<p>Cada card costuma ter título, texto e botão. Quando cards de uma mesma linha têm títulos de tamanhos diferentes, os botões ficam desalinhados. Com <code>subgrid</code>, o card herda as linhas da grade pai, e os elementos internos se alinham entre os cards.</p>
+<div class="cb"><pre><code>.cards {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;   /* o card ocupa 3 linhas da grade pai */
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Você tem três cards com título, texto e botão, e quer que os botões fiquem na mesma altura. Qual propriedade resolve isso e onde ela vai?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>grid-template-rows: subgrid</code> no card, que ocupa as linhas da grade pai. Assim, os botões ficam alinhados entre os cards.</p>
+</details>
+</article>
+
+<article class="les" id="m8-grid-acessivel">
+<h3>Grid e a ordem de leitura</h3>
+<p>Assim como no Flexbox, o Grid pode mudar a ordem visual dos itens com <code>grid-column</code> e <code>grid-row</code>, mas leitores de tela e a tecla Tab seguem a ordem do HTML. Se a ordem visual for muito diferente, a navegação fica confusa. Escreva o HTML na ordem de leitura, e deixe o Grid só organizar a apresentação.</p>
+<div class="tip"><p>Teste a sua página com a tecla Tab. Se o foco pular de forma estranha, a ordem do HTML precisa ser revista.</p></div>
+<h4>Desafio</h4>
+<p>Uma barra de navegação aparece no fim do HTML, mas precisa estar no topo da tela. Como resolver sem prejudicar a acessibilidade?</p>
+<details><summary>Ver uma solução</summary>
+<p>Mova o elemento para o início do HTML, na ordem de leitura, e use o Grid para posicioná-lo na área do topo. Assim, o teclado e o leitor de tela seguem a mesma ordem.</p>
+</details>
 </article>
 
 <article class="les" id="a-grid-layouts">
@@ -955,150 +1094,6 @@ body.locked > :not(#gate){display:none!important}
 <p>Adicione um quarto card com um título muito longo, ao lado dos outros, e observe o que acontece com a altura de todos. Depois explique por quê.</p>
 <details><summary>Ver uma solução</summary>
 <p>Todos os cards ficam da altura do mais alto. Isso acontece porque, por padrão, os itens do grid se estiram (<code>align-items: stretch</code>) até preencher a linha. Se você quiser cards de altura fixa, use <code>height: 100%</code> no grid e deixe o corpo com <code>overflow: hidden</code>.</p>
-</details>
-</article>
-<article class="les" id="m8-minmax">
-<h3>minmax e a grade que se adapta sozinha</h3>
-<p><code>minmax(min, max)</code> define um tamanho mínimo e um máximo para uma coluna. Combinado com <code>repeat(auto-fit, ...)</code>, o navegador cria quantas colunas couberem na largura disponível, sem nenhum <code>media query</code>. Cada coluna nunca fica menor que o mínimo.</p>
-<div class="cb"><pre><code>.galeria {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma lista de produtos deve ter colunas de no mínimo 260 px, que ocupem o espaço livre e se ajustem à tela. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.produtos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m8-autofit-autofill">
-<h3>auto-fit e auto-fill</h3>
-<p>As duas palavras criam colunas automaticamente, mas se comportam de forma diferente quando sobra espaço. <code>auto-fit</code> estica as colunas existentes para ocupar a linha inteira. <code>auto-fill</code> cria colunas vazias no lugar do espaço livre. Na maioria dos cards, <code>auto-fit</code> é o que se espera.</p>
-<div class="cb"><pre><code>/* auto-fit: os cards se esticam quando sobra espaço */
-.a { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-/* auto-fill: sobra espaço vazio no fim da linha */
-.b { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }</code></pre></div>
-<h4>Desafio</h4>
-<p>Com três cards em uma tela larga, eles devem ocupar toda a linha, sem espaço vazio. Qual valor usar?</p>
-<details><summary>Ver uma solução</summary>
-<p><code>auto-fit</code>, porque estica as colunas existentes para preencher a linha.</p>
-</details>
-</article>
-
-<article class="les" id="m8-areas-responsivo">
-<h3>Áreas nomeadas que mudam com a tela</h3>
-<p><code>grid-template-areas</code> desenha o layout com nomes, e você pode redefinir o desenho dentro de um <code>media query</code>. Assim, a mesma página muda de duas colunas para uma só, apenas trocando o desenho das áreas, sem mexer no HTML.</p>
-<div class="cb"><pre><code>.pagina {
-  display: grid;
-  grid-template-areas:
-    "cabecalho cabecalho"
-    "menu conteudo";
-}
-@media (max-width: 600px) {
-  .pagina {
-    grid-template-areas:
-      "cabecalho"
-      "menu"
-      "conteudo";
-  }
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma página com cabeçalho, menu lateral e conteúdo deve ter o menu ao lado do conteúdo em telas largas, e embaixo dele em telas estreitas. Escreva as áreas nas duas situações.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.pagina {
-  display: grid;
-  grid-template-areas:
-    "cabecalho cabecalho"
-    "menu conteudo";
-}
-@media (max-width: 600px) {
-  .pagina {
-    grid-template-areas:
-      "cabecalho"
-      "menu"
-      "conteudo";
-  }
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m8-span">
-<h3>Ocupando várias colunas: span</h3>
-<p>Um item pode ocupar mais de uma coluna ou linha com <code>grid-column: span 2</code> ou <code>grid-row: span 2</code>. O <code>span</code> conta o espaço a partir de onde o item começa, e não precisa dizer em que linha ele termina.</p>
-<div class="cb"><pre><code>.destaque {
-  grid-column: span 2;
-  grid-row: span 2;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Numa grade de 4 colunas, um banner deve ocupar as 4 colunas inteiras. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.banner { grid-column: span 4; }</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m8-place-items">
-<h3>Alinhamento com place-items e place-content</h3>
-<p>Em vez de usar <code>align-items</code> e <code>justify-items</code> separadamente, <code>place-items</code> define os dois de uma vez, no formato <code>align justify</code>. <code>place-content</code> faz o mesmo para o conjunto de linhas e colunas dentro do container.</p>
-<div class="cb"><pre><code>.grade {
-  display: grid;
-  place-items: center;       /* centraliza cada item na sua célula */
-  place-content: start;      /* as linhas começam no topo */
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Os itens de uma grade devem ficar centralizados em suas células, e a grade toda deve ficar encostada no topo. Escreva as duas regras.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.grade {
-  display: grid;
-  place-items: center;
-  place-content: start;
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m8-dense">
-<h3>Preenchendo buracos com grid-auto-flow: dense</h3>
-<p>Quando um item grande não cabe na linha atual, o Grid deixa um buraco e segue para a próxima. <code>grid-auto-flow: dense</code> pede que os itens menores preencham esses buracos. A ordem visual muda, então use isso só em galerias em que a ordem não importa para a leitura.</p>
-<div class="cb"><pre><code>.galeria {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-flow: dense;
-}</code></pre></div>
-<div class="tip"><p>Se a ordem dos itens transmite informação, como uma linha do tempo, não use <code>dense</code>.</p></div>
-<h4>Desafio</h4>
-<p>Por que uma linha do tempo com datas não deve usar <code>dense</code>?</p>
-<details><summary>Ver uma solução</summary>
-<p>Porque <code>dense</code> reordena os itens para preencher buracos, e a sequência das datas deixaria de fazer sentido para quem lê.</p>
-</details>
-</article>
-
-<article class="les" id="m8-subgrid">
-<h3>Subgrid: alinhar cards aninhados</h3>
-<p>Cada card costuma ter título, texto e botão. Quando cards de uma mesma linha têm títulos de tamanhos diferentes, os botões ficam desalinhados. Com <code>subgrid</code>, o card herda as linhas da grade pai, e os elementos internos se alinham entre os cards.</p>
-<div class="cb"><pre><code>.cards {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;   /* o card ocupa 3 linhas da grade pai */
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Você tem três cards com título, texto e botão, e quer que os botões fiquem na mesma altura. Qual propriedade resolve isso e onde ela vai?</p>
-<details><summary>Ver uma solução</summary>
-<p><code>grid-template-rows: subgrid</code> no card, que ocupa as linhas da grade pai. Assim, os botões ficam alinhados entre os cards.</p>
-</details>
-</article>
-
-<article class="les" id="m8-grid-acessivel">
-<h3>Grid e a ordem de leitura</h3>
-<p>Assim como no Flexbox, o Grid pode mudar a ordem visual dos itens com <code>grid-column</code> e <code>grid-row</code>, mas leitores de tela e a tecla Tab seguem a ordem do HTML. Se a ordem visual for muito diferente, a navegação fica confusa. Escreva o HTML na ordem de leitura, e deixe o Grid só organizar a apresentação.</p>
-<div class="tip"><p>Teste a sua página com a tecla Tab. Se o foco pular de forma estranha, a ordem do HTML precisa ser revista.</p></div>
-<h4>Desafio</h4>
-<p>Uma barra de navegação aparece no fim do HTML, mas precisa estar no topo da tela. Como resolver sem prejudicar a acessibilidade?</p>
-<details><summary>Ver uma solução</summary>
-<p>Mova o elemento para o início do HTML, na ordem de leitura, e use o Grid para posicioná-lo na área do topo. Assim, o teclado e o leitor de tela seguem a mesma ordem.</p>
 </details>
 </article>
 

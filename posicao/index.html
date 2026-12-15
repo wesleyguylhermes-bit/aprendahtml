@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Posicionamento: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Tirar elementos do fluxo normal: selos, menus fixos, cabeçalhos que grudam no topo. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta name="description" content="Tirar elementos do fluxo normal: selos, menus fixos, cabeçalhos que grudam no topo. 14 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <link rel="canonical" href="https://aprendahtml.com.br/posicao/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/posicao/">
 <meta property="og:title" content="Posicionamento: aulas e exercícios grátis">
-<meta property="og:description" content="Tirar elementos do fluxo normal: selos, menus fixos, cabeçalhos que grudam no topo. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta property="og:description" content="Tirar elementos do fluxo normal: selos, menus fixos, cabeçalhos que grudam no topo. 14 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Posicionamento","description":"Tirar elementos do fluxo normal: selos, menus fixos, cabeçalhos que grudam no topo. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/posicao/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Posicionamento","description":"Tirar elementos do fluxo normal: selos, menus fixos, cabeçalhos que grudam no topo. 14 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/posicao/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -718,32 +718,66 @@ body.locked > :not(#gate){display:none!important}
 </div>
 <div class="tip"><p>Não use <code>absolute</code> para montar o layout da página. Ele não se adapta ao conteúdo nem à tela. Para layout, use Flexbox e Grid.</p></div>
 </article>
-<article class="les" id="a-zindex">
-<h3>z-index e contextos de empilhamento</h3>
-<p><code>z-index</code> decide quem fica na frente, mas só funciona em elementos posicionados (ou itens de flex e grid). E existe uma pegadinha: certas propriedades criam um <strong>contexto de empilhamento</strong>, uma “caixa” cujos filhos nunca saem de dentro, por maior que seja o z-index deles.</p>
-<div class="pg" data-title="Contexto de empilhamento">
-<textarea spellcheck="false" aria-label="Código: z-index">
-<div class="pai a">
-  Pai A (z-index: 1)
-  <div class="filho">Filho com z-index: 999</div>
-</div>
-<div class="pai b">Pai B (z-index: 2)</div>
 
-<style>
-  body { font-family: system-ui; }
-  .pai { position: relative; padding: 16px; width: 220px; height: 90px; border-radius: 10px; color: white; }
-  .a { background: #0b1f4b; z-index: 1; }
-  .b { background: #e0115f; z-index: 2; margin: -40px 0 0 60px; }
-  .filho {
-    position: absolute; z-index: 999; top: 50px; left: 40px;
-    background: #ffc94a; color: #222; padding: 10px; border-radius: 8px;
-  }
-  /* O filho fica ATRÁS do pai B: seu z-index só vale dentro do pai A.
-     Tire o z-index do .a e veja o que acontece. */
-</style></textarea>
-</div>
-<p>Criam contexto: <code>z-index</code> com <code>position</code>, <code>opacity</code> menor que 1, <code>transform</code>, <code>filter</code> e <code>isolation: isolate</code>. Quando um menu ou modal “some atrás” de algo, procure um ancestral com uma dessas propriedades.</p>
-<div class="tip"><p>Organize os z-index em uma escala com variáveis, como <code>--z-menu: 10; --z-modal: 100; --z-aviso: 1000;</code>, em vez de chutar 9999.</p></div>
+<article class="les" id="m6-relative-referencia">
+<h3>position: relative como referência</h3>
+<p>Um elemento com <code>position: relative</code> continua no fluxo normal da página, mas passa a ser a referência para os filhos com <code>absolute</code>. Ele não precisa se mover: basta existir para servir de ponto de apoio. Esse é o truque mais útil do posicionamento, usado em cartões, selos e ícones dentro de imagens.</p>
+<div class="cb"><pre><code>.card { position: relative; }
+.selo { position: absolute; top: 8px; right: 8px; }</code></pre></div>
+<h4>Desafio</h4>
+<p>Um cartão de produto precisa de um selo "Novo" no canto superior esquerdo. Escreva o CSS do cartão e do selo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.cartao { position: relative; }
+.selo-novo { position: absolute; top: 8px; left: 8px; }</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m6-absolute-pai">
+<h3>position: absolute e o elemento pai</h3>
+<p>Um elemento <code>absolute</code> se posiciona em relação ao ancestral mais próximo que tiver <code>position</code> diferente de <code>static</code>. Se nenhum existir, ele usa a janela inteira. Por isso, quando o posicionamento sai do lugar, a causa quase sempre é um pai sem <code>relative</code>.</p>
+<div class="cb"><pre><code>body { position: relative; }
+/* sem o relative no pai, o absolute usa a janela como referência */</code></pre></div>
+<h4>Desafio</h4>
+<p>Um botão de fechar fica no canto superior direito de um modal. Qual elemento precisa ter <code>position: relative</code> para o botão ficar no lugar certo?</p>
+<details><summary>Ver uma solução</summary>
+<p>O modal, que é o pai do botão. Com ele como referência, <code>top: 8px; right: 8px</code> posicionam o botão dentro do modal.</p>
+</details>
+</article>
+
+<article class="les" id="m6-largura-absoluto">
+<h3>Largura de elementos absolutos</h3>
+<p>Um elemento <code>absolute</code> encolhe para o tamanho do conteúdo, e não ocupa a largura do pai. Para ele ocupar toda a largura, defina <code>left: 0</code> e <code>right: 0</code>, ou um <code>width</code> explícito. Use <code>max-width</code> para que ele não fique grande demais em telas largas.</p>
+<div class="cb"><pre><code>.faixa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma faixa de legenda deve ocupar toda a largura da imagem, colada na parte de baixo. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.legenda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m6-fixed-scroll">
+<h3>fixed e o comportamento na rolagem</h3>
+<p>Um elemento <code>fixed</code> continua na mesma posição da tela enquanto a página rola. Ele sai do fluxo, então o conteúdo ao redor não se ajusta a ele. Por isso, cabe à página dar um espaço no topo ou no rodapé para que o conteúdo não fique escondido embaixo da barra.</p>
+<div class="cb"><pre><code>.topo { position: fixed; top: 0; left: 0; right: 0; height: 60px; }
+main { padding-top: 60px; }   /* o conteúdo começa abaixo da barra */</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma barra fixa de 56 px no topo esconde o título da página. Escreva a regra que dá espaço ao conteúdo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>header { position: fixed; top: 0; left: 0; right: 0; height: 56px; }
+main { padding-top: 56px; }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-sticky">
@@ -774,6 +808,65 @@ body.locked > :not(#gate){display:none!important}
   <li>O pai tem a mesma altura do elemento: não sobra espaço para ele “grudar”.</li>
   <li>Num container flex ou grid, o item estica até a altura total. Use <code>align-self: start</code>.</li>
 </ul>
+</article>
+
+<article class="les" id="m6-inset">
+<h3>Atalho inset para as quatro bordas</h3>
+<p>A propriedade <code>inset</code> é um atalho para <code>top</code>, <code>right</code>, <code>bottom</code> e <code>left</code> ao mesmo tempo. Com <code>inset: 0</code>, um elemento absoluto ocupa toda a caixa que o contém. É a forma mais curta de fazer camadas de sobreposição.</p>
+<div class="cb"><pre><code>.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie uma camada escura que cubra toda a tela, usando <code>fixed</code> e <code>inset</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.camada {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-zindex">
+<h3>z-index e contextos de empilhamento</h3>
+<p><code>z-index</code> decide quem fica na frente, mas só funciona em elementos posicionados (ou itens de flex e grid). E existe uma pegadinha: certas propriedades criam um <strong>contexto de empilhamento</strong>, uma “caixa” cujos filhos nunca saem de dentro, por maior que seja o z-index deles.</p>
+<div class="pg" data-title="Contexto de empilhamento">
+<textarea spellcheck="false" aria-label="Código: z-index">
+<div class="pai a">
+  Pai A (z-index: 1)
+  <div class="filho">Filho com z-index: 999</div>
+</div>
+<div class="pai b">Pai B (z-index: 2)</div>
+
+<style>
+  body { font-family: system-ui; }
+  .pai { position: relative; padding: 16px; width: 220px; height: 90px; border-radius: 10px; color: white; }
+  .a { background: #0b1f4b; z-index: 1; }
+  .b { background: #e0115f; z-index: 2; margin: -40px 0 0 60px; }
+  .filho {
+    position: absolute; z-index: 999; top: 50px; left: 40px;
+    background: #ffc94a; color: #222; padding: 10px; border-radius: 8px;
+  }
+  /* O filho fica ATRÁS do pai B: seu z-index só vale dentro do pai A.
+     Tire o z-index do .a e veja o que acontece. */
+</style></textarea>
+</div>
+<p>Criam contexto: <code>z-index</code> com <code>position</code>, <code>opacity</code> menor que 1, <code>transform</code>, <code>filter</code> e <code>isolation: isolate</code>. Quando um menu ou modal “some atrás” de algo, procure um ancestral com uma dessas propriedades.</p>
+<div class="tip"><p>Organize os z-index em uma escala com variáveis, como <code>--z-menu: 10; --z-modal: 100; --z-aviso: 1000;</code>, em vez de chutar 9999.</p></div>
+<span id="m6-ordem-visual" class="alias" aria-hidden="true"></span>
+<h4>z-index e a ordem do HTML</h4>
+<p>Elementos posicionados ganham uma camada visual pela ordem do HTML e pelo <code>z-index</code>. Um <code>z-index</code> negativo coloca o elemento atrás do fundo da página, mas ele continua no mesmo lugar do HTML. Lembre-se: <code>z-index</code> só funciona em elementos posicionados, ou em itens de Flexbox e Grid.</p>
+<div class="cb"><pre><code>.fundo-decorativo { position: absolute; z-index: -1; }
+.conteudo { position: relative; z-index: 1; }</code></pre></div>
+<h4>Desafio</h4>
+<p>Um ícone decorativo deve ficar atrás do texto, sem atrapalhar a cliques. Escreva as duas regras.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.icone { position: absolute; z-index: -1; pointer-events: none; }
+.texto { position: relative; }</code></pre></div>
+<p><code>pointer-events: none</code> faz o ícone ignorar o mouse, para que o clique passe por ele.</p>
+</details>
 </article>
 
 <article class="les" id="a-overlay">
@@ -811,6 +904,18 @@ body.locked > :not(#gate){display:none!important}
 <p>Na prática, prefira o elemento nativo <code>&lt;dialog&gt;</code>: aberto com <code>showModal()</code> no JavaScript, ele já cria o fundo (estilizável com <code>::backdrop</code>), prende o foco dentro e fecha com <code>Esc</code>.</p>
 </article>
 
+<article class="les" id="m6-foco-fixo">
+<h3>Elementos fixos e a navegação pelo teclado</h3>
+<p>Quando uma barra fixa cobre um elemento que recebeu foco, o usuário do teclado não consegue vê-lo. Para evitar isso, use <code>scroll-padding-top</code> no <code>html</code>, que reserva espaço no topo ao rolar até um foco ou uma âncora.</p>
+<div class="cb"><pre><code>html { scroll-padding-top: 72px; }   /* altura da barra fixa + folga */</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma barra fixa de 64 px existe no topo. Escreva a regra para que âncoras e campos focados não fiquem escondidos atrás dela.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>html { scroll-padding-top: 80px; }</code></pre></div>
+<p>Os 80 px são 64 px da barra mais uma folga de 16 px.</p>
+</details>
+</article>
+
 <article class="les" id="a-centralizar">
 <h3>Todas as formas de centralizar</h3>
 <p>“Como centralizar uma div” virou piada na área, mas hoje é simples. Escolha pelo caso:</p>
@@ -838,6 +943,40 @@ body.locked > :not(#gate){display:none!important}
   .abs { position: absolute; top: 50%; left: 50%; translate: -50% -50%; background: #e0115f; }
 </style></textarea>
 </div>
+</article>
+
+<article class="les" id="a-float">
+<h3>Float: o layout de antigamente</h3>
+<p>Antes de Flexbox e Grid, layouts inteiros eram feitos com <code>float</code>. Você ainda vai encontrar isso em projetos antigos. Hoje, o uso correto do float é o original: <strong>texto contornando uma imagem</strong>, como em revistas.</p>
+<div class="pg" data-title="Float com texto ao redor">
+<textarea spellcheck="false" aria-label="Código: float">
+<article>
+  <div class="foto"></div>
+  <p>O pão de queijo é um dos símbolos da culinária mineira. A receita usa polvilho, queijo, ovos, leite e óleo, e o resultado é crocante por fora e macio por dentro. Hoje ele é encontrado em padarias de todo o Brasil e em vários outros países, servido no café da manhã ou no lanche da tarde.</p>
+  <p class="limpa">Este parágrafo começa abaixo da foto por causa do clear.</p>
+</article>
+
+<style>
+  body { font-family: Georgia, serif; line-height: 1.6; }
+  .foto {
+    float: left; width: 110px; height: 110px; margin: 4px 16px 8px 0;
+    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe7a3, #e8a33a);
+    shape-outside: circle();   /* o texto contorna o círculo */
+  }
+  .limpa { clear: both; }
+</style></textarea>
+</div>
+<p><code>clear: both</code> faz um elemento começar abaixo dos floats anteriores. Em projetos legados você verá também o “clearfix”, um truque para o pai envolver os filhos flutuantes; hoje basta <code>display: flow-root</code> no pai.</p>
+<span id="m6-float" class="alias" aria-hidden="true"></span>
+<h4>Na prática</h4>
+<p>Antes do Flexbox e do Grid, <code>float</code> servia para colocar uma imagem ao lado de um texto. Ele tira o elemento do fluxo e o empurra para a esquerda ou para a direita. Hoje, só se usa <code>float</code> para textos que contornam uma imagem. Para o resto, prefira Flexbox e Grid.</p>
+<div class="cb"><pre><code>.foto { float: left; margin: 0 16px 8px 0; width: 200px; }
+.texto { clear: both; }   /* o próximo bloco volta para o fluxo normal */</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma foto de 150 px deve ficar flutuando à direita de um parágrafo. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.foto { float: right; width: 150px; margin: 0 0 8px 16px; }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-tooltip">
@@ -873,30 +1012,6 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>O triângulo é um truque clássico: um elemento sem tamanho com bordas grossas, sendo só uma delas colorida.</p>
-</article>
-
-<article class="les" id="a-float">
-<h3>Float: o layout de antigamente</h3>
-<p>Antes de Flexbox e Grid, layouts inteiros eram feitos com <code>float</code>. Você ainda vai encontrar isso em projetos antigos. Hoje, o uso correto do float é o original: <strong>texto contornando uma imagem</strong>, como em revistas.</p>
-<div class="pg" data-title="Float com texto ao redor">
-<textarea spellcheck="false" aria-label="Código: float">
-<article>
-  <div class="foto"></div>
-  <p>O pão de queijo é um dos símbolos da culinária mineira. A receita usa polvilho, queijo, ovos, leite e óleo, e o resultado é crocante por fora e macio por dentro. Hoje ele é encontrado em padarias de todo o Brasil e em vários outros países, servido no café da manhã ou no lanche da tarde.</p>
-  <p class="limpa">Este parágrafo começa abaixo da foto por causa do clear.</p>
-</article>
-
-<style>
-  body { font-family: Georgia, serif; line-height: 1.6; }
-  .foto {
-    float: left; width: 110px; height: 110px; margin: 4px 16px 8px 0;
-    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe7a3, #e8a33a);
-    shape-outside: circle();   /* o texto contorna o círculo */
-  }
-  .limpa { clear: both; }
-</style></textarea>
-</div>
-<p><code>clear: both</code> faz um elemento começar abaixo dos floats anteriores. Em projetos legados você verá também o “clearfix”, um truque para o pai envolver os filhos flutuantes; hoje basta <code>display: flow-root</code> no pai.</p>
 </article>
 
 <article class="les" id="a-aprof-posicao">
@@ -942,124 +1057,6 @@ body.locked > :not(#gate){display:none!important}
   });
 &lt;/script&gt;</code></pre></div>
 <p>O <code>padding-bottom</code> cria o espaço, e a regra com <code>[hidden]</code> garante que o aviso some de fato.</p>
-</details>
-</article>
-
-<article class="les" id="m6-relative-referencia">
-<h3>position: relative como referência</h3>
-<p>Um elemento com <code>position: relative</code> continua no fluxo normal da página, mas passa a ser a referência para os filhos com <code>absolute</code>. Ele não precisa se mover: basta existir para servir de ponto de apoio. Esse é o truque mais útil do posicionamento, usado em cartões, selos e ícones dentro de imagens.</p>
-<div class="cb"><pre><code>.card { position: relative; }
-.selo { position: absolute; top: 8px; right: 8px; }</code></pre></div>
-<h4>Desafio</h4>
-<p>Um cartão de produto precisa de um selo "Novo" no canto superior esquerdo. Escreva o CSS do cartão e do selo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.cartao { position: relative; }
-.selo-novo { position: absolute; top: 8px; left: 8px; }</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m6-absolute-pai">
-<h3>position: absolute e o elemento pai</h3>
-<p>Um elemento <code>absolute</code> se posiciona em relação ao ancestral mais próximo que tiver <code>position</code> diferente de <code>static</code>. Se nenhum existir, ele usa a janela inteira. Por isso, quando o posicionamento sai do lugar, a causa quase sempre é um pai sem <code>relative</code>.</p>
-<div class="cb"><pre><code>body { position: relative; }
-/* sem o relative no pai, o absolute usa a janela como referência */</code></pre></div>
-<h4>Desafio</h4>
-<p>Um botão de fechar fica no canto superior direito de um modal. Qual elemento precisa ter <code>position: relative</code> para o botão ficar no lugar certo?</p>
-<details><summary>Ver uma solução</summary>
-<p>O modal, que é o pai do botão. Com ele como referência, <code>top: 8px; right: 8px</code> posicionam o botão dentro do modal.</p>
-</details>
-</article>
-
-<article class="les" id="m6-fixed-scroll">
-<h3>fixed e o comportamento na rolagem</h3>
-<p>Um elemento <code>fixed</code> continua na mesma posição da tela enquanto a página rola. Ele sai do fluxo, então o conteúdo ao redor não se ajusta a ele. Por isso, cabe à página dar um espaço no topo ou no rodapé para que o conteúdo não fique escondido embaixo da barra.</p>
-<div class="cb"><pre><code>.topo { position: fixed; top: 0; left: 0; right: 0; height: 60px; }
-main { padding-top: 60px; }   /* o conteúdo começa abaixo da barra */</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma barra fixa de 56 px no topo esconde o título da página. Escreva a regra que dá espaço ao conteúdo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>header { position: fixed; top: 0; left: 0; right: 0; height: 56px; }
-main { padding-top: 56px; }</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m6-inset">
-<h3>Atalho inset para as quatro bordas</h3>
-<p>A propriedade <code>inset</code> é um atalho para <code>top</code>, <code>right</code>, <code>bottom</code> e <code>left</code> ao mesmo tempo. Com <code>inset: 0</code>, um elemento absoluto ocupa toda a caixa que o contém. É a forma mais curta de fazer camadas de sobreposição.</p>
-<div class="cb"><pre><code>.overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie uma camada escura que cubra toda a tela, usando <code>fixed</code> e <code>inset</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.camada {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m6-largura-absoluto">
-<h3>Largura de elementos absolutos</h3>
-<p>Um elemento <code>absolute</code> encolhe para o tamanho do conteúdo, e não ocupa a largura do pai. Para ele ocupar toda a largura, defina <code>left: 0</code> e <code>right: 0</code>, ou um <code>width</code> explícito. Use <code>max-width</code> para que ele não fique grande demais em telas largas.</p>
-<div class="cb"><pre><code>.faixa {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-width: 800px;
-  margin: 0 auto;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma faixa de legenda deve ocupar toda a largura da imagem, colada na parte de baixo. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.legenda {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m6-float">
-<h3>float: o layout de antigamente</h3>
-<p>Antes do Flexbox e do Grid, <code>float</code> servia para colocar uma imagem ao lado de um texto. Ele tira o elemento do fluxo e o empurra para a esquerda ou para a direita. Hoje, só se usa <code>float</code> para textos que contornam uma imagem. Para o resto, prefira Flexbox e Grid.</p>
-<div class="cb"><pre><code>.foto { float: left; margin: 0 16px 8px 0; width: 200px; }
-.texto { clear: both; }   /* o próximo bloco volta para o fluxo normal */</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma foto de 150 px deve ficar flutuando à direita de um parágrafo. Escreva a regra.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.foto { float: right; width: 150px; margin: 0 0 8px 16px; }</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m6-ordem-visual">
-<h3>z-index e a ordem do HTML</h3>
-<p>Elementos posicionados ganham uma camada visual pela ordem do HTML e pelo <code>z-index</code>. Um <code>z-index</code> negativo coloca o elemento atrás do fundo da página, mas ele continua no mesmo lugar do HTML. Lembre-se: <code>z-index</code> só funciona em elementos posicionados, ou em itens de Flexbox e Grid.</p>
-<div class="cb"><pre><code>.fundo-decorativo { position: absolute; z-index: -1; }
-.conteudo { position: relative; z-index: 1; }</code></pre></div>
-<h4>Desafio</h4>
-<p>Um ícone decorativo deve ficar atrás do texto, sem atrapalhar a cliques. Escreva as duas regras.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.icone { position: absolute; z-index: -1; pointer-events: none; }
-.texto { position: relative; }</code></pre></div>
-<p><code>pointer-events: none</code> faz o ícone ignorar o mouse, para que o clique passe por ele.</p>
-</details>
-</article>
-
-<article class="les" id="m6-foco-fixo">
-<h3>Elementos fixos e a navegação pelo teclado</h3>
-<p>Quando uma barra fixa cobre um elemento que recebeu foco, o usuário do teclado não consegue vê-lo. Para evitar isso, use <code>scroll-padding-top</code> no <code>html</code>, que reserva espaço no topo ao rolar até um foco ou uma âncora.</p>
-<div class="cb"><pre><code>html { scroll-padding-top: 72px; }   /* altura da barra fixa + folga */</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma barra fixa de 64 px existe no topo. Escreva a regra para que âncoras e campos focados não fiquem escondidos atrás dela.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>html { scroll-padding-top: 80px; }</code></pre></div>
-<p>Os 80 px são 64 px da barra mais uma folga de 16 px.</p>
 </details>
 </article>
 </div></section>

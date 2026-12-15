@@ -667,6 +667,33 @@ body.locked > :not(#gate){display:none!important}
 <section class="band mod cur" id="css-basico" data-t="CSS básico"><div class="wrap">
 <div class="mh"><div><span class="n">Módulo 5</span><h2>Primeiros passos com CSS</h2></div><p>Como o CSS se conecta ao HTML, seletores, a cascata, cores e unidades.</p></div>
 
+<article class="les" id="m4-historia">
+<h3>O que é o CSS e de onde ele vem</h3>
+<p>CSS significa <em>Cascading Style Sheets</em>, ou folhas de estilo em cascata. Ele controla a aparência da página: cores, fontes, espaçamentos e posição. Antes dele, os estilos ficavam misturados ao HTML, com atributos como <code>bgcolor</code> e <code>font</code>, o que tornava as páginas difíceis de manter. O W3C criou o CSS para separar conteúdo e aparência. A primeira versão, o CSS1, é de 1996.</p>
+<div class="tip"><p>Pense assim: o HTML diz <em>o que</em> existe na página, e o CSS diz <em>como</em> ela aparece.</p></div>
+<h4>Desafio</h4>
+<p>Escreva com suas palavras, em duas frases, por que separar o HTML do CSS facilita a manutenção de um site.</p>
+<details><summary>Ver uma solução</summary>
+<p>Exemplo de resposta: "Se o estilo fica em um arquivo único, mudar a cor de todas as páginas exige uma edição só. Misturar estilo e conteúdo obrigaria a mexer em cada página."</p>
+</details>
+</article>
+
+<article class="les" id="m4-formas">
+<h3>Três formas de aplicar estilos</h3>
+<p>Existem três formas de aplicar CSS. O atributo <code>style</code> escreve o estilo direto no elemento (<em>inline</em>), o que serve para testes rápidos, mas não escala. A tag <code>style</code> no <code>head</code> serve para uma página só. O arquivo externo <code>.css</code>, ligado com <code>link</code>, é a forma mais usada, porque uma mudança vale para o site inteiro.</p>
+<div class="cb"><pre><code>&lt;p style="color: red"&gt;Inline&lt;/p&gt;
+
+&lt;head&gt;
+  &lt;style&gt;p { color: blue; }&lt;/style&gt;
+  &lt;link rel="stylesheet" href="css/estilo.css"&gt;
+&lt;/head&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Um parágrafo precisa ser verde só nesta página, e todos os títulos <code>h2</code> do site precisam ser azuis. Diga qual forma usar em cada caso.</p>
+<details><summary>Ver uma solução</summary>
+<p>Para o parágrafo, use <code>style</code> inline ou a tag <code>style</code> da página. Para os <code>h2</code> do site inteiro, use o arquivo externo <code>.css</code>.</p>
+</details>
+</article>
+
 <article class="les" id="a-sintaxe">
 <h3>Sintaxe e como ligar o CSS</h3>
 <p>Uma regra CSS tem um <strong>seletor</strong> (quem estilizar) e um bloco de <strong>declarações</strong> (propriedade e valor):</p>
@@ -776,6 +803,44 @@ body.locked > :not(#gate){display:none!important}
 </tbody></table>
 </article>
 
+<article class="les" id="m4-texto-fonte">
+<h3>Propriedades de texto e de fonte</h3>
+<p>As propriedades mais usadas no texto são <code>color</code> (cor da letra), <code>font-family</code> (família da fonte), <code>font-size</code> (tamanho) e <code>text-align</code> (alinhamento). Elas herdam para os elementos dentro do seletor, por isso costumam ser aplicadas ao <code>body</code>.</p>
+<div class="cb"><pre><code>body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: #222;
+}
+h1 { text-align: center; }</code></pre></div>
+<h4>Desafio</h4>
+<p>Defina para o <code>body</code> a fonte <code>Georgia</code> com tamanho <code>18px</code>, e centralize o <code>h1</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>body {
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+h1 { text-align: center; }</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m4-fundo-borda">
+<h3>Fundos e bordas</h3>
+<p><code>background-color</code> define a cor de fundo de um elemento, e <code>border</code> desenha uma borda em volta dele, com espessura, estilo e cor. Combine as duas para criar caixas de destaque.</p>
+<div class="cb"><pre><code>.aviso {
+  background-color: #fff3b0;
+  border: 2px solid #c9a200;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie uma classe <code>.cartao</code> com fundo branco, borda cinza de 1px e cor de texto preta.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.cartao {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  color: #000;
+}</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="a-valores">
 <h3>Valores especiais: inherit, initial, unset e currentColor</h3>
 <ul>
@@ -883,6 +948,25 @@ body.locked > :not(#gate){display:none!important}
 <div class="tip"><p>Em <code>calc()</code>, os sinais de <code>+</code> e <code>-</code> precisam de espaço dos dois lados: <code>calc(100% - 2rem)</code> funciona, <code>calc(100%-2rem)</code> não.</p></div>
 </article>
 
+<article class="les" id="m4-efeitos">
+<h3>Efeitos e transições: filter e transition</h3>
+<p>A propriedade <code>filter</code> altera a aparência de uma imagem ou caixa, como opacidade, saturação e brilho. Com <code>transition</code>, a mudança acontece aos poucos, e não de uma vez. Efeitos mais elaborados, como parallax, imagem de fundo animada e cartões que giram, usam essas mesmas ideias com animações.</p>
+<div class="cb"><pre><code>.foto {
+  filter: saturate(0.5) brightness(1.1);
+  transition: filter 0.3s;
+}
+.foto:hover { filter: saturate(1); }</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie uma imagem que fique em preto e branco (<code>grayscale(100%)</code>) e volte a ter cor quando o mouse passar por cima, com transição de meio segundo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.imagem {
+  filter: grayscale(100%);
+  transition: filter 0.5s;
+}
+.imagem:hover { filter: grayscale(0%); }</code></pre></div>
+</details>
+</article>
+
 <article class="les" id="a-devtools-css">
 <h3>Depurando CSS nas DevTools</h3>
 <p>Quando um estilo “não pega”, quase sempre é uma destas causas. As DevTools mostram qual:</p>
@@ -951,71 +1035,6 @@ body.locked > :not(#gate){display:none!important}
 </details>
 </article>
 
-<article class="les" id="m4-historia">
-<h3>O que é o CSS e de onde ele vem</h3>
-<p>CSS significa <em>Cascading Style Sheets</em>, ou folhas de estilo em cascata. Ele controla a aparência da página: cores, fontes, espaçamentos e posição. Antes dele, os estilos ficavam misturados ao HTML, com atributos como <code>bgcolor</code> e <code>font</code>, o que tornava as páginas difíceis de manter. O W3C criou o CSS para separar conteúdo e aparência. A primeira versão, o CSS1, é de 1996.</p>
-<div class="tip"><p>Pense assim: o HTML diz <em>o que</em> existe na página, e o CSS diz <em>como</em> ela aparece.</p></div>
-<h4>Desafio</h4>
-<p>Escreva com suas palavras, em duas frases, por que separar o HTML do CSS facilita a manutenção de um site.</p>
-<details><summary>Ver uma solução</summary>
-<p>Exemplo de resposta: "Se o estilo fica em um arquivo único, mudar a cor de todas as páginas exige uma edição só. Misturar estilo e conteúdo obrigaria a mexer em cada página."</p>
-</details>
-</article>
-
-<article class="les" id="m4-formas">
-<h3>Três formas de aplicar estilos</h3>
-<p>Existem três formas de aplicar CSS. O atributo <code>style</code> escreve o estilo direto no elemento (<em>inline</em>), o que serve para testes rápidos, mas não escala. A tag <code>style</code> no <code>head</code> serve para uma página só. O arquivo externo <code>.css</code>, ligado com <code>link</code>, é a forma mais usada, porque uma mudança vale para o site inteiro.</p>
-<div class="cb"><pre><code>&lt;p style="color: red"&gt;Inline&lt;/p&gt;
-
-&lt;head&gt;
-  &lt;style&gt;p { color: blue; }&lt;/style&gt;
-  &lt;link rel="stylesheet" href="css/estilo.css"&gt;
-&lt;/head&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Um parágrafo precisa ser verde só nesta página, e todos os títulos <code>h2</code> do site precisam ser azuis. Diga qual forma usar em cada caso.</p>
-<details><summary>Ver uma solução</summary>
-<p>Para o parágrafo, use <code>style</code> inline ou a tag <code>style</code> da página. Para os <code>h2</code> do site inteiro, use o arquivo externo <code>.css</code>.</p>
-</details>
-</article>
-
-<article class="les" id="m4-texto-fonte">
-<h3>Propriedades de texto e de fonte</h3>
-<p>As propriedades mais usadas no texto são <code>color</code> (cor da letra), <code>font-family</code> (família da fonte), <code>font-size</code> (tamanho) e <code>text-align</code> (alinhamento). Elas herdam para os elementos dentro do seletor, por isso costumam ser aplicadas ao <code>body</code>.</p>
-<div class="cb"><pre><code>body {
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  color: #222;
-}
-h1 { text-align: center; }</code></pre></div>
-<h4>Desafio</h4>
-<p>Defina para o <code>body</code> a fonte <code>Georgia</code> com tamanho <code>18px</code>, e centralize o <code>h1</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>body {
-  font-family: Georgia, serif;
-  font-size: 18px;
-}
-h1 { text-align: center; }</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m4-fundo-borda">
-<h3>Fundos e bordas</h3>
-<p><code>background-color</code> define a cor de fundo de um elemento, e <code>border</code> desenha uma borda em volta dele, com espessura, estilo e cor. Combine as duas para criar caixas de destaque.</p>
-<div class="cb"><pre><code>.aviso {
-  background-color: #fff3b0;
-  border: 2px solid #c9a200;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie uma classe <code>.cartao</code> com fundo branco, borda cinza de 1px e cor de texto preta.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.cartao {
-  background-color: #fff;
-  border: 1px solid #ccc;
-  color: #000;
-}</code></pre></div>
-</details>
-</article>
-
 <article class="les" id="m4-previa-box">
 <h3>Prévia: o modelo de caixa</h3>
 <p>Todo elemento na página é uma caixa. Ela tem conteúdo, <code>padding</code> (espaço interno), <code>border</code> (borda) e <code>margin</code> (espaço externo). <code>width</code> e <code>height</code> definem o tamanho do conteúdo. Esta é uma apresentação rápida: a lição completa está no módulo 5.</p>
@@ -1061,25 +1080,6 @@ h1 { text-align: center; }</code></pre></div>
 <p>Escreva a regra para deixar os itens de um menu em linha, com 8 px de espaço entre eles.</p>
 <details><summary>Ver uma solução</summary>
 <div class="cb"><pre><code>.menu { display: flex; gap: 8px; }</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m4-efeitos">
-<h3>Efeitos e transições: filter e transition</h3>
-<p>A propriedade <code>filter</code> altera a aparência de uma imagem ou caixa, como opacidade, saturação e brilho. Com <code>transition</code>, a mudança acontece aos poucos, e não de uma vez. Efeitos mais elaborados, como parallax, imagem de fundo animada e cartões que giram, usam essas mesmas ideias com animações.</p>
-<div class="cb"><pre><code>.foto {
-  filter: saturate(0.5) brightness(1.1);
-  transition: filter 0.3s;
-}
-.foto:hover { filter: saturate(1); }</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie uma imagem que fique em preto e branco (<code>grayscale(100%)</code>) e volte a ter cor quando o mouse passar por cima, com transição de meio segundo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.imagem {
-  filter: grayscale(100%);
-  transition: filter 0.5s;
-}
-.imagem:hover { filter: grayscale(0%); }</code></pre></div>
 </details>
 </article>
 

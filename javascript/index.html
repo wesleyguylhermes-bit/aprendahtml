@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Primeiros passos com JavaScript: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Dar vida às páginas e ir além: DOM, eventos, assincronia, APIs, módulos, classes, testes e ferramentas. 37 aulas com editor de código ao vivo, quiz e…">
+<meta name="description" content="Dar vida às páginas e ir além: DOM, eventos, assincronia, APIs, módulos, classes, testes e ferramentas. 35 aulas com editor de código ao vivo, quiz e…">
 <link rel="canonical" href="https://aprendahtml.com.br/javascript/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/javascript/">
 <meta property="og:title" content="Primeiros passos com JavaScript: aulas e exercícios grátis">
-<meta property="og:description" content="Dar vida às páginas e ir além: DOM, eventos, assincronia, APIs, módulos, classes, testes e ferramentas. 37 aulas com editor de código ao vivo, quiz e…">
+<meta property="og:description" content="Dar vida às páginas e ir além: DOM, eventos, assincronia, APIs, módulos, classes, testes e ferramentas. 35 aulas com editor de código ao vivo, quiz e…">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Primeiros passos com JavaScript","description":"Dar vida às páginas e ir além: DOM, eventos, assincronia, APIs, módulos, classes, testes e ferramentas. 37 aulas com editor de código ao vivo, quiz e…","url":"https://aprendahtml.com.br/javascript/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Primeiros passos com JavaScript","description":"Dar vida às páginas e ir além: DOM, eventos, assincronia, APIs, módulos, classes, testes e ferramentas. 35 aulas com editor de código ao vivo, quiz e…","url":"https://aprendahtml.com.br/javascript/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -728,6 +728,37 @@ body.locked > :not(#gate){display:none!important}
 </div>
 </article>
 
+<article class="les" id="m12-let-const">
+<h3>let, const e escopo</h3>
+<p><code>const</code> cria uma variável que não pode ser reatribuída, e deve ser o padrão. <code>let</code> serve para valores que mudam. Ambas têm escopo de bloco: uma variável criada dentro de um <code>if</code> não existe fora dele. A antiga <code>var</code> tem escopo de função e evite usá-la em código novo.</p>
+<div class="cb"><pre><code>const nome = "Ana";
+let contador = 0;
+contador = contador + 1;
+if (true) {
+  const mensagem = "oi";
+}
+// mensagem não existe aqui</code></pre></div>
+<h4>Desafio</h4>
+<p>Escreva um código que guarde o preço de um produto em uma variável que não muda, e um contador de cliques que aumenta a cada clique.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>const preco = 49.9;
+let cliques = 0;
+cliques = cliques + 1;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m12-igualdade">
+<h3>Igualdade: == e ===</h3>
+<p><code>===</code> compara valor e tipo, e <code>==</code> converte um dos lados antes de comparar. A conversão do <code>==</code> gera resultados estranhos, como <code>0 == ""</code> ser verdadeiro. Por isso, use sempre <code>===</code>.</p>
+<div class="cb"><pre><code>console.log(0 == "");    // true, por conversão
+console.log(0 === "");   // false, tipos diferentes</code></pre></div>
+<h4>Desafio</h4>
+<p>Qual é o resultado de <code>"5" === 5</code> e por quê?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>false</code>, porque um é texto e o outro é número, e <code>===</code> não converte os tipos antes de comparar.</p>
+</details>
+</article>
+
 <article class="les" id="a-js-func">
 <h3>Condicionais e funções</h3>
 <p><strong>Condicionais</strong> escolhem o que fazer: <code>if</code>, <code>else if</code>, <code>else</code>. Compare com <code>===</code> (igual em valor e tipo) e <code>!==</code>; evite <code>==</code>, que converte tipos de forma confusa. Combine condições com <code>&amp;&amp;</code> (e), <code>||</code> (ou) e <code>!</code> (não).</p>
@@ -758,6 +789,57 @@ body.locked > :not(#gate){display:none!important}
   console.log(3 === 3, "3" === 3, 10 > 5 && 2 > 1);
 </script></textarea>
 </div>
+</article>
+
+<article class="les" id="js2-lacos">
+<h3>Mais controle de fluxo: while, break, continue e switch</h3>
+<p>O <code>for</code> é ideal quando você sabe quantas vezes repetir. Quando a repetição depende de uma condição, use <code>while</code>. Dentro de qualquer laço, <code>break</code> encerra o laço e <code>continue</code> pula para a próxima volta.</p>
+<p>O <code>switch</code> compara um valor com vários casos. Não esqueça o <code>break</code> no fim de cada caso, senão o código continua executando o caso seguinte.</p>
+<div class="pg" data-js data-title="Laços e switch">
+<textarea spellcheck="false" aria-label="Código: laços e switch">
+<script>
+  // while: repete enquanto a condição for verdadeira
+  let saldo = 100;
+  let meses = 0;
+  while (saldo < 200) {
+    saldo = saldo * 1.1;
+    meses++;
+  }
+  console.log(`Dobrou em ${meses} meses`);
+
+  // break e continue
+  for (let i = 1; i <= 10; i++) {
+    if (i % 2 === 0) continue; // pula os pares
+    if (i > 7) break;          // para no 7
+    console.log("Ímpar:", i);
+  }
+
+  // switch
+  const dia = new Date().getDay();
+  switch (dia) {
+    case 0:
+    case 6:
+      console.log("Fim de semana!");
+      break;
+    case 5:
+      console.log("Sexta-feira");
+      break;
+    default:
+      console.log("Dia útil");
+  }
+</script></textarea>
+</div>
+<h4>Desafio</h4>
+<p>Usando <code>while</code>, conte quantas vezes é preciso dividir 1000 por 2 até o resultado ficar menor que 1.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>let n = 1000;
+let vezes = 0;
+while (n &gt;= 1) {
+  n = n / 2;
+  vezes++;
+}
+console.log(vezes); // 10</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-js-arrays">
@@ -799,6 +881,120 @@ body.locked > :not(#gate){display:none!important}
   }
 </script></textarea>
 </div>
+</article>
+
+<article class="les" id="m12-map-filter">
+<h3>map, filter e reduce</h3>
+<p>Esses três métodos trabalham com listas sem precisar de um <code>for</code>. <code>map</code> transforma cada item, <code>filter</code> mantém só os que passam em um teste e <code>reduce</code> junta tudo em um único valor, como uma soma.</p>
+<div class="cb"><pre><code>const precos = [10, 25, 40];
+const comDesconto = precos.map(p =&gt; p * 0.9);
+const caros = precos.filter(p =&gt; p &gt; 20);
+const total = precos.reduce((soma, p) =&gt; soma + p, 0);</code></pre></div>
+<h4>Desafio</h4>
+<p>Dada uma lista de números <code>[3, 8, 12, 5]</code>, escreva o código que retorna só os pares, dobrados.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>const numeros = [3, 8, 12, 5];
+const resultado = numeros
+  .filter(n =&gt; n % 2 === 0)
+  .map(n =&gt; n * 2);</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-js-objetos">
+<h3>Objetos e textos no dia a dia</h3>
+<p>Objetos agrupam dados relacionados. Listas de objetos são a forma mais comum de dados em aplicações: produtos, usuários, tarefas.</p>
+<div class="pg" data-js data-title="Objetos e strings">
+<textarea spellcheck="false" aria-label="Código: objetos e strings">
+<script>
+  const produtos = [
+    { nome: "Camiseta", preco: 59.9, estoque: 12 },
+    { nome: "Boné", preco: 39.9, estoque: 0 },
+    { nome: "Mochila", preco: 149.9, estoque: 4 }
+  ];
+
+  // Acessar e alterar propriedades
+  produtos[0].preco = 49.9;
+
+  // Desestruturação: tirar propriedades para variáveis
+  const { nome, preco } = produtos[2];
+  console.log(nome, preco);
+
+  // Filtrar e formatar
+  const disponiveis = produtos.filter(p => p.estoque > 0);
+  for (const p of disponiveis) {
+    const valor = p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    console.log(`${p.nome.toUpperCase()}: ${valor}`);
+  }
+
+  // Métodos de texto
+  const frase = "  Aprender JavaScript é divertido  ";
+  console.log(frase.trim());
+  console.log(frase.includes("Java"));
+  console.log(frase.trim().split(" "));
+  console.log("ana souza".replace("ana", "Ana"));
+</script></textarea>
+</div>
+<p><code>toLocaleString("pt-BR", ...)</code> formata números e moedas no padrão brasileiro, com vírgula e “R$”. Também funciona com datas: <code>new Date().toLocaleDateString("pt-BR")</code>.</p>
+</article>
+
+<article class="les" id="m12-desestruturacao">
+<h3>Desestruturação de objetos</h3>
+<p>Desestruturação pega propriedades de um objeto e cria variáveis com os mesmos nomes, em uma linha. Ela deixa o código mais curto quando você só precisa de alguns campos.</p>
+<div class="cb"><pre><code>const produto = { nome: "Café", preco: 12, estoque: 40 };
+const { nome, preco } = produto;
+console.log(nome, preco);   // Café 12</code></pre></div>
+<h4>Desafio</h4>
+<p>Dado <code>usuario = { nome: "Ana", email: "ana@exemplo.com" }</code>, crie as variáveis <code>nome</code> e <code>email</code> em uma linha.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>const { nome, email } = usuario;</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="js2-spread">
+<h3>Spread, rest e desestruturação de arrays</h3>
+<p>Os três pontinhos <code>...</code> têm dois papéis. Como <strong>spread</strong>, eles espalham os itens de um array ou as propriedades de um objeto: ótimo para copiar e juntar. Como <strong>rest</strong>, eles juntam o que sobrou num array, por exemplo os argumentos extras de uma função.</p>
+<div class="pg" data-js data-title="Spread e rest">
+<textarea spellcheck="false" aria-label="Código: spread e rest">
+<script>
+  // Spread em arrays: copiar e juntar
+  const front = ["HTML", "CSS"];
+  const tudo = [...front, "JavaScript"];
+  console.log(tudo);
+
+  // Spread em objetos: copiar trocando um campo
+  const usuario = { nome: "Ana", tema: "claro" };
+  const atualizado = { ...usuario, tema: "escuro" };
+  console.log(usuario.tema, atualizado.tema);
+
+  // Desestruturação de arrays
+  const [primeiro, segundo] = tudo;
+  console.log(primeiro, segundo);
+
+  // Rest: o resto vai para um array
+  const [lider, ...time] = ["Bia", "Caio", "Davi"];
+  console.log(lider, time);
+
+  function somar(...numeros) {
+    return numeros.reduce((s, n) => s + n, 0);
+  }
+  console.log(somar(1, 2, 3, 4));
+
+  // Valor padrão e desestruturação em parâmetros
+  function saudar({ nome, idioma = "pt" }) {
+    return idioma === "pt" ? `Olá, ${nome}` : `Hi, ${nome}`;
+  }
+  console.log(saudar({ nome: "Ana" }));
+</script></textarea>
+</div>
+<div class="tip"><p>Spread faz uma cópia <strong>rasa</strong>: objetos dentro do objeto continuam compartilhados. Para uma cópia completa, use <code>structuredClone(obj)</code>.</p></div>
+<h4>Desafio</h4>
+<p>Escreva uma função <code>maior(...nums)</code> que devolve o maior número recebido, usando rest e <code>Math.max</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>function maior(...nums) {
+  return Math.max(...nums);
+}
+console.log(maior(4, 9, 2)); // 9</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-js-dom">
@@ -847,6 +1043,18 @@ body.locked > :not(#gate){display:none!important}
 <div class="tip"><p>Prefira mudar <strong>classes</strong> a mudar <code>el.style</code>: o visual continua no CSS e o JavaScript só diz o estado. E use <code>textContent</code> para colocar texto digitado pelo usuário; <code>innerHTML</code> com dados externos abre brecha de segurança.</p></div>
 </article>
 
+<article class="les" id="m12-textcontent">
+<h3>textContent ou innerHTML</h3>
+<p><code>textContent</code> insere texto puro. <code>innerHTML</code> interpreta HTML, o que é perigoso quando o conteúdo vem do usuário, porque pode inserir scripts maliciosos. Para dados que não são HTML, use sempre <code>textContent</code>.</p>
+<div class="cb"><pre><code>const nome = "&lt;img src=x onerror=alert(1)&gt;";
+elemento.textContent = nome;   /* mostra o texto, sem executar nada */</code></pre></div>
+<h4>Desafio</h4>
+<p>Um campo de comentário digitado pelo usuário deve aparecer na página. Qual propriedade usar?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>textContent</code>, porque ele insere o comentário como texto, e nenhum HTML digitado pelo usuário é executado.</p>
+</details>
+</article>
+
 <article class="les" id="a-js-eventos">
 <h3>Eventos: reagindo ao usuário</h3>
 <p>Com <code>addEventListener</code> você diz: “quando acontecer isto neste elemento, rode esta função”. Os eventos mais usados são <code>click</code>, <code>input</code> (a cada tecla num campo), <code>change</code>, <code>submit</code> (envio de formulário), <code>keydown</code> e <code>scroll</code>.</p>
@@ -883,6 +1091,180 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>Em formulários, ouça o evento <code>submit</code> e chame <code>evento.preventDefault()</code> para a página não recarregar. Você vê isso no projeto a seguir.</p>
+</article>
+
+<article class="les" id="m12-delegacao">
+<h3>Delegação de eventos</h3>
+<p>Em vez de colocar um listener em cada botão de uma lista, coloque um único listener no pai. Ao clicar, o evento sobe pela árvore do DOM, e o pai descobre qual item foi clicado com <code>event.target</code>. É mais eficiente e funciona com itens criados depois.</p>
+<div class="cb"><pre><code>document.querySelector("#lista").addEventListener("click", (evento) =&gt; {
+  if (evento.target.matches("button")) {
+    console.log("Clicou em", evento.target.textContent);
+  }
+});</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma lista de tarefas cresce com novos itens. Escreva um único listener no <code>ul</code> com id <code>tarefas</code> que reconheça cliques em qualquer <code>li</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>document.querySelector("#tarefas").addEventListener("click", (evento) =&gt; {
+  if (evento.target.matches("li")) {
+    evento.target.classList.toggle("feita");
+  }
+});</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-aprof-js">
+<h3>Eventos de teclado e de formulário na prática</h3>
+<p>Além do clique, muitas interfaces reagem ao teclado e ao que a pessoa digita. Dois eventos cobrem a maior parte dos casos:</p>
+<div class="cb"><pre><code>&lt;script&gt;
+  // Tecla Esc fecha avisos e menus
+  document.addEventListener("keydown", (evento) =&gt; {
+    if (evento.key === "Escape") {
+      console.log("Esc pressionado");
+    }
+  });
+
+  // Um único ouvinte na lista atende todos os itens (delegação)
+  document.querySelector("#lista").addEventListener("click", (evento) =&gt; {
+    const item = evento.target.closest("li");
+    if (item) console.log("Você clicou em:", item.textContent);
+  });
+&lt;/script&gt;</code></pre></div>
+<ul>
+<li><strong><code>evento.target</code>:</strong> o elemento exato que recebeu o clique, que pode ser um filho do item.</li>
+<li><strong>Delegação:</strong> em vez de um ouvinte por item, um único na lista. Funciona até para itens criados depois.</li>
+<li><strong><code>input</code> x <code>submit</code>:</strong> <code>input</code> dispara a cada tecla; <code>submit</code>, só quando o formulário é enviado.</li>
+</ul>
+<h4>Desafio</h4>
+<p>Crie um contador de caracteres para um campo de mensagem com limite de 140, mostrando algo como <code>12/140</code> enquanto a pessoa digita.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;label for="msg"&gt;Mensagem&lt;/label&gt;
+&lt;textarea id="msg" maxlength="140"&gt;&lt;/textarea&gt;
+&lt;p id="contador" aria-live="polite"&gt;0/140&lt;/p&gt;
+
+&lt;script&gt;
+  const msg = document.querySelector("#msg");
+  const contador = document.querySelector("#contador");
+
+  msg.addEventListener("input", () =&gt; {
+    contador.textContent = `${msg.value.length}/140`;
+  });
+&lt;/script&gt;</code></pre></div>
+<p>O <code>maxlength</code> impede de passar do limite, e o <code>aria-live</code> avisa os leitores de tela quando o contador muda.</p>
+</details>
+</article>
+
+<article class="les" id="js2-validacao">
+<h3>Validação de formulários com JavaScript</h3>
+<p>O HTML já valida muita coisa com <code>required</code>, <code>type="email"</code>, <code>minlength</code> e <code>pattern</code>. O JavaScript entra para regras que o HTML não cobre, como "as duas senhas precisam ser iguais", e para mostrar mensagens no seu próprio estilo.</p>
+<ul>
+<li><code>campo.setCustomValidity("mensagem")</code> marca o campo como inválido; passe <code>""</code> para liberar.</li>
+<li><code>form.checkValidity()</code> diz se tudo está certo; <code>reportValidity()</code> também mostra os avisos.</li>
+<li><code>evento.preventDefault()</code> no <code>submit</code> impede o envio para você tratar com JavaScript.</li>
+</ul>
+<div class="pg" data-js data-title="Validação de formulário">
+<textarea spellcheck="false" aria-label="Código: validação de formulário">
+<form id="cadastro" novalidate>
+  <label>E-mail <input type="email" name="email" required></label>
+  <label>Senha <input type="password" name="senha" minlength="6" required></label>
+  <label>Repita a senha <input type="password" name="repita" required></label>
+  <button>Criar conta</button>
+  <p id="aviso" aria-live="polite"></p>
+</form>
+
+<style>
+  label { display: block; margin-bottom: 8px; }
+  input:user-invalid { border: 2px solid crimson; }
+</style>
+
+<script>
+  const form = document.querySelector("#cadastro");
+  const aviso = document.querySelector("#aviso");
+
+  form.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    const { senha, repita } = form.elements;
+    repita.setCustomValidity(senha.value === repita.value ? "" : "As senhas não são iguais");
+
+    if (!form.checkValidity()) {
+      const primeiro = form.querySelector(":invalid");
+      aviso.textContent = primeiro.validationMessage;
+      primeiro.focus();
+      return;
+    }
+    const dados = Object.fromEntries(new FormData(form));
+    aviso.textContent = "Conta criada para " + dados.email;
+  });
+</script></textarea>
+</div>
+<div class="tip"><p>Validar no navegador melhora a experiência, mas não é segurança: quem quiser consegue enviar qualquer coisa. O servidor sempre precisa validar de novo.</p></div>
+<h4>Desafio</h4>
+<p>Adicione ao formulário acima a regra de que a senha precisa ter pelo menos um número.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>senha.setCustomValidity(/\d/.test(senha.value) ? "" : "Use pelo menos um número");</code></pre></div>
+<p>Coloque a linha antes do <code>checkValidity()</code>. Outra opção é o atributo <code>pattern=".*\d.*"</code> no próprio campo.</p>
+</details>
+</article>
+
+<article class="les" id="a-js-storage">
+<h3>Guardando dados com localStorage</h3>
+<p><code>localStorage</code> guarda textos no navegador, e eles continuam lá depois de fechar a página. Como só aceita texto, objetos e listas são convertidos com <code>JSON.stringify</code> (para salvar) e <code>JSON.parse</code> (para ler).</p>
+<div class="cb"><pre><code>// Salvar
+const tarefas = [{ texto: "Estudar Grid", feita: false }];
+localStorage.setItem("tarefas", JSON.stringify(tarefas));
+
+// Ler (com valor padrão se ainda não existir)
+const salvas = JSON.parse(localStorage.getItem("tarefas")) ?? [];
+
+// Lembrar o tema escolhido
+const botao = document.querySelector("#tema");
+if (localStorage.getItem("tema") === "escuro") {
+  document.documentElement.classList.add("escuro");
+}
+botao.addEventListener("click", () =&gt; {
+  const escuro = document.documentElement.classList.toggle("escuro");
+  localStorage.setItem("tema", escuro ? "escuro" : "claro");
+});
+
+// Apagar
+localStorage.removeItem("tarefas");</code></pre></div>
+<ul>
+  <li>Os dados ficam <strong>só naquele navegador</strong>: outro aparelho não vê.</li>
+  <li><strong>Nunca</strong> guarde senhas ou dados sensíveis: qualquer script da página consegue ler.</li>
+  <li><code>sessionStorage</code> funciona igual, mas é apagado ao fechar a aba.</li>
+</ul>
+<p>É assim que este curso guarda o seu progresso.</p>
+<span id="m12-json-storage" class="alias" aria-hidden="true"></span>
+<h4>JSON no localStorage</h4>
+<p>O <code>localStorage</code> guarda apenas texto. Para salvar uma lista ou um objeto, converta com <code>JSON.stringify</code> antes de gravar, e com <code>JSON.parse</code> ao ler. Sem isso, o valor vira <code>[object Object]</code>.</p>
+<div class="cb"><pre><code>const tarefas = ["comprar pão", "estudar"];
+localStorage.setItem("tarefas", JSON.stringify(tarefas));
+
+const salvas = JSON.parse(localStorage.getItem("tarefas")) || [];</code></pre></div>
+<h4>Desafio</h4>
+<p>Salve um objeto <code>{ tema: "escuro" }</code> no localStorage com a chave <code>preferencias</code> e leia-o de volta.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>localStorage.setItem("preferencias", JSON.stringify({ tema: "escuro" }));
+const pref = JSON.parse(localStorage.getItem("preferencias"));</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="js2-session">
+<h3>localStorage x sessionStorage</h3>
+<p>Os dois guardam texto no navegador, com a mesma interface: <code>setItem</code>, <code>getItem</code>, <code>removeItem</code> e <code>clear</code>. A diferença é quanto tempo os dados duram.</p>
+<table class="t stack">
+<thead><tr><th>Recurso</th><th>Quanto dura</th><th>Bom para</th></tr></thead>
+<tbody>
+<tr><td><code>localStorage</code></td><td>Até ser apagado, mesmo fechando o navegador</td><td>Tema, preferências, rascunhos</td></tr>
+<tr><td><code>sessionStorage</code></td><td>Até fechar a aba</td><td>Etapas de um formulário, filtros temporários</td></tr>
+</tbody></table>
+<div class="cb"><pre><code>sessionStorage.setItem("etapa", "2");
+const etapa = Number(sessionStorage.getItem("etapa") ?? 1);</code></pre></div>
+<div class="tip"><p>Nunca guarde senhas ou dados sensíveis no storage: qualquer script da página consegue ler.</p></div>
+<h4>Desafio</h4>
+<p>Um quiz de várias etapas deve recomeçar do zero quando a pessoa abrir o site em outra aba. Qual storage usar?</p>
+<details><summary>Ver uma solução</summary>
+<p><code>sessionStorage</code>, porque ele é separado por aba e some quando a aba é fechada.</p>
+</details>
 </article>
 
 <article class="les" id="a-js-projeto">
@@ -952,376 +1334,6 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>No seu projeto, guarde a lista no navegador para ela sobreviver ao recarregar a página: <code>localStorage.setItem("tarefas", JSON.stringify(tarefas))</code> ao salvar e <code>JSON.parse(localStorage.getItem("tarefas"))</code> ao abrir. (Isso não funciona dentro do editor desta página, só num arquivo seu.)</p>
-</article>
-
-<article class="les" id="a-js-objetos">
-<h3>Objetos e textos no dia a dia</h3>
-<p>Objetos agrupam dados relacionados. Listas de objetos são a forma mais comum de dados em aplicações: produtos, usuários, tarefas.</p>
-<div class="pg" data-js data-title="Objetos e strings">
-<textarea spellcheck="false" aria-label="Código: objetos e strings">
-<script>
-  const produtos = [
-    { nome: "Camiseta", preco: 59.9, estoque: 12 },
-    { nome: "Boné", preco: 39.9, estoque: 0 },
-    { nome: "Mochila", preco: 149.9, estoque: 4 }
-  ];
-
-  // Acessar e alterar propriedades
-  produtos[0].preco = 49.9;
-
-  // Desestruturação: tirar propriedades para variáveis
-  const { nome, preco } = produtos[2];
-  console.log(nome, preco);
-
-  // Filtrar e formatar
-  const disponiveis = produtos.filter(p => p.estoque > 0);
-  for (const p of disponiveis) {
-    const valor = p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    console.log(`${p.nome.toUpperCase()}: ${valor}`);
-  }
-
-  // Métodos de texto
-  const frase = "  Aprender JavaScript é divertido  ";
-  console.log(frase.trim());
-  console.log(frase.includes("Java"));
-  console.log(frase.trim().split(" "));
-  console.log("ana souza".replace("ana", "Ana"));
-</script></textarea>
-</div>
-<p><code>toLocaleString("pt-BR", ...)</code> formata números e moedas no padrão brasileiro, com vírgula e “R$”. Também funciona com datas: <code>new Date().toLocaleDateString("pt-BR")</code>.</p>
-</article>
-
-<article class="les" id="a-js-fetch">
-<h3>Buscando dados com fetch e async/await</h3>
-<p><code>fetch()</code> pede dados a uma API. A resposta demora um pouco para chegar, então o código precisa <strong>esperar</strong>: é para isso que servem <code>async</code> e <code>await</code>.</p>
-<div class="cb"><pre><code>&lt;form id="busca"&gt;
-  &lt;label for="cep"&gt;CEP&lt;/label&gt;
-  &lt;input id="cep" inputmode="numeric" required&gt;
-  &lt;button&gt;Buscar&lt;/button&gt;
-&lt;/form&gt;
-&lt;p id="resultado" aria-live="polite"&gt;&lt;/p&gt;
-
-// js/main.js
-async function buscarCep(cep) {
-  const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
-  if (!resposta.ok) throw new Error("Falha na conexão");
-  const dados = await resposta.json();
-  if (dados.erro) throw new Error("CEP não encontrado");
-  return dados;
-}
-
-document.querySelector("#busca").addEventListener("submit", async (e) =&gt; {
-  e.preventDefault();
-  const saida = document.querySelector("#resultado");
-  const cep = document.querySelector("#cep").value.replace(/\D/g, "");
-  saida.textContent = "Buscando...";
-  try {
-    const d = await buscarCep(cep);
-    saida.textContent = `${d.logradouro}, ${d.bairro} - ${d.localidade}/${d.uf}`;
-  } catch (erro) {
-    saida.textContent = erro.message;
-  }
-});</code></pre></div>
-<ul>
-  <li><code>await</code> só funciona dentro de funções marcadas com <code>async</code>.</li>
-  <li><code>try</code> e <code>catch</code> tratam erros: sem internet, CEP inválido, API fora do ar.</li>
-  <li>Sempre mostre um estado de “carregando” e uma mensagem de erro amigável.</li>
-</ul>
-<p>Teste esse código num arquivo seu: os editores deste curso não acessam a internet. APIs públicas brasileiras para treinar: ViaCEP (endereços) e BrasilAPI (feriados, bancos, CNPJ).</p>
-</article>
-
-<article class="les" id="a-js-storage">
-<h3>Guardando dados com localStorage</h3>
-<p><code>localStorage</code> guarda textos no navegador, e eles continuam lá depois de fechar a página. Como só aceita texto, objetos e listas são convertidos com <code>JSON.stringify</code> (para salvar) e <code>JSON.parse</code> (para ler).</p>
-<div class="cb"><pre><code>// Salvar
-const tarefas = [{ texto: "Estudar Grid", feita: false }];
-localStorage.setItem("tarefas", JSON.stringify(tarefas));
-
-// Ler (com valor padrão se ainda não existir)
-const salvas = JSON.parse(localStorage.getItem("tarefas")) ?? [];
-
-// Lembrar o tema escolhido
-const botao = document.querySelector("#tema");
-if (localStorage.getItem("tema") === "escuro") {
-  document.documentElement.classList.add("escuro");
-}
-botao.addEventListener("click", () =&gt; {
-  const escuro = document.documentElement.classList.toggle("escuro");
-  localStorage.setItem("tema", escuro ? "escuro" : "claro");
-});
-
-// Apagar
-localStorage.removeItem("tarefas");</code></pre></div>
-<ul>
-  <li>Os dados ficam <strong>só naquele navegador</strong>: outro aparelho não vê.</li>
-  <li><strong>Nunca</strong> guarde senhas ou dados sensíveis: qualquer script da página consegue ler.</li>
-  <li><code>sessionStorage</code> funciona igual, mas é apagado ao fechar a aba.</li>
-</ul>
-<p>É assim que este curso guarda o seu progresso.</p>
-</article>
-
-<article class="les" id="a-aprof-js">
-<h3>Eventos de teclado e de formulário na prática</h3>
-<p>Além do clique, muitas interfaces reagem ao teclado e ao que a pessoa digita. Dois eventos cobrem a maior parte dos casos:</p>
-<div class="cb"><pre><code>&lt;script&gt;
-  // Tecla Esc fecha avisos e menus
-  document.addEventListener("keydown", (evento) =&gt; {
-    if (evento.key === "Escape") {
-      console.log("Esc pressionado");
-    }
-  });
-
-  // Um único ouvinte na lista atende todos os itens (delegação)
-  document.querySelector("#lista").addEventListener("click", (evento) =&gt; {
-    const item = evento.target.closest("li");
-    if (item) console.log("Você clicou em:", item.textContent);
-  });
-&lt;/script&gt;</code></pre></div>
-<ul>
-<li><strong><code>evento.target</code>:</strong> o elemento exato que recebeu o clique, que pode ser um filho do item.</li>
-<li><strong>Delegação:</strong> em vez de um ouvinte por item, um único na lista. Funciona até para itens criados depois.</li>
-<li><strong><code>input</code> x <code>submit</code>:</strong> <code>input</code> dispara a cada tecla; <code>submit</code>, só quando o formulário é enviado.</li>
-</ul>
-<h4>Desafio</h4>
-<p>Crie um contador de caracteres para um campo de mensagem com limite de 140, mostrando algo como <code>12/140</code> enquanto a pessoa digita.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;label for="msg"&gt;Mensagem&lt;/label&gt;
-&lt;textarea id="msg" maxlength="140"&gt;&lt;/textarea&gt;
-&lt;p id="contador" aria-live="polite"&gt;0/140&lt;/p&gt;
-
-&lt;script&gt;
-  const msg = document.querySelector("#msg");
-  const contador = document.querySelector("#contador");
-
-  msg.addEventListener("input", () =&gt; {
-    contador.textContent = `${msg.value.length}/140`;
-  });
-&lt;/script&gt;</code></pre></div>
-<p>O <code>maxlength</code> impede de passar do limite, e o <code>aria-live</code> avisa os leitores de tela quando o contador muda.</p>
-</details>
-</article>
-<article class="les" id="m12-let-const">
-<h3>let, const e escopo</h3>
-<p><code>const</code> cria uma variável que não pode ser reatribuída, e deve ser o padrão. <code>let</code> serve para valores que mudam. Ambas têm escopo de bloco: uma variável criada dentro de um <code>if</code> não existe fora dele. A antiga <code>var</code> tem escopo de função e evite usá-la em código novo.</p>
-<div class="cb"><pre><code>const nome = "Ana";
-let contador = 0;
-contador = contador + 1;
-if (true) {
-  const mensagem = "oi";
-}
-// mensagem não existe aqui</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva um código que guarde o preço de um produto em uma variável que não muda, e um contador de cliques que aumenta a cada clique.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>const preco = 49.9;
-let cliques = 0;
-cliques = cliques + 1;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m12-igualdade">
-<h3>Igualdade: == e ===</h3>
-<p><code>===</code> compara valor e tipo, e <code>==</code> converte um dos lados antes de comparar. A conversão do <code>==</code> gera resultados estranhos, como <code>0 == ""</code> ser verdadeiro. Por isso, use sempre <code>===</code>.</p>
-<div class="cb"><pre><code>console.log(0 == "");    // true, por conversão
-console.log(0 === "");   // false, tipos diferentes</code></pre></div>
-<h4>Desafio</h4>
-<p>Qual é o resultado de <code>"5" === 5</code> e por quê?</p>
-<details><summary>Ver uma solução</summary>
-<p><code>false</code>, porque um é texto e o outro é número, e <code>===</code> não converte os tipos antes de comparar.</p>
-</details>
-</article>
-
-<article class="les" id="m12-map-filter">
-<h3>map, filter e reduce</h3>
-<p>Esses três métodos trabalham com listas sem precisar de um <code>for</code>. <code>map</code> transforma cada item, <code>filter</code> mantém só os que passam em um teste e <code>reduce</code> junta tudo em um único valor, como uma soma.</p>
-<div class="cb"><pre><code>const precos = [10, 25, 40];
-const comDesconto = precos.map(p =&gt; p * 0.9);
-const caros = precos.filter(p =&gt; p &gt; 20);
-const total = precos.reduce((soma, p) =&gt; soma + p, 0);</code></pre></div>
-<h4>Desafio</h4>
-<p>Dada uma lista de números <code>[3, 8, 12, 5]</code>, escreva o código que retorna só os pares, dobrados.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>const numeros = [3, 8, 12, 5];
-const resultado = numeros
-  .filter(n =&gt; n % 2 === 0)
-  .map(n =&gt; n * 2);</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m12-delegacao">
-<h3>Delegação de eventos</h3>
-<p>Em vez de colocar um listener em cada botão de uma lista, coloque um único listener no pai. Ao clicar, o evento sobe pela árvore do DOM, e o pai descobre qual item foi clicado com <code>event.target</code>. É mais eficiente e funciona com itens criados depois.</p>
-<div class="cb"><pre><code>document.querySelector("#lista").addEventListener("click", (evento) =&gt; {
-  if (evento.target.matches("button")) {
-    console.log("Clicou em", evento.target.textContent);
-  }
-});</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma lista de tarefas cresce com novos itens. Escreva um único listener no <code>ul</code> com id <code>tarefas</code> que reconheça cliques em qualquer <code>li</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>document.querySelector("#tarefas").addEventListener("click", (evento) =&gt; {
-  if (evento.target.matches("li")) {
-    evento.target.classList.toggle("feita");
-  }
-});</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m12-textcontent">
-<h3>textContent ou innerHTML</h3>
-<p><code>textContent</code> insere texto puro. <code>innerHTML</code> interpreta HTML, o que é perigoso quando o conteúdo vem do usuário, porque pode inserir scripts maliciosos. Para dados que não são HTML, use sempre <code>textContent</code>.</p>
-<div class="cb"><pre><code>const nome = "&lt;img src=x onerror=alert(1)&gt;";
-elemento.textContent = nome;   /* mostra o texto, sem executar nada */</code></pre></div>
-<h4>Desafio</h4>
-<p>Um campo de comentário digitado pelo usuário deve aparecer na página. Qual propriedade usar?</p>
-<details><summary>Ver uma solução</summary>
-<p><code>textContent</code>, porque ele insere o comentário como texto, e nenhum HTML digitado pelo usuário é executado.</p>
-</details>
-</article>
-
-<article class="les" id="m12-desestruturacao">
-<h3>Desestruturação de objetos</h3>
-<p>Desestruturação pega propriedades de um objeto e cria variáveis com os mesmos nomes, em uma linha. Ela deixa o código mais curto quando você só precisa de alguns campos.</p>
-<div class="cb"><pre><code>const produto = { nome: "Café", preco: 12, estoque: 40 };
-const { nome, preco } = produto;
-console.log(nome, preco);   // Café 12</code></pre></div>
-<h4>Desafio</h4>
-<p>Dado <code>usuario = { nome: "Ana", email: "ana@exemplo.com" }</code>, crie as variáveis <code>nome</code> e <code>email</code> em uma linha.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>const { nome, email } = usuario;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m12-erro-fetch">
-<h3>Erros em fetch: try/catch e response.ok</h3>
-<p>O <code>fetch</code> só gera erro de rede. Um erro 404 ou 500 chega como resposta normal, e é preciso verificar <code>response.ok</code>. Dentro de um <code>try/catch</code>, você trata os dois casos e mostra uma mensagem para o usuário.</p>
-<div class="cb"><pre><code>async function buscar(url) {
-  try {
-    const resposta = await fetch(url);
-    if (!resposta.ok) throw new Error("Status " + resposta.status);
-    return await resposta.json();
-  } catch (erro) {
-    console.log("Falhou:", erro.message);
-  }
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Por que <code>response.ok</code> é necessário, se o <code>catch</code> já existe?</p>
-<details><summary>Ver uma solução</summary>
-<p>Porque o <code>catch</code> só pega falhas de rede. Um erro 404 ou 500 não cai nele, a menos que você lance um erro quando <code>response.ok</code> for falso.</p>
-</details>
-</article>
-
-<article class="les" id="m12-json-storage">
-<h3>JSON no localStorage</h3>
-<p>O <code>localStorage</code> guarda apenas texto. Para salvar uma lista ou um objeto, converta com <code>JSON.stringify</code> antes de gravar, e com <code>JSON.parse</code> ao ler. Sem isso, o valor vira <code>[object Object]</code>.</p>
-<div class="cb"><pre><code>const tarefas = ["comprar pão", "estudar"];
-localStorage.setItem("tarefas", JSON.stringify(tarefas));
-
-const salvas = JSON.parse(localStorage.getItem("tarefas")) || [];</code></pre></div>
-<h4>Desafio</h4>
-<p>Salve um objeto <code>{ tema: "escuro" }</code> no localStorage com a chave <code>preferencias</code> e leia-o de volta.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>localStorage.setItem("preferencias", JSON.stringify({ tema: "escuro" }));
-const pref = JSON.parse(localStorage.getItem("preferencias"));</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="js2-lacos">
-<h3>Mais controle de fluxo: while, break, continue e switch</h3>
-<p>O <code>for</code> é ideal quando você sabe quantas vezes repetir. Quando a repetição depende de uma condição, use <code>while</code>. Dentro de qualquer laço, <code>break</code> encerra o laço e <code>continue</code> pula para a próxima volta.</p>
-<p>O <code>switch</code> compara um valor com vários casos. Não esqueça o <code>break</code> no fim de cada caso, senão o código continua executando o caso seguinte.</p>
-<div class="pg" data-js data-title="Laços e switch">
-<textarea spellcheck="false" aria-label="Código: laços e switch">
-<script>
-  // while: repete enquanto a condição for verdadeira
-  let saldo = 100;
-  let meses = 0;
-  while (saldo < 200) {
-    saldo = saldo * 1.1;
-    meses++;
-  }
-  console.log(`Dobrou em ${meses} meses`);
-
-  // break e continue
-  for (let i = 1; i <= 10; i++) {
-    if (i % 2 === 0) continue; // pula os pares
-    if (i > 7) break;          // para no 7
-    console.log("Ímpar:", i);
-  }
-
-  // switch
-  const dia = new Date().getDay();
-  switch (dia) {
-    case 0:
-    case 6:
-      console.log("Fim de semana!");
-      break;
-    case 5:
-      console.log("Sexta-feira");
-      break;
-    default:
-      console.log("Dia útil");
-  }
-</script></textarea>
-</div>
-<h4>Desafio</h4>
-<p>Usando <code>while</code>, conte quantas vezes é preciso dividir 1000 por 2 até o resultado ficar menor que 1.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>let n = 1000;
-let vezes = 0;
-while (n &gt;= 1) {
-  n = n / 2;
-  vezes++;
-}
-console.log(vezes); // 10</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="js2-spread">
-<h3>Spread, rest e desestruturação de arrays</h3>
-<p>Os três pontinhos <code>...</code> têm dois papéis. Como <strong>spread</strong>, eles espalham os itens de um array ou as propriedades de um objeto: ótimo para copiar e juntar. Como <strong>rest</strong>, eles juntam o que sobrou num array, por exemplo os argumentos extras de uma função.</p>
-<div class="pg" data-js data-title="Spread e rest">
-<textarea spellcheck="false" aria-label="Código: spread e rest">
-<script>
-  // Spread em arrays: copiar e juntar
-  const front = ["HTML", "CSS"];
-  const tudo = [...front, "JavaScript"];
-  console.log(tudo);
-
-  // Spread em objetos: copiar trocando um campo
-  const usuario = { nome: "Ana", tema: "claro" };
-  const atualizado = { ...usuario, tema: "escuro" };
-  console.log(usuario.tema, atualizado.tema);
-
-  // Desestruturação de arrays
-  const [primeiro, segundo] = tudo;
-  console.log(primeiro, segundo);
-
-  // Rest: o resto vai para um array
-  const [lider, ...time] = ["Bia", "Caio", "Davi"];
-  console.log(lider, time);
-
-  function somar(...numeros) {
-    return numeros.reduce((s, n) => s + n, 0);
-  }
-  console.log(somar(1, 2, 3, 4));
-
-  // Valor padrão e desestruturação em parâmetros
-  function saudar({ nome, idioma = "pt" }) {
-    return idioma === "pt" ? `Olá, ${nome}` : `Hi, ${nome}`;
-  }
-  console.log(saudar({ nome: "Ana" }));
-</script></textarea>
-</div>
-<div class="tip"><p>Spread faz uma cópia <strong>rasa</strong>: objetos dentro do objeto continuam compartilhados. Para uma cópia completa, use <code>structuredClone(obj)</code>.</p></div>
-<h4>Desafio</h4>
-<p>Escreva uma função <code>maior(...nums)</code> que devolve o maior número recebido, usando rest e <code>Math.max</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>function maior(...nums) {
-  return Math.max(...nums);
-}
-console.log(maior(4, 9, 2)); // 9</code></pre></div>
-</details>
 </article>
 
 <article class="les" id="js2-closures">
@@ -1470,6 +1482,62 @@ atrasar("pronto!", 300).then(console.log);</code></pre></div>
 </details>
 </article>
 
+<article class="les" id="a-js-fetch">
+<h3>Buscando dados com fetch e async/await</h3>
+<p><code>fetch()</code> pede dados a uma API. A resposta demora um pouco para chegar, então o código precisa <strong>esperar</strong>: é para isso que servem <code>async</code> e <code>await</code>.</p>
+<div class="cb"><pre><code>&lt;form id="busca"&gt;
+  &lt;label for="cep"&gt;CEP&lt;/label&gt;
+  &lt;input id="cep" inputmode="numeric" required&gt;
+  &lt;button&gt;Buscar&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="resultado" aria-live="polite"&gt;&lt;/p&gt;
+
+// js/main.js
+async function buscarCep(cep) {
+  const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+  if (!resposta.ok) throw new Error("Falha na conexão");
+  const dados = await resposta.json();
+  if (dados.erro) throw new Error("CEP não encontrado");
+  return dados;
+}
+
+document.querySelector("#busca").addEventListener("submit", async (e) =&gt; {
+  e.preventDefault();
+  const saida = document.querySelector("#resultado");
+  const cep = document.querySelector("#cep").value.replace(/\D/g, "");
+  saida.textContent = "Buscando...";
+  try {
+    const d = await buscarCep(cep);
+    saida.textContent = `${d.logradouro}, ${d.bairro} - ${d.localidade}/${d.uf}`;
+  } catch (erro) {
+    saida.textContent = erro.message;
+  }
+});</code></pre></div>
+<ul>
+  <li><code>await</code> só funciona dentro de funções marcadas com <code>async</code>.</li>
+  <li><code>try</code> e <code>catch</code> tratam erros: sem internet, CEP inválido, API fora do ar.</li>
+  <li>Sempre mostre um estado de “carregando” e uma mensagem de erro amigável.</li>
+</ul>
+<p>Teste esse código num arquivo seu: os editores deste curso não acessam a internet. APIs públicas brasileiras para treinar: ViaCEP (endereços) e BrasilAPI (feriados, bancos, CNPJ).</p>
+<span id="m12-erro-fetch" class="alias" aria-hidden="true"></span>
+<h4>Erros em fetch: try/catch e response.ok</h4>
+<p>O <code>fetch</code> só gera erro de rede. Um erro 404 ou 500 chega como resposta normal, e é preciso verificar <code>response.ok</code>. Dentro de um <code>try/catch</code>, você trata os dois casos e mostra uma mensagem para o usuário.</p>
+<div class="cb"><pre><code>async function buscar(url) {
+  try {
+    const resposta = await fetch(url);
+    if (!resposta.ok) throw new Error("Status " + resposta.status);
+    return await resposta.json();
+  } catch (erro) {
+    console.log("Falhou:", erro.message);
+  }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Por que <code>response.ok</code> é necessário, se o <code>catch</code> já existe?</p>
+<details><summary>Ver uma solução</summary>
+<p>Porque o <code>catch</code> só pega falhas de rede. Um erro 404 ou 500 não cai nele, a menos que você lance um erro quando <code>response.ok</code> for falso.</p>
+</details>
+</article>
+
 <article class="les" id="js2-api">
 <h3>Consumindo APIs: GET com parâmetros e POST com JSON</h3>
 <p>Uma API responde a pedidos HTTP, quase sempre em <strong>JSON</strong>. Para <strong>ler</strong> dados use <code>GET</code>, passando filtros na URL. Para <strong>enviar</strong> dados use <code>POST</code>, com o corpo em JSON e o cabeçalho <code>Content-Type</code>.</p>
@@ -1511,92 +1579,6 @@ try {
 <details><summary>Ver uma solução</summary>
 <div class="cb"><pre><code>const r = await fetch("https://api.exemplo.com/tarefas/7", { method: "DELETE" });
 console.log(r.ok ? "Apagada" : "Erro " + r.status);</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="js2-modulos">
-<h3>Módulos: import e export</h3>
-<p>Quando o código cresce, separe-o em arquivos com responsabilidades claras. Cada arquivo é um <strong>módulo</strong>: ele <code>export</code>a o que os outros podem usar e <code>import</code>a o que precisa. Variáveis que não são exportadas ficam privadas ao arquivo.</p>
-<div class="cb"><pre><code>// js/formatar.js
-export function moeda(valor) {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
-export const TAXA = 0.1;
-
-// js/carrinho.js
-export default class Carrinho { /* ... */ }
-
-// js/main.js
-import Carrinho from "./carrinho.js";          // export default
-import { moeda, TAXA } from "./formatar.js";   // exports com nome
-console.log(moeda(10 * (1 + TAXA)));</code></pre></div>
-<p>No HTML, carregue só o arquivo principal com <code>type="module"</code>. Módulos já se comportam como <code>defer</code> e usam o modo estrito. Eles precisam de um servidor, como o Live Server: abrir o arquivo direto pelo explorador de arquivos não funciona.</p>
-<div class="cb"><pre><code>&lt;script type="module" src="js/main.js"&gt;&lt;/script&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um módulo <code>matematica.js</code> que exporta as funções <code>somar</code> e <code>media</code>, e importe só a <code>media</code> no <code>main.js</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>// matematica.js
-export const somar = (lista) =&gt; lista.reduce((s, n) =&gt; s + n, 0);
-export const media = (lista) =&gt; somar(lista) / lista.length;
-
-// main.js
-import { media } from "./matematica.js";
-console.log(media([7, 8, 9])); // 8</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="js2-classes">
-<h3>Classes, this e protótipos</h3>
-<p>Uma <strong>classe</strong> é um molde para criar objetos com os mesmos campos e métodos. O <code>constructor</code> prepara cada objeto novo, e <code>this</code> aponta para o objeto que está sendo usado. Com <code>extends</code>, uma classe herda de outra, e <code>super</code> chama a versão da classe mãe. Campos que começam com <code>#</code> são privados.</p>
-<div class="pg" data-js data-title="Classes">
-<textarea spellcheck="false" aria-label="Código: classes">
-<script>
-  class Conta {
-    #saldo = 0; // privado
-
-    constructor(titular) {
-      this.titular = titular;
-    }
-    depositar(valor) {
-      if (valor <= 0) throw new Error("Valor inválido");
-      this.#saldo += valor;
-      return this; // permite encadear
-    }
-    get saldo() {
-      return this.#saldo;
-    }
-  }
-
-  class ContaPremium extends Conta {
-    depositar(valor) {
-      return super.depositar(valor * 1.01); // bônus de 1%
-    }
-  }
-
-  const c = new ContaPremium("Ana");
-  c.depositar(100).depositar(50);
-  console.log(c.titular, c.saldo.toFixed(2));
-  console.log(c instanceof Conta);
-
-  // Por baixo dos panos, métodos ficam no protótipo
-  console.log(Object.getPrototypeOf(c) === ContaPremium.prototype);
-</script></textarea>
-</div>
-<div class="tip"><p>O valor de <code>this</code> depende de <strong>como</strong> a função é chamada. Se você passar <code>conta.depositar</code> solto como callback, o <code>this</code> se perde. Use uma arrow function: <code>() =&gt; conta.depositar(10)</code>.</p></div>
-<h4>Desafio</h4>
-<p>Crie uma classe <code>Retangulo</code> com largura e altura, um método <code>area()</code> e uma classe <code>Quadrado</code> que herda dela recebendo só o lado.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>class Retangulo {
-  constructor(largura, altura) {
-    this.largura = largura;
-    this.altura = altura;
-  }
-  area() { return this.largura * this.altura; }
-}
-class Quadrado extends Retangulo {
-  constructor(lado) { super(lado, lado); }
-}
-console.log(new Quadrado(4).area()); // 16</code></pre></div>
 </details>
 </article>
 
@@ -1658,74 +1640,89 @@ try {
 </details>
 </article>
 
-<article class="les" id="js2-validacao">
-<h3>Validação de formulários com JavaScript</h3>
-<p>O HTML já valida muita coisa com <code>required</code>, <code>type="email"</code>, <code>minlength</code> e <code>pattern</code>. O JavaScript entra para regras que o HTML não cobre, como "as duas senhas precisam ser iguais", e para mostrar mensagens no seu próprio estilo.</p>
-<ul>
-<li><code>campo.setCustomValidity("mensagem")</code> marca o campo como inválido; passe <code>""</code> para liberar.</li>
-<li><code>form.checkValidity()</code> diz se tudo está certo; <code>reportValidity()</code> também mostra os avisos.</li>
-<li><code>evento.preventDefault()</code> no <code>submit</code> impede o envio para você tratar com JavaScript.</li>
-</ul>
-<div class="pg" data-js data-title="Validação de formulário">
-<textarea spellcheck="false" aria-label="Código: validação de formulário">
-<form id="cadastro" novalidate>
-  <label>E-mail <input type="email" name="email" required></label>
-  <label>Senha <input type="password" name="senha" minlength="6" required></label>
-  <label>Repita a senha <input type="password" name="repita" required></label>
-  <button>Criar conta</button>
-  <p id="aviso" aria-live="polite"></p>
-</form>
-
-<style>
-  label { display: block; margin-bottom: 8px; }
-  input:user-invalid { border: 2px solid crimson; }
-</style>
-
+<article class="les" id="js2-classes">
+<h3>Classes, this e protótipos</h3>
+<p>Uma <strong>classe</strong> é um molde para criar objetos com os mesmos campos e métodos. O <code>constructor</code> prepara cada objeto novo, e <code>this</code> aponta para o objeto que está sendo usado. Com <code>extends</code>, uma classe herda de outra, e <code>super</code> chama a versão da classe mãe. Campos que começam com <code>#</code> são privados.</p>
+<div class="pg" data-js data-title="Classes">
+<textarea spellcheck="false" aria-label="Código: classes">
 <script>
-  const form = document.querySelector("#cadastro");
-  const aviso = document.querySelector("#aviso");
+  class Conta {
+    #saldo = 0; // privado
 
-  form.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-    const { senha, repita } = form.elements;
-    repita.setCustomValidity(senha.value === repita.value ? "" : "As senhas não são iguais");
-
-    if (!form.checkValidity()) {
-      const primeiro = form.querySelector(":invalid");
-      aviso.textContent = primeiro.validationMessage;
-      primeiro.focus();
-      return;
+    constructor(titular) {
+      this.titular = titular;
     }
-    const dados = Object.fromEntries(new FormData(form));
-    aviso.textContent = "Conta criada para " + dados.email;
-  });
+    depositar(valor) {
+      if (valor <= 0) throw new Error("Valor inválido");
+      this.#saldo += valor;
+      return this; // permite encadear
+    }
+    get saldo() {
+      return this.#saldo;
+    }
+  }
+
+  class ContaPremium extends Conta {
+    depositar(valor) {
+      return super.depositar(valor * 1.01); // bônus de 1%
+    }
+  }
+
+  const c = new ContaPremium("Ana");
+  c.depositar(100).depositar(50);
+  console.log(c.titular, c.saldo.toFixed(2));
+  console.log(c instanceof Conta);
+
+  // Por baixo dos panos, métodos ficam no protótipo
+  console.log(Object.getPrototypeOf(c) === ContaPremium.prototype);
 </script></textarea>
 </div>
-<div class="tip"><p>Validar no navegador melhora a experiência, mas não é segurança: quem quiser consegue enviar qualquer coisa. O servidor sempre precisa validar de novo.</p></div>
+<div class="tip"><p>O valor de <code>this</code> depende de <strong>como</strong> a função é chamada. Se você passar <code>conta.depositar</code> solto como callback, o <code>this</code> se perde. Use uma arrow function: <code>() =&gt; conta.depositar(10)</code>.</p></div>
 <h4>Desafio</h4>
-<p>Adicione ao formulário acima a regra de que a senha precisa ter pelo menos um número.</p>
+<p>Crie uma classe <code>Retangulo</code> com largura e altura, um método <code>area()</code> e uma classe <code>Quadrado</code> que herda dela recebendo só o lado.</p>
 <details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>senha.setCustomValidity(/\d/.test(senha.value) ? "" : "Use pelo menos um número");</code></pre></div>
-<p>Coloque a linha antes do <code>checkValidity()</code>. Outra opção é o atributo <code>pattern=".*\d.*"</code> no próprio campo.</p>
+<div class="cb"><pre><code>class Retangulo {
+  constructor(largura, altura) {
+    this.largura = largura;
+    this.altura = altura;
+  }
+  area() { return this.largura * this.altura; }
+}
+class Quadrado extends Retangulo {
+  constructor(lado) { super(lado, lado); }
+}
+console.log(new Quadrado(4).area()); // 16</code></pre></div>
 </details>
 </article>
 
-<article class="les" id="js2-session">
-<h3>localStorage x sessionStorage</h3>
-<p>Os dois guardam texto no navegador, com a mesma interface: <code>setItem</code>, <code>getItem</code>, <code>removeItem</code> e <code>clear</code>. A diferença é quanto tempo os dados duram.</p>
-<table class="t stack">
-<thead><tr><th>Recurso</th><th>Quanto dura</th><th>Bom para</th></tr></thead>
-<tbody>
-<tr><td><code>localStorage</code></td><td>Até ser apagado, mesmo fechando o navegador</td><td>Tema, preferências, rascunhos</td></tr>
-<tr><td><code>sessionStorage</code></td><td>Até fechar a aba</td><td>Etapas de um formulário, filtros temporários</td></tr>
-</tbody></table>
-<div class="cb"><pre><code>sessionStorage.setItem("etapa", "2");
-const etapa = Number(sessionStorage.getItem("etapa") ?? 1);</code></pre></div>
-<div class="tip"><p>Nunca guarde senhas ou dados sensíveis no storage: qualquer script da página consegue ler.</p></div>
+<article class="les" id="js2-modulos">
+<h3>Módulos: import e export</h3>
+<p>Quando o código cresce, separe-o em arquivos com responsabilidades claras. Cada arquivo é um <strong>módulo</strong>: ele <code>export</code>a o que os outros podem usar e <code>import</code>a o que precisa. Variáveis que não são exportadas ficam privadas ao arquivo.</p>
+<div class="cb"><pre><code>// js/formatar.js
+export function moeda(valor) {
+  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+export const TAXA = 0.1;
+
+// js/carrinho.js
+export default class Carrinho { /* ... */ }
+
+// js/main.js
+import Carrinho from "./carrinho.js";          // export default
+import { moeda, TAXA } from "./formatar.js";   // exports com nome
+console.log(moeda(10 * (1 + TAXA)));</code></pre></div>
+<p>No HTML, carregue só o arquivo principal com <code>type="module"</code>. Módulos já se comportam como <code>defer</code> e usam o modo estrito. Eles precisam de um servidor, como o Live Server: abrir o arquivo direto pelo explorador de arquivos não funciona.</p>
+<div class="cb"><pre><code>&lt;script type="module" src="js/main.js"&gt;&lt;/script&gt;</code></pre></div>
 <h4>Desafio</h4>
-<p>Um quiz de várias etapas deve recomeçar do zero quando a pessoa abrir o site em outra aba. Qual storage usar?</p>
+<p>Crie um módulo <code>matematica.js</code> que exporta as funções <code>somar</code> e <code>media</code>, e importe só a <code>media</code> no <code>main.js</code>.</p>
 <details><summary>Ver uma solução</summary>
-<p><code>sessionStorage</code>, porque ele é separado por aba e some quando a aba é fechada.</p>
+<div class="cb"><pre><code>// matematica.js
+export const somar = (lista) =&gt; lista.reduce((s, n) =&gt; s + n, 0);
+export const media = (lista) =&gt; somar(lista) / lista.length;
+
+// main.js
+import { media } from "./matematica.js";
+console.log(media([7, 8, 9])); // 8</code></pre></div>
 </details>
 </article>
 

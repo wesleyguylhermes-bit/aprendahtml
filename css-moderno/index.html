@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSS moderno: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Variáveis, temas claro e escuro, animações e os seletores novos que simplificam tudo. 19 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta name="description" content="Variáveis, temas claro e escuro, animações e os seletores novos que simplificam tudo. 15 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <link rel="canonical" href="https://aprendahtml.com.br/css-moderno/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/css-moderno/">
 <meta property="og:title" content="CSS moderno: aulas e exercícios grátis">
-<meta property="og:description" content="Variáveis, temas claro e escuro, animações e os seletores novos que simplificam tudo. 19 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta property="og:description" content="Variáveis, temas claro e escuro, animações e os seletores novos que simplificam tudo. 15 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"CSS moderno","description":"Variáveis, temas claro e escuro, animações e os seletores novos que simplificam tudo. 19 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/css-moderno/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"CSS moderno","description":"Variáveis, temas claro e escuro, animações e os seletores novos que simplificam tudo. 15 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/css-moderno/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -703,36 +703,62 @@ body.locked > :not(#gate){display:none!important}
 </div>
 </article>
 
-<article class="les" id="a-anim">
-<h3>Transições e animações</h3>
-<p><strong>Transições</strong> suavizam a mudança entre dois estados (por exemplo, no <code>:hover</code>). <strong>Animações</strong> com <code>@keyframes</code> rodam sozinhas, com quantos passos você quiser. Anime de preferência <code>transform</code> e <code>opacity</code>: são as propriedades mais leves para o navegador.</p>
-<div class="pg" data-title="Transições e animações">
-<textarea spellcheck="false" aria-label="Código: animações">
-<button class="btn">Passe o mouse</button>
-<div class="loader" aria-label="Carregando"></div>
+<article class="les" id="m10-var-escopo">
+<h3>Escopo e fallback das variáveis</h3>
+<p>Uma variável CSS vale para o elemento onde é declarada e para tudo dentro dele. Se você declara em <code>:root</code>, ela vale no site inteiro. Em <code>var(--nome, valor)</code>, o segundo valor é o fallback: se a variável não existir naquele ponto, o navegador usa o valor de reserva.</p>
+<div class="cb"><pre><code>:root { --cor-destaque: #e0115f; }
+.botao { background: var(--cor-destaque, #333); }
+.alerta { --cor-destaque: #c9a200; }   /* só dentro de .alerta */</code></pre></div>
+<h4>Desafio</h4>
+<p>Um botão usa a variável <code>--primaria</code>, que não está definida. Escreva o <code>background</code> para que ele use <code>#2563eb</code> como fallback.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.botao { background: var(--primaria, #2563eb); }</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="a-cores-modernas">
+<h3>Cores modernas: oklch, color-mix e light-dark</h3>
+<p>O CSS ganhou ferramentas de cor que antes só existiam em pré-processadores:</p>
+<div class="pg" data-title="Cores modernas">
+<textarea spellcheck="false" aria-label="Código: cores modernas">
+<div class="paleta">
+  <div style="--l: 90%">90%</div><div style="--l: 75%">75%</div>
+  <div style="--l: 60%">60%</div><div style="--l: 45%">45%</div><div style="--l: 30%">30%</div>
+</div>
+<button class="btn">Botão com variações automáticas</button>
 
 <style>
-  body { font-family: system-ui; display: flex; gap: 32px; align-items: center; padding: 24px; }
+  :root { --marca: #e0115f; color-scheme: light dark; }
+  body { font-family: system-ui; background: light-dark(#ffffff, #0b1530); color: light-dark(#111, #eee); }
+  /* mesma matiz e croma, só a luminosidade muda: degradê uniforme */
+  .paleta { display: flex; gap: 4px; }
+  .paleta div { flex: 1; padding: 20px 4px; text-align: center; color: white; border-radius: 6px;
+    background: oklch(var(--l) 0.17 5); }
   .btn {
-    padding: 14px 24px; border: 0; border-radius: 12px;
-    background: #0b1f4b; color: white; font-size: 1rem;
-    transition: transform .2s ease, background-color .2s;
+    margin-top: 16px; padding: 12px 20px; border: 0; border-radius: 10px; font: inherit; color: white;
+    background: var(--marca);
   }
-  .btn:hover { transform: translateY(-4px) scale(1.05); background: #e0115f; }
-
-  .loader {
-    width: 48px; height: 48px; border-radius: 50%;
-    border: 5px solid #eef1fb; border-top-color: #e0115f;
-    animation: girar 0.9s linear infinite;
-  }
-  @keyframes girar { to { transform: rotate(360deg); } }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-  }
+  .btn:hover { background: color-mix(in oklch, var(--marca), black 20%); }
+  .btn:active { background: color-mix(in oklch, var(--marca), white 20%); }
 </style></textarea>
 </div>
-<div class="tip"><p>Sempre respeite <code>prefers-reduced-motion</code>: para algumas pessoas, movimento causa tontura e enjoo.</p></div>
+<ul>
+  <li><code>oklch(luminosidade croma matiz)</code>: variar só a luminosidade gera tons que parecem uniformes ao olho.</li>
+  <li><code>color-mix()</code>: mistura duas cores, ideal para estados de hover sem criar variáveis novas.</li>
+  <li><code>light-dark(claro, escuro)</code>: escolhe a cor conforme o tema, junto com <code>color-scheme: light dark</code>.</li>
+</ul>
+<span id="m10-color-mix" class="alias" aria-hidden="true"></span>
+<h4>Cores derivadas com color-mix</h4>
+<p><code>color-mix()</code> cria uma nova cor pela mistura de duas outras, com uma proporção definida. Isso permite criar tons mais claros ou mais escuros de uma cor de marca sem escrever um novo valor fixo para cada um.</p>
+<div class="cb"><pre><code>:root { --marca: #2563eb; }
+.botao-claro {
+  background: color-mix(in oklch, var(--marca) 20%, white);
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Crie um fundo que seja a cor de marca misturada com 10% de preto, usando <code>color-mix</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.fundo { background: color-mix(in oklch, var(--marca) 90%, black); }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-moderno">
@@ -768,108 +794,36 @@ body.locked > :not(#gate){display:none!important}
 <p>Outros recursos para conhecer: <code>@layer</code> (organiza a cascata em camadas), <code>color-mix()</code>, <code>light-dark()</code>, <code>text-wrap: balance</code> para títulos bem distribuídos, <code>scroll-snap</code> para carrosséis e o elemento <code>&lt;dialog&gt;</code> para janelas modais.</p>
 </article>
 
-<article class="les" id="a-transform">
-<h3>Transformações 2D e 3D</h3>
-<p><code>transform</code> move, gira, escala e inclina elementos sem afetar o layout ao redor. Hoje também há as propriedades separadas <code>translate</code>, <code>rotate</code> e <code>scale</code>.</p>
-<div class="pg" data-title="Transformações (passe o mouse)">
-<textarea spellcheck="false" aria-label="Código: transform">
-<div class="linha">
-  <div class="b mover">translate</div>
-  <div class="b girar">rotate</div>
-  <div class="b escala">scale</div>
-  <div class="b incl">skew</div>
-</div>
-<div class="cena">
-  <div class="carta"><div class="f">Frente</div><div class="v">Verso</div></div>
-</div>
-
-<style>
-  body { font-family: system-ui; }
-  .linha { display: flex; gap: 10px; flex-wrap: wrap; }
-  .b { padding: 16px; background: #0b1f4b; color: white; border-radius: 10px; transition: transform .3s; }
-  .mover:hover { transform: translate(10px, -10px); }
-  .girar:hover { transform: rotate(-12deg); }
-  .escala:hover { transform: scale(1.2); }
-  .incl:hover { transform: skewX(-15deg); }
-
-  .cena { perspective: 600px; margin-top: 24px; width: 160px; height: 100px; }
-  .carta { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
-  .cena:hover .carta { transform: rotateY(180deg); }
-  .f, .v { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px; backface-visibility: hidden; color: white; }
-  .f { background: #e0115f; }
-  .v { background: #3a4f8f; transform: rotateY(180deg); }
-</style></textarea>
-</div>
-<p><code>transform-origin</code> muda o ponto de apoio (por padrão, o centro). Em 3D, <code>perspective</code> no pai define a “distância” do observador.</p>
+<article class="les" id="m10-is-where">
+<h3>:is() e :where(): seletores que reduzem código</h3>
+<p><code>:is()</code> aceita uma lista de seletores e aplica a regra a todos eles. <code>:where()</code> faz o mesmo, mas com especificidade zero, o que facilita sobrescrever a regra depois. Use-os para evitar repetir o mesmo seletor várias vezes.</p>
+<div class="cb"><pre><code>/* antes */
+h1, h2, h3 { margin-block: 0 1rem; }
+/* depois, com :is() */
+:is(h1, h2, h3) { margin-block: 0 1rem; }
+/* :where() zera a especificidade, facilitando sobrescrever */
+:where(h1, h2, h3) { line-height: 1.2; }</code></pre></div>
+<h4>Desafio</h4>
+<p>Os links dentro de <code>nav</code>, <code>footer</code> e <code>aside</code> devem ter a cor <code>#333</code>. Escreva a regra com <code>:is()</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>:is(nav, footer, aside) a { color: #333; }</code></pre></div>
+</details>
 </article>
 
-<article class="les" id="a-scroll">
-<h3>Rolagem moderna: scroll-snap</h3>
-<p>Carrosséis eram feitos com bibliotecas pesadas. Com <code>scroll-snap</code>, a rolagem “encaixa” em cada item, com suporte nativo a toque, mouse e teclado.</p>
-<div class="pg" data-title="Carrossel com scroll-snap">
-<textarea spellcheck="false" aria-label="Código: scroll snap">
-<div class="carrossel">
-  <div class="slide">1</div><div class="slide">2</div><div class="slide">3</div>
-  <div class="slide">4</div><div class="slide">5</div>
-</div>
-
-<style>
-  body { font-family: system-ui; }
-  .carrossel {
-    display: flex; gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 16px;
-    padding: 8px 16px;
-    overscroll-behavior-x: contain;
-  }
-  .slide {
-    flex: 0 0 75%;
-    scroll-snap-align: start;
-    height: 140px; border-radius: 14px;
-    display: grid; place-items: center; font-size: 2rem; color: white;
-    background: linear-gradient(135deg, #0b1f4b, #e0115f);
-  }
-</style></textarea>
-</div>
-<ul>
-  <li><code>scroll-behavior: smooth</code> no <code>html</code> deixa os links de âncora rolando suavemente.</li>
-  <li><code>scroll-margin-top</code> num título compensa um cabeçalho fixo que cobriria o destino da âncora.</li>
-  <li><code>overscroll-behavior: contain</code> evita que a rolagem de um modal “vaze” para a página.</li>
-</ul>
-</article>
-
-<article class="les" id="a-cores-modernas">
-<h3>Cores modernas: oklch, color-mix e light-dark</h3>
-<p>O CSS ganhou ferramentas de cor que antes só existiam em pré-processadores:</p>
-<div class="pg" data-title="Cores modernas">
-<textarea spellcheck="false" aria-label="Código: cores modernas">
-<div class="paleta">
-  <div style="--l: 90%">90%</div><div style="--l: 75%">75%</div>
-  <div style="--l: 60%">60%</div><div style="--l: 45%">45%</div><div style="--l: 30%">30%</div>
-</div>
-<button class="btn">Botão com variações automáticas</button>
-
-<style>
-  :root { --marca: #e0115f; color-scheme: light dark; }
-  body { font-family: system-ui; background: light-dark(#ffffff, #0b1530); color: light-dark(#111, #eee); }
-  /* mesma matiz e croma, só a luminosidade muda: degradê uniforme */
-  .paleta { display: flex; gap: 4px; }
-  .paleta div { flex: 1; padding: 20px 4px; text-align: center; color: white; border-radius: 6px;
-    background: oklch(var(--l) 0.17 5); }
-  .btn {
-    margin-top: 16px; padding: 12px 20px; border: 0; border-radius: 10px; font: inherit; color: white;
-    background: var(--marca);
-  }
-  .btn:hover { background: color-mix(in oklch, var(--marca), black 20%); }
-  .btn:active { background: color-mix(in oklch, var(--marca), white 20%); }
-</style></textarea>
-</div>
-<ul>
-  <li><code>oklch(luminosidade croma matiz)</code>: variar só a luminosidade gera tons que parecem uniformes ao olho.</li>
-  <li><code>color-mix()</code>: mistura duas cores, ideal para estados de hover sem criar variáveis novas.</li>
-  <li><code>light-dark(claro, escuro)</code>: escolhe a cor conforme o tema, junto com <code>color-scheme: light dark</code>.</li>
-</ul>
+<article class="les" id="m10-has">
+<h3>:has(): estilizar o pai pelo filho</h3>
+<p><code>:has()</code> seleciona um elemento que contenha outro. Ele permite mudar o estilo de um card quando ele tem uma imagem, por exemplo, sem precisar de uma classe no HTML. É um dos seletores mais poderosos do CSS moderno.</p>
+<div class="cb"><pre><code>.card:has(img) {
+  padding-top: 0;
+}
+.formulario:has(input:invalid) {
+  border-color: #c00;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma seção deve ganhar um fundo cinza quando tiver um <code>h2</code> dentro. Escreva a regra com <code>:has()</code>.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>section:has(h2) { background: #f2f2f2; }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-logicas">
@@ -901,6 +855,18 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>Mesmo que o seu site seja só em português, <code>margin-inline: auto</code> e <code>padding-block</code> são atalhos práticos.</p>
+<span id="m10-logicas-idioma" class="alias" aria-hidden="true"></span>
+<h4>Propriedades lógicas em idiomas da direita para a esquerda</h4>
+<p>Propriedades como <code>margin-left</code> presumem que o texto vai da esquerda para a direita. As propriedades lógicas, como <code>margin-inline-start</code> e <code>padding-block</code>, seguem a direção do idioma. Assim, o mesmo CSS funciona em árabe e hebraico, sem reescrever as regras.</p>
+<div class="cb"><pre><code>.citacao {
+  padding-inline-start: 16px;   /* esquerda em pt-BR, direita em árabe */
+  border-inline-start: 4px solid #e0115f;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma nota deve ter uma barra de destaque no início da linha, qualquer que seja o idioma. Escreva a borda com a propriedade lógica.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.nota { border-inline-start: 4px solid #e0115f; }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-layers">
@@ -926,54 +892,49 @@ body.locked > :not(#gate){display:none!important}
 </style></textarea>
 </div>
 <p>Uma ordem comum: <code>reset</code> (zerar padrões), <code>base</code> (elementos HTML), <code>componentes</code> (cards, botões), <code>utilitarios</code> (classes pequenas que sempre vencem). Estilos fora de qualquer camada vencem todas elas.</p>
+<span id="m10-layer-ordem" class="alias" aria-hidden="true"></span>
+<h4>@layer: a ordem das camadas</h4>
+<p><code>@layer</code> cria camadas de estilo, e a ordem em que elas são declaradas define quem vence. Estilos fora de qualquer camada sempre vencem os que estão dentro delas. Use camadas para separar reset, base, componentes e utilitários, sem brigar por especificidade.</p>
+<div class="cb"><pre><code>@layer reset, base, componentes;
+@layer base { h1 { font-size: 2rem; } }
+@layer componentes { h1 { font-size: 2.5rem; } }   /* vence a camada base */</code></pre></div>
+<h4>Desafio</h4>
+<p>Você tem uma camada <code>base</code> e uma <code>utilitarios</code>, nessa ordem. Qual vence quando as duas definem a cor de um <code>p</code>?</p>
+<details><summary>Ver uma solução</summary>
+<p>A camada <code>utilitarios</code>, porque foi declarada depois. Na ordem de <code>@layer</code>, quem vem por último tem mais prioridade.</p>
+</details>
 </article>
 
-<article class="les" id="a-aprof-cssmod">
-<h3>Animação de entrada que respeita o usuário</h3>
-<p>Um pequeno movimento de entrada dá vida a uma página. Com uma variável CSS, você cria o atraso de cada item sem repetir código:</p>
-<div class="cb"><pre><code>&lt;ul class="passos"&gt;
-  &lt;li style="--i: 0"&gt;Escolha o produto&lt;/li&gt;
-  &lt;li style="--i: 1"&gt;Informe o endereço&lt;/li&gt;
-  &lt;li style="--i: 2"&gt;Confirme o pedido&lt;/li&gt;
-&lt;/ul&gt;</code></pre></div>
-<div class="cb"><pre><code>@keyframes subir {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: none; }
-}
+<article class="les" id="a-anim">
+<h3>Transições e animações</h3>
+<p><strong>Transições</strong> suavizam a mudança entre dois estados (por exemplo, no <code>:hover</code>). <strong>Animações</strong> com <code>@keyframes</code> rodam sozinhas, com quantos passos você quiser. Anime de preferência <code>transform</code> e <code>opacity</code>: são as propriedades mais leves para o navegador.</p>
+<div class="pg" data-title="Transições e animações">
+<textarea spellcheck="false" aria-label="Código: animações">
+<button class="btn">Passe o mouse</button>
+<div class="loader" aria-label="Carregando"></div>
 
-.passos li {
-  animation: subir .5s ease-out both;      /* both mantém o estado inicial e o final */
-  animation-delay: calc(var(--i) * 120ms); /* cada item entra um pouco depois */
-}
-
-/* quem prefere menos movimento vê a página pronta, sem animação */
-@media (prefers-reduced-motion: reduce) {
-  .passos li {
-    animation: none;
+<style>
+  body { font-family: system-ui; display: flex; gap: 32px; align-items: center; padding: 24px; }
+  .btn {
+    padding: 14px 24px; border: 0; border-radius: 12px;
+    background: #0b1f4b; color: white; font-size: 1rem;
+    transition: transform .2s ease, background-color .2s;
   }
-}</code></pre></div>
-<ul>
-<li><strong><code>--i</code>:</strong> uma variável por item. <code>calc()</code> transforma o número em tempo.</li>
-<li><strong><code>both</code>:</strong> aplica o estado inicial durante o atraso e mantém o estado final depois da animação.</li>
-<li><strong><code>transform</code> e <code>opacity</code>:</strong> as duas propriedades mais leves de animar, porque não obrigam o navegador a recalcular o layout.</li>
-</ul>
-<h4>Desafio</h4>
-<p>Explique o que aconteceria com a lista se a propriedade <code>both</code> fosse removida, usando <code>animation: subir .5s ease-out;</code>.</p>
-<details><summary>Ver uma solução</summary>
-<p>Sem <code>both</code>, durante o atraso de cada item o navegador mostra o estilo normal, ou seja, o item aparece por inteiro antes da vez dele e só depois é animado. Com <code>both</code>, o estado inicial (invisível e deslocado) vale durante a espera, e o item entra suavemente no momento certo.</p>
-</details>
-</article>
-<article class="les" id="m10-var-escopo">
-<h3>Escopo e fallback das variáveis</h3>
-<p>Uma variável CSS vale para o elemento onde é declarada e para tudo dentro dele. Se você declara em <code>:root</code>, ela vale no site inteiro. Em <code>var(--nome, valor)</code>, o segundo valor é o fallback: se a variável não existir naquele ponto, o navegador usa o valor de reserva.</p>
-<div class="cb"><pre><code>:root { --cor-destaque: #e0115f; }
-.botao { background: var(--cor-destaque, #333); }
-.alerta { --cor-destaque: #c9a200; }   /* só dentro de .alerta */</code></pre></div>
-<h4>Desafio</h4>
-<p>Um botão usa a variável <code>--primaria</code>, que não está definida. Escreva o <code>background</code> para que ele use <code>#2563eb</code> como fallback.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.botao { background: var(--primaria, #2563eb); }</code></pre></div>
-</details>
+  .btn:hover { transform: translateY(-4px) scale(1.05); background: #e0115f; }
+
+  .loader {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 5px solid #eef1fb; border-top-color: #e0115f;
+    animation: girar 0.9s linear infinite;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style></textarea>
+</div>
+<div class="tip"><p>Sempre respeite <code>prefers-reduced-motion</code>: para algumas pessoas, movimento causa tontura e enjoo.</p></div>
 </article>
 
 <article class="les" id="m10-timing">
@@ -1013,36 +974,39 @@ body.locked > :not(#gate){display:none!important}
 </details>
 </article>
 
-<article class="les" id="m10-is-where">
-<h3>:is() e :where(): seletores que reduzem código</h3>
-<p><code>:is()</code> aceita uma lista de seletores e aplica a regra a todos eles. <code>:where()</code> faz o mesmo, mas com especificidade zero, o que facilita sobrescrever a regra depois. Use-os para evitar repetir o mesmo seletor várias vezes.</p>
-<div class="cb"><pre><code>/* antes */
-h1, h2, h3 { margin-block: 0 1rem; }
-/* depois, com :is() */
-:is(h1, h2, h3) { margin-block: 0 1rem; }
-/* :where() zera a especificidade, facilitando sobrescrever */
-:where(h1, h2, h3) { line-height: 1.2; }</code></pre></div>
-<h4>Desafio</h4>
-<p>Os links dentro de <code>nav</code>, <code>footer</code> e <code>aside</code> devem ter a cor <code>#333</code>. Escreva a regra com <code>:is()</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>:is(nav, footer, aside) a { color: #333; }</code></pre></div>
-</details>
-</article>
+<article class="les" id="a-transform">
+<h3>Transformações 2D e 3D</h3>
+<p><code>transform</code> move, gira, escala e inclina elementos sem afetar o layout ao redor. Hoje também há as propriedades separadas <code>translate</code>, <code>rotate</code> e <code>scale</code>.</p>
+<div class="pg" data-title="Transformações (passe o mouse)">
+<textarea spellcheck="false" aria-label="Código: transform">
+<div class="linha">
+  <div class="b mover">translate</div>
+  <div class="b girar">rotate</div>
+  <div class="b escala">scale</div>
+  <div class="b incl">skew</div>
+</div>
+<div class="cena">
+  <div class="carta"><div class="f">Frente</div><div class="v">Verso</div></div>
+</div>
 
-<article class="les" id="m10-has">
-<h3>:has(): estilizar o pai pelo filho</h3>
-<p><code>:has()</code> seleciona um elemento que contenha outro. Ele permite mudar o estilo de um card quando ele tem uma imagem, por exemplo, sem precisar de uma classe no HTML. É um dos seletores mais poderosos do CSS moderno.</p>
-<div class="cb"><pre><code>.card:has(img) {
-  padding-top: 0;
-}
-.formulario:has(input:invalid) {
-  border-color: #c00;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma seção deve ganhar um fundo cinza quando tiver um <code>h2</code> dentro. Escreva a regra com <code>:has()</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>section:has(h2) { background: #f2f2f2; }</code></pre></div>
-</details>
+<style>
+  body { font-family: system-ui; }
+  .linha { display: flex; gap: 10px; flex-wrap: wrap; }
+  .b { padding: 16px; background: #0b1f4b; color: white; border-radius: 10px; transition: transform .3s; }
+  .mover:hover { transform: translate(10px, -10px); }
+  .girar:hover { transform: rotate(-12deg); }
+  .escala:hover { transform: scale(1.2); }
+  .incl:hover { transform: skewX(-15deg); }
+
+  .cena { perspective: 600px; margin-top: 24px; width: 160px; height: 100px; }
+  .carta { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+  .cena:hover .carta { transform: rotateY(180deg); }
+  .f, .v { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px; backface-visibility: hidden; color: white; }
+  .f { background: #e0115f; }
+  .v { background: #3a4f8f; transform: rotateY(180deg); }
+</style></textarea>
+</div>
+<p><code>transform-origin</code> muda o ponto de apoio (por padrão, o centro). Em 3D, <code>perspective</code> no pai define a “distância” do observador.</p>
 </article>
 
 <article class="les" id="m10-perspectiva">
@@ -1062,8 +1026,42 @@ h1, h2, h3 { margin-block: 0 1rem; }
 </details>
 </article>
 
-<article class="les" id="m10-snap-parar">
-<h3>Scroll-snap: parada e alinhamento</h3>
+<article class="les" id="a-scroll">
+<h3>Rolagem moderna: scroll-snap</h3>
+<p>Carrosséis eram feitos com bibliotecas pesadas. Com <code>scroll-snap</code>, a rolagem “encaixa” em cada item, com suporte nativo a toque, mouse e teclado.</p>
+<div class="pg" data-title="Carrossel com scroll-snap">
+<textarea spellcheck="false" aria-label="Código: scroll snap">
+<div class="carrossel">
+  <div class="slide">1</div><div class="slide">2</div><div class="slide">3</div>
+  <div class="slide">4</div><div class="slide">5</div>
+</div>
+
+<style>
+  body { font-family: system-ui; }
+  .carrossel {
+    display: flex; gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    padding: 8px 16px;
+    overscroll-behavior-x: contain;
+  }
+  .slide {
+    flex: 0 0 75%;
+    scroll-snap-align: start;
+    height: 140px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 2rem; color: white;
+    background: linear-gradient(135deg, #0b1f4b, #e0115f);
+  }
+</style></textarea>
+</div>
+<ul>
+  <li><code>scroll-behavior: smooth</code> no <code>html</code> deixa os links de âncora rolando suavemente.</li>
+  <li><code>scroll-margin-top</code> num título compensa um cabeçalho fixo que cobriria o destino da âncora.</li>
+  <li><code>overscroll-behavior: contain</code> evita que a rolagem de um modal “vaze” para a página.</li>
+</ul>
+<span id="m10-snap-parar" class="alias" aria-hidden="true"></span>
+<h4>Scroll-snap: parada e alinhamento</h4>
 <p>Com <code>scroll-snap-align</code>, cada item se alinha ao local de parada da rolagem. Com <code>scroll-snap-stop: always</code>, o usuário não pula mais de um item de uma vez, o que evita perder um conteúdo ao rolar depressa.</p>
 <div class="cb"><pre><code>.carrossel {
   display: flex;
@@ -1081,44 +1079,39 @@ h1, h2, h3 { margin-block: 0 1rem; }
 </details>
 </article>
 
-<article class="les" id="m10-color-mix">
-<h3>Cores derivadas com color-mix</h3>
-<p><code>color-mix()</code> cria uma nova cor pela mistura de duas outras, com uma proporção definida. Isso permite criar tons mais claros ou mais escuros de uma cor de marca sem escrever um novo valor fixo para cada um.</p>
-<div class="cb"><pre><code>:root { --marca: #2563eb; }
-.botao-claro {
-  background: color-mix(in oklch, var(--marca) 20%, white);
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um fundo que seja a cor de marca misturada com 10% de preto, usando <code>color-mix</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.fundo { background: color-mix(in oklch, var(--marca) 90%, black); }</code></pre></div>
-</details>
-</article>
+<article class="les" id="a-aprof-cssmod">
+<h3>Animação de entrada que respeita o usuário</h3>
+<p>Um pequeno movimento de entrada dá vida a uma página. Com uma variável CSS, você cria o atraso de cada item sem repetir código:</p>
+<div class="cb"><pre><code>&lt;ul class="passos"&gt;
+  &lt;li style="--i: 0"&gt;Escolha o produto&lt;/li&gt;
+  &lt;li style="--i: 1"&gt;Informe o endereço&lt;/li&gt;
+  &lt;li style="--i: 2"&gt;Confirme o pedido&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<div class="cb"><pre><code>@keyframes subir {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
 
-<article class="les" id="m10-logicas-idioma">
-<h3>Propriedades lógicas em idiomas da direita para a esquerda</h3>
-<p>Propriedades como <code>margin-left</code> presumem que o texto vai da esquerda para a direita. As propriedades lógicas, como <code>margin-inline-start</code> e <code>padding-block</code>, seguem a direção do idioma. Assim, o mesmo CSS funciona em árabe e hebraico, sem reescrever as regras.</p>
-<div class="cb"><pre><code>.citacao {
-  padding-inline-start: 16px;   /* esquerda em pt-BR, direita em árabe */
-  border-inline-start: 4px solid #e0115f;
-}</code></pre></div>
-<h4>Desafio</h4>
-<p>Uma nota deve ter uma barra de destaque no início da linha, qualquer que seja o idioma. Escreva a borda com a propriedade lógica.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>.nota { border-inline-start: 4px solid #e0115f; }</code></pre></div>
-</details>
-</article>
+.passos li {
+  animation: subir .5s ease-out both;      /* both mantém o estado inicial e o final */
+  animation-delay: calc(var(--i) * 120ms); /* cada item entra um pouco depois */
+}
 
-<article class="les" id="m10-layer-ordem">
-<h3>@layer: a ordem das camadas</h3>
-<p><code>@layer</code> cria camadas de estilo, e a ordem em que elas são declaradas define quem vence. Estilos fora de qualquer camada sempre vencem os que estão dentro delas. Use camadas para separar reset, base, componentes e utilitários, sem brigar por especificidade.</p>
-<div class="cb"><pre><code>@layer reset, base, componentes;
-@layer base { h1 { font-size: 2rem; } }
-@layer componentes { h1 { font-size: 2.5rem; } }   /* vence a camada base */</code></pre></div>
+/* quem prefere menos movimento vê a página pronta, sem animação */
+@media (prefers-reduced-motion: reduce) {
+  .passos li {
+    animation: none;
+  }
+}</code></pre></div>
+<ul>
+<li><strong><code>--i</code>:</strong> uma variável por item. <code>calc()</code> transforma o número em tempo.</li>
+<li><strong><code>both</code>:</strong> aplica o estado inicial durante o atraso e mantém o estado final depois da animação.</li>
+<li><strong><code>transform</code> e <code>opacity</code>:</strong> as duas propriedades mais leves de animar, porque não obrigam o navegador a recalcular o layout.</li>
+</ul>
 <h4>Desafio</h4>
-<p>Você tem uma camada <code>base</code> e uma <code>utilitarios</code>, nessa ordem. Qual vence quando as duas definem a cor de um <code>p</code>?</p>
+<p>Explique o que aconteceria com a lista se a propriedade <code>both</code> fosse removida, usando <code>animation: subir .5s ease-out;</code>.</p>
 <details><summary>Ver uma solução</summary>
-<p>A camada <code>utilitarios</code>, porque foi declarada depois. Na ordem de <code>@layer</code>, quem vem por último tem mais prioridade.</p>
+<p>Sem <code>both</code>, durante o atraso de cada item o navegador mostra o estilo normal, ou seja, o item aparece por inteiro antes da vez dele e só depois é animado. Com <code>both</code>, o estado inicial (invisível e deslocado) vale durante a espera, e o item entra suavemente no momento certo.</p>
 </details>
 </article>
 
