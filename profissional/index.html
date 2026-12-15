@@ -156,6 +156,26 @@ table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:16px 0}
 .spec i{display:block;height:24px;border-radius:6px;background:var(--mag);font-style:normal;color:#fff;font-size:13px;padding-left:8px;line-height:24px;white-space:nowrap}
 
 /* lab flex */
+/* laboratórios genéricos (grid, caixa, posição) */
+.lab-prev{min-height:200px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px}
+.lab-grade>div{background:#1b1b1f;color:#fff;border-radius:8px;padding:12px 16px;font:800 18px 'Bricolage Grotesque',sans-serif;min-height:52px}
+.lab-grade>div:first-child{background:var(--mag)}
+.lab-palco{display:grid;place-items:center;overflow:auto}
+.lab-box{display:inline-block;background:repeating-linear-gradient(45deg,#fff3b0 0 6px,#ffe45c 6px 12px)}
+.lab-box .caixa{border:4px solid #1b1b1f;background:linear-gradient(#cfe0ff,#cfe0ff) content-box,#a8e6c1;color:#1b1b1f;font-weight:700;text-align:center;min-height:56px;display:grid;place-items:center;overflow-wrap:anywhere}
+.lab-leia{font:600 15px 'JetBrains Mono',monospace;margin:12px 0 4px}
+.lab-legenda{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0 0 12px;font-size:14px}
+.lab-legenda i{display:inline-block;width:16px;height:16px;border:1px solid #1b1b1f;vertical-align:-3px;margin-right:6px}
+.lg-m{background:repeating-linear-gradient(45deg,#fff3b0 0 3px,#ffe45c 3px 6px)}.lg-b{background:#1b1b1f}.lg-p{background:#a8e6c1}.lg-c{background:#cfe0ff}
+.lab-pagina{position:relative;overflow:hidden;min-height:250px;padding:16px}
+.lab-pai{border:2px solid var(--ink);border-radius:10px;padding:26px 14px 14px;margin:14px 0 0 24px;max-width:340px;min-height:130px;background:var(--card);position:relative}
+.lab-rot{position:absolute;top:4px;right:8px;font:600 12px 'JetBrains Mono',monospace;color:var(--soft)}
+.lab-pai>.lab-rot{position:static;display:block;margin:-18px 0 6px;text-align:right}
+.lab-c{display:inline-grid;place-items:center;width:84px;height:62px;margin:4px;border-radius:8px;border:2px solid #1b1b1f;font-weight:700;font-size:14px}
+.c1{background:#1b1b1f;color:#fff}.c2{background:var(--mag);color:#fff}.c3{background:var(--marca);color:#1b1b1f}
+.lab-check{display:flex!important;align-items:center;gap:10px;grid-column:1/-1}
+.lab-check input{min-height:0!important;width:22px;height:22px}
+
 .lab{border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0;background:var(--panel)}
 .lab .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
 .lab label{display:grid;gap:4px;font-size:14px;font-weight:600}
@@ -1589,7 +1609,24 @@ const flex=()=>{
 if(fx&&ids.every(Boolean)){ids.forEach(i=>i.addEventListener('input',flex));flex()}
 }
 </script>
+<script>
+/* laboratórios: cada controle com data-p muda uma propriedade e o CSS mostrado */
+document.querySelectorAll('.lab[data-lab]').forEach(lab=>{
+ const ctl=[...lab.querySelectorAll('[data-p]')],prev=lab.querySelector('.lab-prev'),out=lab.querySelector('.lab-code'),leia=lab.querySelector('.lab-leia');
+ const alvo=c=>c.dataset.alvo?lab.querySelector('[data-k="'+c.dataset.alvo+'"]'):prev;
+ const val=c=>c.type==='checkbox'?(c.checked?c.dataset.on:c.dataset.off):c.value+(c.dataset.u||'');
+ const tr=window.T||(x=>x);
+ const upd=()=>{
+  const regras=new Map();
+  if(lab.dataset.sel)regras.set(lab.dataset.sel,(lab.dataset.base||'').split(';').filter(Boolean).map(x=>'  '+x.trim()+';'));
+  ctl.forEach(c=>{const el=alvo(c),v=val(c);el.style.setProperty(c.dataset.p,v);const sel=el===prev?lab.dataset.sel:el.dataset.sel;if(!regras.has(sel))regras.set(sel,[]);regras.get(sel).push('  '+c.dataset.p+': '+v+';')});
+  out.textContent=[...regras].map(([sel,l])=>sel+' {\n'+l.join('\n')+'\n}').join('\n\n');
+  if(leia){const el=lab.querySelector('[data-k="alvo"]'),m=parseFloat(getComputedStyle(el).marginLeft)||0;
+   leia.textContent=tr('Largura visível: {0}px · com as margens: {1}px',el.offsetWidth,el.offsetWidth+2*m)+'. '+(getComputedStyle(el).boxSizing==='border-box'?tr('Com border-box, o width já inclui padding e borda.'):tr('Com content-box, padding e borda somam por fora do width.'))}
+ };
+ ctl.forEach(c=>c.addEventListener('input',upd));upd();
+});
+</script>
 <script>if(window.LANG&&LANG!=='pt'){const h=document.querySelector('#profissional .mh h2');if(h)document.title=h.textContent+T(": aulas e exercícios grátis")+' | Aprenda HTML'}</script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="d4895f48-cddd-46ea-b49a-6bc987454f0e" data-app-host="app.netlify.com" data-account-tier="free"></script>
