@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fundamentos do HTML: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 63 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta name="description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 37 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <link rel="canonical" href="https://aprendahtml.com.br/html-basico/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/html-basico/">
 <meta property="og:title" content="Fundamentos do HTML: aulas e exercícios grátis">
-<meta property="og:description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 63 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta property="og:description" content="Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 37 aulas com editor de código ao vivo, quiz e exercícios, em português.">
 <meta property="og:image" content="https://aprendahtml.com.br/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Fundamentos do HTML","description":"Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 63 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/html-basico/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Fundamentos do HTML","description":"Elementos, atributos, textos, listas, links e imagens: os blocos de qualquer página. 37 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/html-basico/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -519,7 +519,7 @@ footer .logo{background:#1b1b1f;color:var(--marca);border:2px solid var(--marca)
 </style>
 </head>
 <body class="vm">
-<script>window.PAGE_MOD="html-basico";window.MOD_LIST=[{"id":"comece","t":"Comece aqui"},{"id":"html-basico","t":"HTML básico"},{"id":"semantica","t":"Semântica"},{"id":"tabelas-forms","t":"Tabelas e formulários"},{"id":"css-basico","t":"CSS básico"},{"id":"box-model","t":"Box model"},{"id":"posicao","t":"Posicionamento"},{"id":"flexbox","t":"Flexbox"},{"id":"grid","t":"Grid"},{"id":"responsivo","t":"Responsivo"},{"id":"css-moderno","t":"CSS moderno"},{"id":"profissional","t":"Profissional"},{"id":"javascript","t":"JavaScript"},{"id":"projetos-guiados","t":"Projetos guiados"},{"id":"java-fundamentos","t":"Java: fundamentos"},{"id":"java-oo","t":"Java: orientação a objetos"},{"id":"java-moderno","t":"Java moderno e Spring Boot"},{"id":"logica","t":"Lógica de programação","g":1},{"id":"internet","t":"Como a internet funciona","g":1},{"id":"terminal","t":"Terminal e Git","g":1},{"id":"estudar","t":"Como estudar","g":1},{"id":"carreira","t":"Carreira em tecnologia","g":1}];</script>
+<script>window.PAGE_MOD="html-basico";window.MOD_LIST=[{"id":"comece","t":"Comece aqui"},{"id":"html-basico","t":"HTML básico"},{"id":"semantica","t":"Semântica"},{"id":"tabelas-forms","t":"Tabelas e formulários"},{"id":"css-basico","t":"CSS básico"},{"id":"box-model","t":"Box model"},{"id":"posicao","t":"Posicionamento"},{"id":"flexbox","t":"Flexbox"},{"id":"grid","t":"Grid"},{"id":"responsivo","t":"Responsivo"},{"id":"css-moderno","t":"CSS moderno"},{"id":"profissional","t":"Profissional"},{"id":"javascript","t":"JavaScript"},{"id":"projetos-guiados","t":"Projetos guiados"},{"id":"java-fundamentos","t":"Java: fundamentos"},{"id":"java-oo","t":"Java: orientação a objetos"},{"id":"java-moderno","t":"Java moderno e Spring Boot"},{"id":"html-referencia","t":"Referência de HTML"},{"id":"logica","t":"Lógica de programação","g":1},{"id":"internet","t":"Como a internet funciona","g":1},{"id":"terminal","t":"Terminal e Git","g":1},{"id":"estudar","t":"Como estudar","g":1},{"id":"carreira","t":"Carreira em tecnologia","g":1}];</script>
 
 <div id="gate" class="gate" hidden>
 <style>
@@ -1532,463 +1532,9 @@ Pão        R$ 1,50
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
 </details>
+<div class="tip"><p>Encontrou uma tag que não está aqui? Consulte a <a href="/html-referencia/">Referência de HTML</a>, com as tags menos usadas, de <code>picture</code> a <code>template</code>.</p></div>
 </article>
 
-<article class="les" id="m1-picture">
-<h3>Imagens para telas diferentes: picture e source</h3>
-<p>Um celular e um monitor grande não precisam da mesma imagem. O <code>picture</code> deixa você oferecer várias versões de uma foto, e cada <code>source</code> indica uma versão e a condição em que ela deve ser usada. A <code>img</code> dentro é a versão padrão, para navegadores que não entendem <code>picture</code>.</p>
-<div class="cb"><pre><code>&lt;picture&gt;
-  &lt;source media="(min-width: 800px)" srcset="img/banner-grande.jpg"&gt;
-  &lt;source srcset="img/banner-pequeno.jpg"&gt;
-  &lt;img src="img/banner-pequeno.jpg" alt="Banner da promoção de inverno"&gt;
-&lt;/picture&gt;</code></pre></div>
-<p>O <code>alt</code> continua na <code>img</code>, e não nos <code>source</code>.</p>
-<h4>Desafio</h4>
-<p>Crie um <code>picture</code> com duas fontes para a mesma foto: uma versão para telas acima de 600 px e uma padrão.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;picture&gt;
-  &lt;source media="(min-width: 600px)" srcset="img/praia-larga.jpg"&gt;
-  &lt;img src="img/praia.jpg" alt="Praia ao amanhecer"&gt;
-&lt;/picture&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-lazy">
-<h3>Carregar imagens sob demanda: loading</h3>
-<p>Quando a página tem muitas fotos, o navegador pode baixar primeiro as que aparecem na tela. O atributo <code>loading="lazy"</code> adia o download das imagens que estão fora da tela até o visitante se aproximar delas. Use <code>lazy</code> nas imagens de baixo da página; a primeira, que aparece logo de início, deve ficar sem ele.</p>
-<div class="cb"><pre><code>&lt;img src="img/capa.jpg" alt="Capa do livro"&gt;
-&lt;img src="img/galeria-1.jpg" alt="Foto 1 da galeria" loading="lazy"&gt;
-&lt;img src="img/galeria-2.jpg" alt="Foto 2 da galeria" loading="lazy"&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Numa galeria de três fotos, deixe a primeira sem <code>lazy</code> e as outras duas com <code>lazy</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;img src="img/1.jpg" alt="Foto 1"&gt;
-&lt;img src="img/2.jpg" alt="Foto 2" loading="lazy"&gt;
-&lt;img src="img/3.jpg" alt="Foto 3" loading="lazy"&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-track">
-<h3>Legendas em vídeo: track</h3>
-<p>O <code>track</code> acrescenta legendas, transcrições ou descrições a um <code>video</code>. Ele fica dentro do <code>video</code>, e o atributo <code>kind="subtitles"</code> indica que é legenda. O <code>srclang</code> informa o idioma do arquivo.</p>
-<div class="cb"><pre><code>&lt;video controls width="480"&gt;
-  &lt;source src="videos/aula.mp4" type="video/mp4"&gt;
-  &lt;track kind="subtitles" src="legendas/aula.vtt" srclang="pt-BR" label="Português" default&gt;
-&lt;/video&gt;</code></pre></div>
-<p>As legendas ficam em arquivos <code>.vtt</code>, um formato de texto com o tempo de cada fala. Elas ajudam quem não ouve bem e quem assiste sem som.</p>
-<h4>Desafio</h4>
-<p>Adicione ao seu vídeo uma legenda em português chamada <code>legenda.vtt</code>, marcada como padrão.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;video controls&gt;
-  &lt;source src="videos/aula.mp4" type="video/mp4"&gt;
-  &lt;track kind="subtitles" src="legenda.vtt" srclang="pt-BR" label="Português" default&gt;
-&lt;/video&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-ol-atributos">
-<h3>Listas ordenadas: start, type e reversed</h3>
-<p>A <code>ol</code> numera os itens sozinha, mas você pode mudar o começo da contagem com <code>start</code>, o tipo de numeração com <code>type</code> e a ordem com <code>reversed</code>.</p>
-<ul>
-  <li><strong>start="5"</strong>: a lista começa no número 5.</li>
-  <li><strong>type</strong>: <code>1</code> (números), <code>a</code> ou <code>A</code> (letras), <code>i</code> ou <code>I</code> (romanos).</li>
-  <li><strong>reversed</strong>: conta de trás para frente.</li>
-</ul>
-<div class="cb"><pre><code>&lt;ol start="3" type="A"&gt;
-  &lt;li&gt;Terceiro item (C)&lt;/li&gt;
-  &lt;li&gt;Quarto item (D)&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ol reversed&gt;
-  &lt;li&gt;Terceiro lugar&lt;/li&gt;
-  &lt;li&gt;Segundo lugar&lt;/li&gt;
-  &lt;li&gt;Primeiro lugar&lt;/li&gt;
-&lt;/ol&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie uma lista com números romanos que comece no número 4.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;ol type="I" start="4"&gt;
-  &lt;li&gt;Quarto item (IV)&lt;/li&gt;
-  &lt;li&gt;Quinto item (V)&lt;/li&gt;
-&lt;/ol&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-i-u-var">
-<h3>Estilos de texto com significado: i, u e var</h3>
-<p>A tag <code>i</code> marca um trecho em outra voz, como um termo estrangeiro ou um nome de navio. A <code>u</code> marca uma anotação no texto, sem ênfase. A <code>var</code> marca o nome de uma variável em um texto técnico. Nenhuma delas muda o significado do texto como o <code>em</code> faz.</p>
-<div class="cb"><pre><code>&lt;p&gt;O navio &lt;i&gt;Titanic&lt;/i&gt; partiu em 1912.&lt;/p&gt;
-&lt;p&gt;Erro de digitação: &lt;u&gt;frutos&lt;/u&gt;.&lt;/p&gt;
-&lt;p&gt;Guarde o valor em &lt;var&gt;idade&lt;/var&gt;.&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma frase com um termo em latim marcado com <code>i</code> e uma variável marcada com <code>var</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;A expressão &lt;i&gt;in loco&lt;/i&gt; significa "no lugar".&lt;/p&gt;
-&lt;p&gt;Na fórmula, &lt;var&gt;base&lt;/var&gt; é o lado do retângulo.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-del-ins">
-<h3>Texto removido e incluído: del e ins</h3>
-<p>A <code>del</code> marca um texto que foi removido, e a <code>ins</code> marca um texto que foi acrescentado. Ambas são úteis em documentos que mudam, como uma lei ou uma ata. Os dois também podem ter o atributo <code>datetime</code>, que indica quando a mudança aconteceu.</p>
-<div class="cb"><pre><code>&lt;p&gt;Preço: &lt;del&gt;R$ 50,00&lt;/del&gt; &lt;ins&gt;R$ 40,00&lt;/ins&gt;.&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Mostre um horário de funcionamento que mudou de <code>18h</code> para <code>20h</code>, usando <code>del</code> e <code>ins</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;Fechamos &lt;del&gt;às 18h&lt;/del&gt; &lt;ins&gt;às 20h&lt;/ins&gt;.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-s-riscado">
-<h3>Texto que não vale mais: s</h3>
-<p>A <code>s</code> marca um texto que não é mais correto ou relevante, como um preço antigo. Diferente da <code>del</code>, ela não diz que o texto foi removido de um documento; ela só indica que o conteúdo perdeu validade.</p>
-<div class="cb"><pre><code>&lt;p&gt;Preço antigo: &lt;s&gt;R$ 50,00&lt;/s&gt;&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma oferta com o preço antigo de <code>R$ 90,00</code> riscado com <code>s</code> e o novo preço de <code>R$ 70,00</code> em negrito.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;&lt;s&gt;R$ 90,00&lt;/s&gt; &lt;strong&gt;R$ 70,00&lt;/strong&gt;&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-address">
-<h3>Endereço de contato: address</h3>
-<p>A tag <code>address</code> agrupa os dados de contato de quem é dono da página ou do artigo: nome, endereço, e-mail ou telefone. Ela não serve para qualquer endereço de texto, como um endereço citado numa notícia.</p>
-<div class="cb"><pre><code>&lt;address&gt;
-  Ana Souza&lt;br&gt;
-  &lt;a href="mailto:ana@exemplo.com"&gt;ana@exemplo.com&lt;/a&gt;
-&lt;/address&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Coloque no rodapé de uma página o nome e o e-mail da sua loja dentro de um <code>address</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;footer&gt;
-  &lt;address&gt;
-    Loja da Ana&lt;br&gt;
-    &lt;a href="mailto:loja@exemplo.com"&gt;loja@exemplo.com&lt;/a&gt;
-  &lt;/address&gt;
-&lt;/footer&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-dfn">
-<h3>Termo que está sendo definido: dfn</h3>
-<p>A <code>dfn</code> marca o termo no momento em que ele é definido pela primeira vez. Use-a dentro de uma frase que explica o termo, para que o leitor perceba que aquele é o ponto da definição. Para um termo comum, que não está sendo definido, use <code>strong</code> ou <code>em</code>.</p>
-<div class="cb"><pre><code>&lt;p&gt;Um &lt;dfn&gt;servidor&lt;/dfn&gt; é um computador que entrega páginas quando alguém pede.&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a definição de <em>navegador</em> em uma frase e marque o termo com <code>dfn</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;Um &lt;dfn&gt;navegador&lt;/dfn&gt; é o programa que abre páginas da internet.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-wbr-data">
-<h3>Quebra de palavra e valor legível: wbr e data</h3>
-<p>A <code>wbr</code> indica um ponto onde a palavra pode ser quebrada, se ela não couber na linha. É útil em palavras longas, como nomes de arquivo. A <code>data</code> associa um texto legível por pessoas a um valor que o computador entende, como um número ou um código de produto.</p>
-<div class="cb"><pre><code>&lt;p&gt;Arquivo: relatorio&lt;wbr&gt;_anual&lt;wbr&gt;_2026.pdf&lt;/p&gt;
-&lt;p&gt;Estoque: &lt;data value="250"&gt;duzentos e cinquenta unidades&lt;/data&gt;&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva um código de produto <code>7891</code> exibido como "Produto nº 7891" usando <code>data</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;Produto nº &lt;data value="7891"&gt;7891&lt;/data&gt;&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-bdi-bdo">
-<h3>Direção do texto: bdi e bdo</h3>
-<p>Algumas línguas são escritas da direita para a esquerda, como árabe e hebraico. A <code>bdi</code> isola um trecho com direção diferente, para que ele não bagunçe o restante da frase. A <code>bdo</code> força a direção do texto com o atributo <code>dir</code>.</p>
-<div class="cb"><pre><code>&lt;p&gt;Comentário de &lt;bdi&gt;Mohamed&lt;/bdi&gt;: ótimo!&lt;/p&gt;
-&lt;p&gt;Código: &lt;bdo dir="rtl"&gt;123&lt;/bdo&gt;&lt;/p&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva uma frase que mostre o nome de um usuário isolado com <code>bdi</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p&gt;Usuário &lt;bdi&gt;Samir&lt;/bdi&gt; entrou na sala.&lt;/p&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-ruby">
-<h3>Pronúncia ao lado do texto: ruby, rt e rp</h3>
-<p>A <code>ruby</code> mostra uma anotação pequena acima ou ao lado de um texto, usada para pronúncia, principalmente em japonês e chinês. A <code>rt</code> contém a anotação. A <code>rp</code> contém parênteses que aparecem só em navegadores que não mostram a anotação em cima do texto.</p>
-<div class="cb"><pre><code>&lt;ruby&gt;漢&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;kan&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a palavra 「字」 (ji, de kanji) com a pronúncia <code>ji</code> usando <code>ruby</code>, <code>rt</code> e <code>rp</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;ruby&gt;字&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;ji&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-dialog">
-<h3>Caixa de diálogo nativa: dialog</h3>
-<p>O <code>dialog</code> cria uma caixa de mensagem, como um aviso ou um formulário rápido. Ele fica escondido até que o JavaScript o abra. Sem JavaScript, o <code>dialog</code> continua escondido, por isso use-o só quando houver um botão que o abra.</p>
-<div class="cb"><pre><code>&lt;button type="button" id="abrir"&gt;Ver aviso&lt;/button&gt;
-&lt;dialog id="aviso"&gt;
-  &lt;p&gt;Loja fechada no feriado.&lt;/p&gt;
-  &lt;button type="button" id="fechar"&gt;Fechar&lt;/button&gt;
-&lt;/dialog&gt;
-&lt;script&gt;
-  document.getElementById("abrir").onclick = () =&gt; aviso.showModal();
-  document.getElementById("fechar").onclick = () =&gt; aviso.close();
-&lt;/script&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um <code>dialog</code> com a mensagem "Obrigado pelo contato" e um botão para fechá-lo.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;dialog id="ok"&gt;
-  &lt;p&gt;Obrigado pelo contato&lt;/p&gt;
-  &lt;button type="button" onclick="ok.close()"&gt;Fechar&lt;/button&gt;
-&lt;/dialog&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-menu">
-<h3>Lista de comandos: menu</h3>
-<p>A <code>menu</code> agrupa comandos ou ações, como uma barra de ferramentas. Na prática, uma <code>ul</code> com botões funciona para quase tudo, e a <code>menu</code> aparece pouco. Use-a quando os itens forem comandos de uma ferramenta.</p>
-<div class="cb"><pre><code>&lt;menu&gt;
-  &lt;li&gt;&lt;button type="button"&gt;Negrito&lt;/button&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;button type="button"&gt;Itálico&lt;/button&gt;&lt;/li&gt;
-&lt;/menu&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie uma barra de ferramentas com três botões: Copiar, Colar e Recortar, usando <code>menu</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;menu&gt;
-  &lt;li&gt;&lt;button type="button"&gt;Copiar&lt;/button&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;button type="button"&gt;Colar&lt;/button&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;button type="button"&gt;Recortar&lt;/button&gt;&lt;/li&gt;
-&lt;/menu&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-datalist-output">
-<h3>Sugestões e resultado: datalist e output</h3>
-<p>A <code>datalist</code> oferece sugestões para um campo de texto, mas o usuário pode digitar outra coisa. A <code>output</code> mostra o resultado de um cálculo ou de uma ação dentro do formulário.</p>
-<div class="cb"><pre><code>&lt;input list="frutas" name="fruta"&gt;
-&lt;datalist id="frutas"&gt;
-  &lt;option value="Banana"&gt;
-  &lt;option value="Manga"&gt;
-&lt;/datalist&gt;
-
-&lt;form oninput="total.value = qtd.valueAsNumber * 5"&gt;
-  &lt;input type="number" id="qtd" value="2"&gt;
-  &lt;output name="total" for="qtd"&gt;10&lt;/output&gt;
-&lt;/form&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um campo de texto com sugestões de três cidades usando <code>datalist</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;input list="cidades" name="cidade"&gt;
-&lt;datalist id="cidades"&gt;
-  &lt;option value="São Paulo"&gt;
-  &lt;option value="Curitiba"&gt;
-  &lt;option value="Recife"&gt;
-&lt;/datalist&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-meter-progress">
-<h3>Medidor e progresso: meter e progress</h3>
-<p>A <code>meter</code> mostra um valor dentro de um intervalo conhecido, como o espaço usado do disco. A <code>progress</code> mostra o andamento de uma tarefa, como um upload. Use <code>value</code> para o valor atual e <code>max</code> para o máximo.</p>
-<div class="cb"><pre><code>&lt;meter min="0" max="100" value="70"&gt;70%&lt;/meter&gt;
-&lt;progress value="3" max="10"&gt;3 de 10&lt;/progress&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Mostre uma tarefa que está em 4 de 5 etapas com <code>progress</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;progress value="4" max="5"&gt;4 de 5&lt;/progress&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-optgroup">
-<h3>Grupos dentro de uma lista: optgroup</h3>
-<p>Quando uma lista suspensa tem muitas opções, a <code>optgroup</code> separa essas opções em grupos com um nome. Ela fica dentro de um <code>select</code> e envolve as <code>option</code> de cada grupo.</p>
-<div class="cb"><pre><code>&lt;select name="prato"&gt;
-  &lt;optgroup label="Doces"&gt;
-    &lt;option&gt;Bolo&lt;/option&gt;
-    &lt;option&gt;Pudim&lt;/option&gt;
-  &lt;/optgroup&gt;
-  &lt;optgroup label="Salgados"&gt;
-    &lt;option&gt;Coxinha&lt;/option&gt;
-  &lt;/optgroup&gt;
-&lt;/select&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Monte um <code>select</code> de transporte com dois grupos: Terrestre (ônibus e trem) e Aéreo (avião).</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;select name="transporte"&gt;
-  &lt;optgroup label="Terrestre"&gt;
-    &lt;option&gt;Ônibus&lt;/option&gt;
-    &lt;option&gt;Trem&lt;/option&gt;
-  &lt;/optgroup&gt;
-  &lt;optgroup label="Aéreo"&gt;
-    &lt;option&gt;Avião&lt;/option&gt;
-  &lt;/optgroup&gt;
-&lt;/select&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-col-colgroup">
-<h3>Colunas de tabela: col e colgroup</h3>
-<p>Antes de estilizar cada célula, você pode definir uma coluna inteira com <code>col</code>. Um <code>colgroup</code> agrupa várias colunas. Essas tags não mostram nada na tela; elas só aplicam estilo às colunas.</p>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;colgroup&gt;
-    &lt;col&gt;
-    &lt;col span="2" style="background: #eee"&gt;
-  &lt;/colgroup&gt;
-  &lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
-&lt;/table&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Numa tabela de três colunas, destaque as duas últimas com um <code>col</code> que tenha <code>span="2"</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;table&gt;
-  &lt;colgroup&gt;
-    &lt;col&gt;
-    &lt;col span="2" style="background: #ffe"&gt;
-  &lt;/colgroup&gt;
-&lt;/table&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-template-slot">
-<h3>Modelos reutilizáveis: template e slot</h3>
-<p>O <code>template</code> guarda um trecho de HTML que não aparece na página. O JavaScript pode copiá-lo quantas vezes precisar. O <code>slot</code> é o espaço reservado dentro de um componente, onde entra o conteúdo que você colocar ali.</p>
-<div class="cb"><pre><code>&lt;template id="cartao"&gt;
-  &lt;article class="cartao"&gt;&lt;h3&gt;Nome&lt;/h3&gt;&lt;/article&gt;
-&lt;/template&gt;</code></pre></div>
-<div class="tip"><p>Um <code>template</code> nunca aparece sozinho. Para mostrá-lo, o JavaScript precisa copiá-lo para a página.</p></div>
-<h4>Desafio</h4>
-<p>Crie um <code>template</code> com id <code>aviso</code> que contenha um <code>p</code> com a frase "Pedido enviado".</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;template id="aviso"&gt;
-  &lt;p&gt;Pedido enviado&lt;/p&gt;
-&lt;/template&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-canvas-noscript">
-<h3>Desenho com JavaScript e alternativa: canvas e noscript</h3>
-<p>O <code>canvas</code> é uma área de desenho controlada pelo JavaScript, usada em jogos e gráficos. Seu conteúdo interno só aparece se o navegador não suportar o <code>canvas</code>. A <code>noscript</code> mostra um conteúdo quando o JavaScript está desligado.</p>
-<div class="cb"><pre><code>&lt;canvas id="tela" width="300" height="150"&gt;
-  Seu navegador não mostra este desenho.
-&lt;/canvas&gt;
-&lt;noscript&gt;
-  &lt;p&gt;Ative o JavaScript para ver o gráfico.&lt;/p&gt;
-&lt;/noscript&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva um <code>canvas</code> com id <code>grafico</code> e uma <code>noscript</code> com uma mensagem para quem tem o JavaScript desligado.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;canvas id="grafico" width="400" height="200"&gt;Gráfico indisponível.&lt;/canvas&gt;
-&lt;noscript&gt;&lt;p&gt;Ative o JavaScript para ver o gráfico.&lt;/p&gt;&lt;/noscript&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-mapa-imagem">
-<h3>Mapa clicável em imagem: map e area</h3>
-<p>Um mapa de imagem transforma partes de uma figura em links. A <code>img</code> recebe <code>usemap</code>, e o <code>map</code> com o mesmo <code>name</code> traz uma <code>area</code> para cada região clicável. As coordenadas indicam onde fica a região.</p>
-<div class="cb"><pre><code>&lt;img src="img/mapa.png" usemap="#estados" alt="Mapa do Sudeste"&gt;
-&lt;map name="estados"&gt;
-  &lt;area shape="rect" coords="0,0,100,100" href="sp.html" alt="São Paulo"&gt;
-  &lt;area shape="circle" coords="150,50,40" href="rj.html" alt="Rio de Janeiro"&gt;
-&lt;/map&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um mapa com um retângulo que leve a <code>sobre.html</code>, usando <code>img</code>, <code>map</code> e <code>area</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;img src="img/mapa.png" usemap="#mapa" alt="Mapa"&gt;
-&lt;map name="mapa"&gt;
-  &lt;area shape="rect" coords="10,10,120,80" href="sobre.html" alt="Sobre"&gt;
-&lt;/map&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-embed-object">
-<h3>Outros conteúdos: embed e object</h3>
-<p>A <code>object</code> e a <code>embed</code> incorporam arquivos externos, como um PDF. Hoje, para PDF e vídeo, o mais usado é o <code>iframe</code> ou o <code>video</code>, que têm mais controle. Conheça essas duas para ler códigos antigos.</p>
-<div class="cb"><pre><code>&lt;object data="docs/manual.pdf" type="application/pdf" width="600" height="400"&gt;
-  &lt;a href="docs/manual.pdf"&gt;Baixar o manual&lt;/a&gt;
-&lt;/object&gt;
-&lt;embed src="docs/manual.pdf" type="application/pdf" width="600" height="400"&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Com um PDF chamado <code>tabela.pdf</code>, escreva a forma atual de exibi-lo, usando <code>iframe</code> com <code>title</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;iframe src="tabela.pdf" width="600" height="400" title="Tabela de preços"&gt;&lt;/iframe&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-math">
-<h3>Fórmulas: math</h3>
-<p>A <code>math</code> escreve fórmulas matemáticas usando MathML, que o navegador desenha com qualidade. Dentro dela, <code>mi</code> marca uma variável, <code>mn</code> um número, <code>mo</code> um operador e <code>mfrac</code> uma fração.</p>
-<div class="cb"><pre><code>&lt;math&gt;
-  &lt;mi&gt;x&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;
-  &lt;mfrac&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mfrac&gt;
-&lt;/math&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva a fórmula <code>y = 3</code> com <code>math</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;math&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/math&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-base">
-<h3>Endereço padrão: base</h3>
-<p>A tag <code>base</code> define um endereço padrão para todos os caminhos relativos da página. Ela fica dentro do <code>head</code> e deve existir no máximo uma vez. Com ela, <code>img/foto.jpg</code> passa a ser buscado dentro do endereço indicado.</p>
-<div class="cb"><pre><code>&lt;head&gt;
-  &lt;base href="https://meusite.com/"&gt;
-&lt;/head&gt;
-&lt;!-- agora img/logo.png aponta para https://meusite.com/img/logo.png --&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Escreva o <code>base</code> para um site cujas imagens ficam em <code>https://exemplo.com/fotos/</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;base href="https://exemplo.com/fotos/"&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-elementos-novos">
-<h3>Elementos novos ainda em teste: hgroup, search e portal</h3>
-<p>A <code>hgroup</code> agrupa um título principal com seu subtítulo. A <code>search</code> marca uma área de busca do site. A <code>portal</code> permite carregar outra página com transição, mas ainda é experimental e não tem suporte em todos os navegadores. Use as duas primeiras; deixe a <code>portal</code> de lado.</p>
-<div class="cb"><pre><code>&lt;hgroup&gt;
-  &lt;h1&gt;Guia de Paraty&lt;/h1&gt;
-  &lt;p&gt;História e praias&lt;/p&gt;
-&lt;/hgroup&gt;
-
-&lt;search&gt;
-  &lt;form action="busca.html"&gt;
-    &lt;input type="search" name="q"&gt;
-    &lt;button&gt;Buscar&lt;/button&gt;
-  &lt;/form&gt;
-&lt;/search&gt;</code></pre></div>
-<h4>Desafio</h4>
-<p>Crie um cabeçalho com <code>hgroup</code> para o título "Receitas" e o subtítulo "Da família".</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;hgroup&gt;
-  &lt;h1&gt;Receitas&lt;/h1&gt;
-  &lt;p&gt;Da família&lt;/p&gt;
-&lt;/hgroup&gt;</code></pre></div>
-</details>
-</article>
-
-<article class="les" id="m1-obsoletos">
-<h3>Elementos obsoletos: o que trocar</h3>
-<p>Alguns elementos antigos saíram do HTML porque misturavam conteúdo com aparência. Hoje, a aparência fica no CSS. Você pode encontrar esses elementos em códigos antigos, mas não deve usá-los em projetos novos.</p>
-<ul>
-  <li><code>center</code>, <code>font</code>, <code>big</code>: use CSS, como <code>text-align</code> e <code>font-size</code>.</li>
-  <li><code>marquee</code>: use CSS ou JavaScript para criar a animação.</li>
-  <li><code>frame</code> e <code>frameset</code>: use <code>iframe</code> ou o layout com CSS.</li>
-  <li><code>acronym</code>: use <code>abbr</code>.</li>
-  <li><code>tt</code>: use <code>code</code>.</li>
-  <li><code>strike</code>: use <code>s</code> ou <code>del</code>.</li>
-  <li><code>bgsound</code>: use <code>audio</code>.</li>
-</ul>
-<h4>Desafio</h4>
-<p>Troque <code>&lt;center&gt;&lt;font size="5"&gt;Oi&lt;/font&gt;&lt;/center&gt;</code> pela forma atual, com CSS dentro de um <code>p</code>.</p>
-<details><summary>Ver uma solução</summary>
-<div class="cb"><pre><code>&lt;p style="text-align: center; font-size: 1.5rem;"&gt;Oi&lt;/p&gt;</code></pre></div>
-<p>O estilo sai do HTML e fica no atributo <code>style</code>, ou melhor, em uma classe no arquivo CSS.</p>
-</details>
-</article>
-<div class="treino" id="html-basico-treino">
-<h3>Prática com correção automática</h3>
-<p>Monte a página de uma receita: um h1 com o nome do prato, uma imagem com texto alternativo, a lista de ingredientes com ul, o modo de preparo numerado com ol e um link para index.html.</p>
-<p class="treino-dica">Escreva o código no editor e clique em Verificar. Cada item fica verde quando estiver certo.</p>
-<div class="pg" data-treino="html-basico" data-title="Código do exercício" data-checks="[{&quot;f&quot;: &quot;var h=document.querySelector(\&quot;h1\&quot;);return !!h&amp;&amp;h.textContent.trim().length&gt;0&quot;, &quot;m&quot;: &quot;Um h1 com o nome do prato&quot;}, {&quot;f&quot;: &quot;return [].some.call(document.querySelectorAll(\&quot;img\&quot;),function(i){return (i.getAttribute(\&quot;alt\&quot;)||\&quot;\&quot;).trim().length&gt;0})&quot;, &quot;m&quot;: &quot;Uma imagem com texto alternativo (alt)&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;ul li\&quot;).length&gt;=2&quot;, &quot;m&quot;: &quot;Ingredientes numa ul, com pelo menos 2 itens&quot;}, {&quot;f&quot;: &quot;return document.querySelectorAll(\&quot;ol li\&quot;).length&gt;=2&quot;, &quot;m&quot;: &quot;Modo de preparo numa ol, com pelo menos 2 passos&quot;}, {&quot;f&quot;: &quot;return !!document.querySelector(\&quot;a[href=\\\&quot;index.html\\\&quot;]\&quot;)&quot;, &quot;m&quot;: &quot;Um link para index.html&quot;}]">
-<textarea spellcheck="false" aria-label="Código do exercício">
-&lt;!-- Escreva a sua receita aqui --&gt;
-&lt;h1&gt;&lt;/h1&gt;
-</textarea>
-</div>
-<ul class="checks"></ul>
-<p class="treino-res" role="status"></p>
-</div>
 <div class="ex"><h3>Exercício do módulo</h3>
 <p>Crie uma página <code>receita.html</code> da sua comida favorita com: um <code>h1</code>, uma imagem com <code>alt</code>, a lista de ingredientes, o passo a passo numerado e um link de volta para <code>index.html</code>. No <code>index.html</code>, adicione um link para a receita.</p>
 <details><summary>Ver uma solução</summary>
@@ -2123,7 +1669,7 @@ const SB_KEY='sb_publishable_iGJiW1cf4y_Pvoj1tj8Cfg_XgHEGEkG';
   if(barra){
    const painel=TR([
     ['plano','O que você vai estudar, semana a semana',['Semana 1: fundamentos, HTML básico e semântica','Semana 2: tabelas e formulários','Semana 3: projeto de perfil e primeiros passos com CSS','Semana 4: box model e posicionamento','Semana 5: projeto de site de receitas','Semana 6: Flexbox','Semana 7: Grid','Semana 8: layout responsivo e landing page','Semana 9: CSS moderno e profissional','Semana 10: primeiros passos com JavaScript','Semana 11: seu portfólio publicado']],
-    ['modulos','Os 22 módulos do curso',['Módulo 1: Comece aqui e VS Code','Módulo 2: Fundamentos do HTML','Módulo 3: Semântica','Módulo 4: Tabelas e formulários','Módulo 5: CSS básico','Módulo 6: Box model','Módulo 7: Posicionamento','Módulo 8: Flexbox','Módulo 9: Grid','Módulo 10: Responsivo','Módulo 11: CSS moderno','Módulo 12: CSS profissional','Módulo 13: JavaScript','Módulo 14: Java, fundamentos','Módulo 15: Java, orientação a objetos','Módulo 16: Java moderno e Spring Boot','Projetos guiados','Essenciais: lógica, internet, terminal e Git, como estudar e carreira']],
+    ['modulos','Os 23 módulos do curso',['Módulo 1: Comece aqui e VS Code','Módulo 2: Fundamentos do HTML','Módulo 3: Semântica','Módulo 4: Tabelas e formulários','Módulo 5: CSS básico','Módulo 6: Box model','Módulo 7: Posicionamento','Módulo 8: Flexbox','Módulo 9: Grid','Módulo 10: Responsivo','Módulo 11: CSS moderno','Módulo 12: CSS profissional','Módulo 13: JavaScript','Módulo 14: Java, fundamentos','Módulo 15: Java, orientação a objetos','Módulo 16: Java moderno e Spring Boot','Projetos guiados','Referência de HTML','Essenciais: lógica, internet, terminal e Git, como estudar e carreira']],
     ['projetos','Os projetos que você vai construir',['Projeto 1: página de perfil com HTML semântico','Projeto 2: site de receitas com tabela, formulário e box model','Projeto 3: landing page responsiva com Flexbox e Grid','Projeto 4: app de previsão do tempo com fetch e uma API pública','Projeto final: seu portfólio publicado, com tema escuro e menu em JavaScript','Trilha de Java: API de tarefas com Spring Boot e testes']]
    ]);
    const mega=document.createElement('div');
@@ -2555,7 +2101,7 @@ const drawCards=()=>{
 };
 const drawTrail=()=>{
  trail.innerHTML=cur?`<a href="#modulos">${T('← Todos os módulos')}</a><a href="#${cur.id}" aria-current="page">${esc(cur.querySelector('.mh .n').textContent)}: ${esc(cur.dataset.t)}</a>`:
-  TR([['plano','Plano de estudos','As 11 semanas do curso, com a ordem sugerida dos módulos e dos projetos.'],['modulos','Módulos','Os 22 módulos, do HTML básico ao JavaScript e ao Java, com aulas, quizzes e exercícios.'],['projetos','Projetos','Quatro projetos guiados e o portfólio final, com exemplos e correção.']]).map(([h,t,d])=>`<a href="#${h}" data-info="${d}">${t}</a>`).join('');
+  TR([['plano','Plano de estudos','As 11 semanas do curso, com a ordem sugerida dos módulos e dos projetos.'],['modulos','Módulos','Os 23 módulos, do HTML básico ao JavaScript e ao Java, com aulas, quizzes e exercícios.'],['projetos','Projetos','Quatro projetos guiados e o portfólio final, com exemplos e correção.']]).map(([h,t,d])=>`<a href="#${h}" data-info="${d}">${t}</a>`).join('');
  const p=Math.round(lessons.filter(l=>done.includes(l.id)).length/lessons.length*100);
  document.getElementById('fill').style.width=p+'%';
  document.getElementById('pct').textContent=T('{0}% concluído',p);
