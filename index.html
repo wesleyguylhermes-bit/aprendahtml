@@ -10973,7 +10973,7 @@ const drawCards=()=>{
  const nx=nextMod(),any=done.length>0;
  const card=m=>{const i=info(m);
   const lab=m.querySelector('.mh .n').textContent,num=lab.replace(/\D+/g,''),tl=(m.dataset.g?'E':'')+(num||lab.charAt(0));
-  return `<a class="mc${i.ok?' ok':''}${any&&m===nx?' nx':''}" href="#${m.id}"><span class="hd"><span class="tile" aria-hidden="true">${tl}</span><span class="n">${i.q?T('{0} aulas · quiz de {1} perguntas',i.ls.length,i.q):T('{0} aulas',i.ls.length)}</span></span><h3>${esc(m.querySelector('.mh h2').textContent)}</h3><p>${esc(m.querySelector('.mh p').textContent)}</p><div class="ft"><span><span>${T('{0} de {1} concluídas',i.d,i.ls.length)}</span><span>${i.qa?T('Quiz: {0} de {1}',i.qr,i.q):T('Quiz pendente')}</span></span><div class="tr"><div class="fi" style="width:${Math.round(i.d/i.ls.length*100)}%"></div></div></div></a>`};
+  return `<a class="mc${i.ok?' ok':''}${any&&m===nx?' nx':''}" href="/${m.id}/"><span class="hd"><span class="tile" aria-hidden="true">${tl}</span><span class="n">${i.q?T('{0} aulas · quiz de {1} perguntas',i.ls.length,i.q):T('{0} aulas',i.ls.length)}</span></span><h3>${esc(m.querySelector('.mh h2').textContent)}</h3><p>${esc(m.querySelector('.mh p').textContent)}</p><div class="ft"><span><span>${T('{0} de {1} concluídas',i.d,i.ls.length)}</span><span>${i.qa?T('Quiz: {0} de {1}',i.qr,i.q):T('Quiz pendente')}</span></span><div class="tr"><div class="fi" style="width:${Math.round(i.d/i.ls.length*100)}%"></div></div></div></a>`};
  mgrid.innerHTML=core.map(card).join('');document.getElementById('xgrid').innerHTML=extra.map(card).join('');
  if(any&&nx){const l=info(nx).ls.find(l=>!done.includes(l.id));go.href='#'+(l?l.id:nx.id);go.textContent=T('Continuar: ')+nx.dataset.t}
  else if(any){go.href='#projetos';go.textContent=T('Ir para os projetos')}
@@ -11034,8 +11034,8 @@ mods.forEach(m=>{
  const side=document.createElement('aside');side.className='side';side.setAttribute('aria-label',T('Aulas deste módulo'));
  w.append(side,col);
  const ex=col.querySelector('.ex'),qz=col.querySelector('.quiz');if(ex)ex.id=m.id+'-ex';if(qz)qz.id=m.id+'-quiz';
- const grp=m.dataset.g?extra:core,k=grp.indexOf(m),pv=grp[k-1],nx=grp[k+1],nav=document.createElement('nav');nav.className='mnav';nav.setAttribute('aria-label',T('Módulo anterior e próximo'));
- nav.innerHTML=(pv?`<a href="#${pv.id}"><small>${T('← Módulo anterior')}</small><b>${esc(pv.dataset.t)}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}"><small>${T('Próximo módulo →')}</small><b>${esc(nx.dataset.t)}</b></a>`:`${m.dataset.g?'<a class="nx" href="#glossario"><small>'+T('Fim dos essenciais →')+'</small><b>'+T('Glossário do iniciante')+'</b></a>':'<a class="nx" href="#projetos"><small>'+T('Fim dos módulos →')+'</small><b>'+T('Projetos práticos')+'</b></a>'}`);
+ const grp=window.MOD_LIST?window.MOD_LIST.filter(x=>!x.g===!m.dataset.g).map(x=>({id:x.id,dataset:{t:T(x.t)},h:'/'+x.id+'/'})):(m.dataset.g?extra:core),k=grp.findIndex(x=>x.id===m.id),pv=grp[k-1],nx=grp[k+1],nav=document.createElement('nav');nav.className='mnav';nav.setAttribute('aria-label',T('Módulo anterior e próximo'));
+ nav.innerHTML=(pv?`<a href="${pv.h||'#'+pv.id}"><small>${T('← Módulo anterior')}</small><b>${esc(pv.dataset.t)}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="${nx.h||'#'+nx.id}"><small>${T('Próximo módulo →')}</small><b>${esc(nx.dataset.t)}</b></a>`:`${m.dataset.g?'<a class="nx" href="#glossario"><small>'+T('Fim dos essenciais →')+'</small><b>'+T('Glossário do iniciante')+'</b></a>':'<a class="nx" href="#projetos"><small>'+T('Fim dos módulos →')+'</small><b>'+T('Projetos práticos')+'</b></a>'}`);
  col.appendChild(nav);
 });
 
@@ -11049,7 +11049,9 @@ gs.addEventListener('input',drawGl);drawGl();
 
 /* rotas pelo # */
 const route=()=>{
- const id=decodeURIComponent(location.hash.slice(1)),el=id&&document.getElementById(id),m=el&&el.closest('.mod');
+ const id=decodeURIComponent(location.hash.slice(1))||window.PAGE_MOD||'',el=id&&document.getElementById(id),m=el&&el.closest('.mod');
+ if(window.PAGE_MOD&&(!m||m.id!==window.PAGE_MOD)){const h=location.hash.slice(1);location.replace((window.MOD_LIST||[]).some(x=>x.id===h)?'/'+h+'/':'/'+location.hash);return}
+ if(!window.PAGE_MOD&&m&&location.protocol!=='file:'){location.replace('/'+m.id+'/'+(el!==m?'#'+id:''));return}
  for(let d=el&&el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
  mods.forEach(x=>x.classList.toggle('cur',x===m));
  document.body.classList.toggle('vm',!!m);
@@ -11097,8 +11099,7 @@ const flex=()=>{
  Object.assign(fx.style,{flexDirection:d,justifyContent:j,alignItems:a,flexWrap:w,gap:g+'px'});
  code.textContent=`.container {\n  display: flex;\n  flex-direction: ${d};\n  justify-content: ${j};\n  align-items: ${a};\n  flex-wrap: ${w};\n  gap: ${g}px;\n}`;
 };
-ids.forEach(i=>i.addEventListener('input',flex));
-flex();
+if(fx&&ids.every(Boolean)){ids.forEach(i=>i.addEventListener('input',flex));flex()}
 }
 </script>
 </body>

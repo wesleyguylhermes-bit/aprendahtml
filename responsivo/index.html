@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design responsivo: aulas e exercícios grátis | Aprenda HTML</title>
+<meta name="description" content="Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<link rel="canonical" href="https://aprendahtml.com.br/responsivo/">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Aprenda HTML">
+<meta property="og:url" content="https://aprendahtml.com.br/responsivo/">
+<meta property="og:title" content="Design responsivo: aulas e exercícios grátis">
+<meta property="og:description" content="Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.">
+<meta property="og:image" content="https://aprendahtml.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"Design responsivo","description":"Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares. 16 aulas com editor de código ao vivo, quiz e exercícios, em português.","url":"https://aprendahtml.com.br/responsivo/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+</script>
+<meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9293500847105806"
+     crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#070f26);
+--panel:light-dark(#f2f4fa,#0e1a3d);
+--ink:light-dark(#0b1f4b,#e9edfb);
+--soft:light-dark(#4b5878,#a9b3d3);
+--line:light-dark(#dbe0ee,#1f2d58);
+--ox:#0b1f4b;--ox2:light-dark(#0b1f4b,#0a1638);
+--mag:#e0115f;--magtx:light-dark(#c40d52,#ff5c95);
+--ok:light-dark(#0b7a4b,#4fd69a);
+--codebg:#0a1635;--codeink:#e6ebff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,4.6vw,48px)}
+h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+h4{font-size:19px;margin:24px 0 8px}
+p,li{max-width:70ch}
+a{color:var(--magtx)}
+code,pre,textarea{font-family:'Red Hat Mono',ui-monospace,Consolas,monospace}
+p code,li code,td code,h4 code{background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.88em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--codebg);color:var(--codeink);padding:16px 18px;border-radius:12px;font-size:14.5px;line-height:1.6;margin:0}
+.cb{position:relative;margin:16px 0}
+.cb .cp{position:absolute;top:8px;right:8px}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:600 15px 'Red Hat Text',sans-serif;cursor:pointer}
+.sm{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff}
+.sm:hover{background:rgba(255,255,255,.2)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.scroll{overflow-x:auto}
+
+/* topo */
+.hero{background:var(--panel);color:var(--ink);padding-bottom:clamp(40px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 20px}
+.hero .lead{font-size:19px;color:var(--soft)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:28px 0}
+.stats b{display:block;font:800 40px/1 'Red Hat Display',sans-serif;color:var(--ink)}
+.stats span{color:var(--soft);font-size:15px}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--mag);color:#fff;font-weight:600;text-decoration:none;font-size:17px}
+.go:hover{filter:brightness(1.1)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* playground */
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:20px 0;background:var(--codebg)}
+.pg .bar{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:8px 10px;background:#13224d;color:#cdd6f5;font-size:14px;flex-wrap:wrap}
+.pg .bar span{margin-right:auto}
+.pg textarea{width:100%;min-height:300px;border:0;resize:vertical;background:var(--codebg);color:var(--codeink);padding:14px 16px;font-size:14.5px;line-height:1.6;tab-size:2;white-space:pre;overflow:auto}
+.pg textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--mag)}
+.pg .pv{background:#fff;min-height:300px;resize:horizontal;overflow:auto;max-width:100%}
+.pg iframe{width:100%;height:100%;min-height:300px;border:0;display:block;background:#fff}
+.hero .pg{border-color:#24366e;margin:0}
+.hero .pg textarea,.hero .pg iframe,.hero .pg .pv{min-height:380px}
+@media(max-width:760px){.pg{grid-template-columns:1fr}.pg textarea{min-height:220px}.pg .pv,.pg iframe{min-height:240px}}
+
+/* trilha */
+.trail{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(max-width:900px){.trail{position:static}}
+.trail .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.trail nav{display:flex;gap:4px;white-space:nowrap;flex:1}
+.trail nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.trail nav a:hover{background:var(--panel)}
+.trail nav a.ok::after{content:' ✓';color:var(--ok)}
+.prog{flex:none;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.prog .tr{width:110px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog .fi{height:100%;background:var(--mag);width:0;transition:width .3s}
+
+/* plano */
+.plan{background:var(--panel)}
+.weeks{display:grid;gap:10px;margin-top:28px}
+.wk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.wk b{font-family:'Red Hat Display',sans-serif;font-size:17px}
+.wk .bar{background:var(--ox);color:#fff;border-radius:8px;padding:8px 14px;font-size:15px}
+:root[data-theme=dark] .wk .bar{background:#1b2f6b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wk .bar{background:#1b2f6b}}
+.wk .bar.pj{background:var(--mag)}
+@media(max-width:560px){.wk{grid-template-columns:1fr;gap:4px}}
+
+/* módulos */
+.mod{border-top:1px solid var(--line)}
+.mh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.mh .n{display:block;color:var(--magtx);font-weight:600;font-size:16px;margin-bottom:8px}
+.mh p{margin:0;color:var(--soft);font-size:18px}
+@media(max-width:760px){.mh{grid-template-columns:1fr}}
+.les{max-width:960px;padding:28px 0;border-top:1px dashed var(--line)}
+.les:first-of-type{border-top:0}
+.done{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:12px}
+.done[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.done[aria-pressed=true]::before{content:'✓'}
+.tip{border-left:4px solid var(--mag);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.tip p{margin:0}
+.out{margin:-8px 0 18px}.out>span{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}.out pre{background:var(--panel);color:var(--ink);border:1px dashed var(--line)}
+.ex{background:var(--ox2);color:#fff;border-radius:16px;padding:clamp(20px,3vw,32px);margin-top:28px;max-width:960px}
+.ex h3{color:#fff}
+.ex li{margin-bottom:6px}
+.ex code{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+.ex details{margin-top:14px}
+.ex summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:16px 0}
+.t th,.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{background:var(--panel)}
+
+/* diagramas */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:20px 0;counter-reset:s}
+.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15.5px}
+.steps b{display:block;font-family:'Red Hat Display',sans-serif;color:var(--magtx);margin-bottom:4px}
+.anat{background:var(--codebg);color:var(--codeink);border-radius:14px;padding:28px 18px 18px;font:500 clamp(15px,2.4vw,22px)/1.4 'Red Hat Mono',monospace;display:flex;flex-wrap:wrap;gap:6px 2px;margin:18px 0}
+.anat span{position:relative;padding:4px 6px 30px;border-radius:6px}
+.anat span::after{content:attr(data-l);position:absolute;left:6px;bottom:4px;font:500 12.5px 'Red Hat Text',sans-serif;white-space:nowrap;color:#aab6e0}
+.anat .a{background:#2a1a4d}.anat .b{background:#13385a}.anat .c{background:#4a1530}.anat .d{background:#1d3a2b}
+.box{background:#f9d9a6;color:#3b2a10;padding:14px;border-radius:12px;font-size:14px;max-width:520px;margin:20px 0;text-align:center}
+.box div{padding:14px;margin-top:6px}
+.box .bd{background:#2b2b2b;color:#fff;border-radius:8px}
+.box .pd{background:#bfe3b4;color:#173b12}
+.box .ct{background:#9cc3f5;color:#0c2a52;padding:18px}
+.land{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px;max-width:560px;margin:20px 0;font:600 14px 'Red Hat Mono',monospace;color:#fff}
+.land div{background:var(--ox);border-radius:8px;padding:12px;text-align:center}
+.land .h,.land .nv,.land .f{grid-column:1/-1}
+.land .nv{background:#3a4f8f}.land .m{background:var(--mag);min-height:110px;display:grid;place-items:center}.land .as{background:#6a77a8;display:grid;place-items:center}
+.spec{display:grid;gap:8px;margin:18px 0;max-width:640px}
+.spec div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.spec i{display:block;height:24px;border-radius:6px;background:var(--mag);font-style:normal;color:#fff;font-size:13px;padding-left:8px;line-height:24px;white-space:nowrap}
+
+/* lab flex */
+.lab{border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0;background:var(--panel)}
+.lab .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
+.lab label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.lab select,.lab input{font:16px 'Red Hat Text',sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+#fx{min-height:220px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px;display:flex}
+#fx div{background:var(--ox);color:#fff;border-radius:8px;padding:14px 18px;font-weight:700;font-family:'Red Hat Display',sans-serif}
+#fx div:nth-child(2){padding:28px 22px}#fx div:nth-child(4){padding:20px 34px}
+:root[data-theme=dark] #fx div{background:#2a4499}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #fx div{background:#2a4499}}
+#fxc{margin-top:14px}
+
+/* projetos */
+.quiz{border:2px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);margin-top:20px;max-width:960px}
+.quiz h3{margin-bottom:4px}
+.quiz>p{margin:0 0 8px;color:var(--soft)}
+.q{padding:18px 0 4px;border-top:1px solid var(--line)}
+.q .qt{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px 'Red Hat Text',sans-serif}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button:disabled{cursor:default}
+.opts .right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts .right::before{content:'✓ ';color:var(--ok);font-weight:700}
+.opts .wrong{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--bg))}
+.opts .wrong::before{content:'✕ ';color:var(--magtx);font-weight:700}
+.fb{margin:10px 0 0;font-size:15.5px}
+.fb b{color:var(--ok)}.fb b.no{color:var(--magtx)}
+.qs{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-weight:600}
+.qs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.mods{background:var(--panel)}
+.ess>.wrap>p,.glo>.wrap>p{color:var(--soft)}
+.ess .mc .n{color:var(--ok)}
+.gs{display:grid;gap:6px;font-weight:600;max-width:420px;margin-top:20px}
+.gs input{font:16px 'Red Hat Text',sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.gs input:focus{border-color:var(--mag);outline:none}
+.gc{font-size:14px;color:var(--soft)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:0}
+.gl div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.gl dt{font:800 18px 'Red Hat Display',sans-serif}
+.gl dd{margin:4px 0 0;font-size:15.5px;color:var(--soft)}
+.mods>.wrap>p{color:var(--soft)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
+.mc{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.mc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.mc .n{color:var(--magtx);font-weight:600;font-size:15px}
+.mc h3{font-size:23px;margin:0}
+.mc p{margin:0;color:var(--soft);font-size:15.5px}
+.mc .ft{margin-top:auto;padding-top:14px;display:grid;gap:8px;font-size:14px;color:var(--soft)}
+.mc .ft span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mc .tr{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.mc .fi{height:100%;background:var(--mag)}
+.mc.ok .fi{background:var(--ok)}
+.mc.ok .n::after{content:' · concluído ✓';color:var(--ok)}
+.mc.nx{background:var(--ox2);border-color:var(--ox2);color:#fff}
+.mc.nx p,.mc.nx .ft{color:#cdd6f5}.mc.nx .n{color:#ff8fb8}.mc.nx .tr{background:rgba(255,255,255,.2)}
+.mc.nx .n::after{content:' · continue daqui';color:#fff}
+body.vm .hero,body.vm .plan,body.vm .mods,body.vm .ess,body.vm .glo,body.vm .projs,body.vm .next{display:none}
+body:not(.vm) main{display:none}
+.mod{display:none}.mod.cur{display:block;border-top:0}
+.mbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.pill:hover{border-color:var(--ink)}
+.les{border:1px solid var(--line);border-radius:16px;padding:0;margin:0 0 14px;background:var(--bg);max-width:960px}
+.les:first-of-type{border-top:1px solid var(--line)}
+.les>h3{margin:0;font-size:clamp(19px,2.2vw,23px)}
+.lh{display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;min-height:60px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.lh .nb{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:700}
+.lh .tt{flex:1}
+.lh .ch{flex:none;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:0 6px 6px;transition:transform .2s}
+.les:not(.shut) .lh .ch{transform:rotate(-135deg);margin:6px 6px 0}
+.les.ok .nb{background:var(--ok);border-color:var(--ok);color:#fff;font-size:0}
+.les.ok .nb::before{content:'✓';font-size:16px}
+.lb{padding:0 20px 22px}
+.les.shut .lb{display:none}
+.mnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:32px;max-width:960px}
+.mnav a{display:grid;gap:2px;padding:18px 22px;border-radius:16px;background:var(--ox2);color:#fff;text-decoration:none}
+.mnav a:hover{filter:brightness(1.15)}
+.mnav small{color:#aab6e0;font-size:14px}
+.mnav b{font:800 20px 'Red Hat Display',sans-serif}
+.mnav .nx{text-align:right;background:var(--mag)}
+.mnav .nx small{color:#ffe0ec}
+.projs{background:var(--panel)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:28px}
+.pj{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.pj .lv{font-weight:600;color:var(--magtx);font-size:15px}
+.pj ul{padding-left:20px;margin:6px 0 0}
+a.pj{color:inherit;text-decoration:none;cursor:pointer}
+a.pj:hover,a.pj:focus-visible{border-color:var(--magtx)}
+a.pj .ir{margin-top:auto;font-weight:600;color:var(--magtx)}
+.pj li{font-size:15.5px}
+
+.next{background:var(--ox2);color:#fff}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.next p{color:#cdd6f5}
+.next ol{margin:0;padding-left:22px}
+.next li{margin-bottom:12px;color:#e6ebff}
+.next li b{color:#fff}
+@media(max-width:760px){.next .wrap{grid-template-columns:1fr}}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+/* ===== layout moderno ===== */
+:root{--r:20px;--sh:0 1px 2px rgb(11 31 75/.06),0 8px 28px rgb(11 31 75/.07);--sh2:0 2px 4px rgb(11 31 75/.08),0 18px 44px rgb(11 31 75/.14)}
+.hero{background:radial-gradient(circle at 1px 1px,rgb(255 255 255/.09) 1px,transparent 0) 0 0/24px 24px,radial-gradient(60% 80% at 85% 30%,rgb(224 17 95/.28),transparent 70%),var(--ox2);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.hero h1{letter-spacing:-.02em}
+.hero{background:radial-gradient(circle at 1px 1px,rgb(11 31 75/.08) 1px,transparent 0) 0 0/24px 24px,radial-gradient(60% 80% at 85% 30%,rgb(224 17 95/.12),transparent 70%),var(--panel)}
+.hero p{color:var(--soft)}
+#stats>div{background:var(--bg);border:1px solid var(--line)}
+#stats b{color:var(--ink)}
+#stats span{color:var(--soft)}
+.hero .pg{box-shadow:0 30px 80px rgb(0 0 0/.35);border-radius:18px}
+.stats{gap:12px}
+.stats div{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.12);border-radius:14px;padding:12px 16px;min-width:96px}
+.stats b{font-size:30px}
+.go{box-shadow:0 10px 30px rgb(224 17 95/.4)}
+.trail{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.trail .wrap{max-width:1320px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 16px 'Red Hat Display',sans-serif;flex:none}
+.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--mag);color:#fff;font:700 13px 'Red Hat Mono',monospace}
+@media(max-width:700px){.trail .bt{display:none}.prog .tr{width:60px}}
+.trail nav a[aria-current]{background:var(--panel);font-weight:700}
+.trail .prog{display:none}
+.trail .brand{display:flex}
+.trail .brand>span:last-child{display:none}
+.trail .logo{background:none;width:40px;height:40px;padding:0}
+.trail .logo svg{width:40px;height:40px;display:block}
+.trail nav{overflow:visible}
+.trail nav a{position:relative}
+.trail nav a::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:280px;padding:12px 14px;background:var(--bg);color:var(--soft);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh2);font-size:14px;line-height:1.45;font-weight:500;white-space:normal;text-align:left;z-index:40}
+.mega{position:absolute;left:0;right:0;top:100%;display:none;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--sh2);padding:24px max(5vw,16px) 28px;z-index:50}
+.mg{display:none;max-width:1240px;margin:0 auto}
+.mg h4{margin:0 0 14px;font-size:20px}
+.mg ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px}
+.mg li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.trail[data-mg] .mega{display:block}
+.trail[data-mg="plano"] .mg-plano,.trail[data-mg="modulos"] .mg-modulos,.trail[data-mg="projetos"] .mg-projetos{display:block}
+.trail nav{justify-content:center}
+h2{letter-spacing:-.02em}
+.mgrid{gap:20px}
+.mc{border-radius:var(--r);box-shadow:var(--sh);border-color:transparent;padding:24px;gap:10px}
+.mc:hover{box-shadow:var(--sh2);transform:translateY(-4px);border-color:transparent}
+.mc .hd{display:flex;align-items:center;gap:12px}
+.tile{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--ox2);color:#fff;font:800 19px 'Red Hat Display',sans-serif}
+:root[data-theme=dark] .tile{background:#1b2f6b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile{background:#1b2f6b}}
+.ess .tile{background:var(--ok)}
+.mc.ok .tile{background:var(--ok)}
+.mc.nx .tile{background:var(--mag)}
+.mc.nx{box-shadow:0 20px 50px rgb(11 31 75/.35)}
+.plan .wk .bar{border-radius:12px;padding:10px 16px}
+.pj,.gl div{border-radius:var(--r);box-shadow:var(--sh);border-color:transparent}
+.gl div{background:var(--bg)}
+.glo{background:var(--panel)}
+.ess{background:var(--bg)}
+/* visão do módulo */
+.mod.cur{background:var(--panel);min-height:80vh}
+.mod .wrap{max-width:1320px}
+.mbar{grid-column:1/-1}
+@media(min-width:1000px){.mod .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}}
+.mcol{min-width:0}
+.side{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+@media(max-width:999px){.side{display:none}}
+.side .sn{margin:0;color:var(--magtx);font-weight:600;font-size:14px}
+.side .st{margin:2px 0 12px;font:800 20px/1.15 'Red Hat Display',sans-serif}
+.side .sp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);margin-bottom:12px}
+.side .sp .tr{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.side .sp .fi{height:100%;background:var(--ok)}
+.side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.side a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.35}
+.side a:hover{background:var(--panel)}
+.side a .d{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--soft)}
+.side a.ok .d{background:var(--ok);border-color:var(--ok);color:#fff}
+.side a.op{background:var(--panel);font-weight:600}
+.side .ext{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:2px}
+.mh{margin-bottom:24px}
+.les{border-color:transparent;box-shadow:var(--sh);border-radius:var(--r);margin-bottom:12px;max-width:none}
+.les:first-of-type{border-top:1px solid transparent}
+.les:not(.shut){box-shadow:var(--sh2)}
+.lh{border-radius:var(--r);padding:18px 22px}
+.lh:hover .nb{border-color:var(--ink)}
+.lb{padding:0 24px 26px}
+.ex,.quiz{max-width:none;border-radius:var(--r)}
+.quiz{background:var(--bg);border-color:transparent;box-shadow:var(--sh)}
+.mnav{max-width:none}
+.mnav a{border-radius:var(--r)}
+.pill{background:var(--bg);border-color:transparent;box-shadow:var(--sh)}
+.hero a:not(.go),.hero button:not(.go){color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:999px;min-height:52px;padding:0 26px;font:600 17px 'Red Hat Text',sans-serif;text-decoration:none;display:inline-flex;align-items:center}
+.hero a:not(.go):hover{border-color:var(--ink)}
+#hd-entrar,#hd-criar{display:none!important}
+/* animações do topo */
+.hero{position:relative;isolation:isolate;overflow:clip}
+@media (prefers-reduced-motion: no-preference){
+  .hero::before{content:'';position:absolute;z-index:-1;width:560px;height:560px;top:-160px;right:-120px;border-radius:50%;background:radial-gradient(circle,rgb(224 17 95/.22),transparent 68%);filter:blur(24px);pointer-events:none;animation:brilho 10s ease-in-out infinite alternate}
+  @keyframes brilho{from{transform:translate(0,0) scale(1)}to{transform:translate(-260px,120px) scale(1.15)}}
+  .hero h1::after{content:'|';color:var(--mag);margin-left:4px;font-weight:300;animation:piscar 1s steps(1) infinite}
+  @keyframes piscar{50%{opacity:0}}
+  .hero .go{animation:pulsar 2.4s ease-in-out infinite}
+  @keyframes pulsar{0%,100%{box-shadow:0 10px 30px rgb(224 17 95/.4)}50%{box-shadow:0 0 0 12px rgb(224 17 95/0),0 10px 40px rgb(224 17 95/.7)}}
+}
+footer{background:var(--ox2);color:#cdd6f5;border:0;padding:36px max(5vw,16px)}
+footer .fw{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+footer .brand{color:#fff}
+footer .fl{display:flex;gap:6px 20px;flex-wrap:wrap}
+footer .fl a{color:#fff;text-decoration:none}
+footer .fl a:hover{text-decoration:underline}
+footer p{flex-basis:100%;margin:0;font-size:14px;color:#aab6e0}
+.mod.cur{padding-top:28px}
+@media(min-width:1000px){.mod .mbar{margin-bottom:-8px}}
+.mod .mh{grid-template-columns:1fr;gap:10px}
+.mod .mh h2{font-size:clamp(32px,4vw,46px)}
+.mc .n{font-size:14px}
+
+/* ===== novo topo ===== */
+.hero .hv{grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,60px)}
+.ht{display:grid;gap:20px;max-width:840px}
+.kick{margin:0;justify-self:start;padding:7px 14px;border-radius:999px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.18);color:#dfe5ff;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(38px,5.4vw,68px);max-width:20ch;margin:0;text-wrap:balance}
+@media(max-height:700px) and (min-width:700px){.hero{padding-top:40px;padding-bottom:48px}.hero .hv{gap:32px}.ht{gap:16px}}
+.hero .lead{margin:0;max-width:60ch}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.go2{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid rgb(255 255 255/.45);color:#fff;text-decoration:none;font-weight:600;font-size:17px}
+.go2:hover{background:rgb(255 255 255/.08)}
+.hero .stats{margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.hero .stats div{min-width:0}
+.hero .pg{margin:0;max-width:none;box-shadow:0 30px 80px rgb(0 0 0/.35);border-radius:18px}
+@media(max-width:900px){.hero .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .stats div:last-child{grid-column:1/-1}}
+
+/* ===== início enxuto ===== */
+.resumo{background:var(--bg)}
+.resumo .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:28px 0 0}
+.resumo .rg a{display:grid;gap:8px;padding:22px;border-radius:var(--r);background:var(--panel);box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.resumo .rg a:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.resumo .rg b{font:800 20px 'Red Hat Display',sans-serif}
+.resumo .rg span{color:var(--soft);font-size:15.5px}
+details.more{margin:24px 0 0}
+details.more>summary{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--ox2);color:#fff;font-weight:600;cursor:pointer;list-style:none;box-shadow:var(--sh)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:'+';font-size:20px;line-height:1}
+details.more[open]>summary::after{content:'–'}
+details.more>summary:hover{filter:brightness(1.15)}
+details.more.all{margin:0}
+details.more.all>summary{display:flex;justify-content:center;width:100%;border-radius:0;min-height:64px;font-size:17px;background:var(--panel);color:var(--ink);box-shadow:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.more.all>summary::after{color:var(--magtx)}
+.hm{margin:0}
+.hero details.more>summary{background:var(--bg);border:2px solid var(--line);color:var(--ink);box-shadow:var(--sh)}
+.hero details.more{margin-top:28px}
+body.vm .resumo,body.vm .sobre,body.vm .beneficios,body.vm .faq{display:none}
+
+/* prévia do topo */
+.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:stretch;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14);border-radius:18px;padding:16px}
+.prev pre{margin:0;font-size:14px;line-height:1.6}
+.prev .res{display:grid;place-items:center;background:#eef1fb;border-radius:12px;padding:24px;min-height:200px}
+.cd{background:#fff;padding:24px;border-radius:16px;width:100%;max-width:300px;box-shadow:0 10px 30px rgb(11 31 75/.15);color:#0b1f4b}
+.cd h3{margin:0 0 8px;font:800 24px/1.1 'Red Hat Display',sans-serif;color:#0b1f4b}
+.cd p{margin:0 0 14px;color:#333;font-size:15px}
+.cd a{display:inline-block;min-height:40px;line-height:40px;padding:0 18px;border-radius:99px;background:#e0115f;color:#fff;text-decoration:none;font-weight:600}
+
+</style>
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1fc609fc713e4c94b0eb0cbb2a7d7281"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</head>
+<body class="vm">
+<script>window.PAGE_MOD="responsivo";window.MOD_LIST=[{"id":"comece","t":"Comece aqui"},{"id":"html-basico","t":"HTML básico"},{"id":"semantica","t":"Semântica"},{"id":"tabelas-forms","t":"Tabelas e formulários"},{"id":"css-basico","t":"CSS básico"},{"id":"box-model","t":"Box model"},{"id":"posicao","t":"Posicionamento"},{"id":"flexbox","t":"Flexbox"},{"id":"grid","t":"Grid"},{"id":"responsivo","t":"Responsivo"},{"id":"css-moderno","t":"CSS moderno"},{"id":"profissional","t":"Profissional"},{"id":"javascript","t":"JavaScript"},{"id":"projetos-guiados","t":"Projetos guiados"},{"id":"java-fundamentos","t":"Java: fundamentos"},{"id":"java-oo","t":"Java: orientação a objetos"},{"id":"java-moderno","t":"Java moderno e Spring Boot"},{"id":"logica","t":"Lógica de programação","g":1},{"id":"internet","t":"Como a internet funciona","g":1},{"id":"terminal","t":"Terminal e Git","g":1},{"id":"estudar","t":"Como estudar","g":1},{"id":"carreira","t":"Carreira em tecnologia","g":1}];</script>
+
+<div id="gate" class="gate" hidden>
+<style>
+body.locked > :not(#gate){display:none!important}
+#gate[hidden],#gate [hidden]{display:none!important}
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:#eef4ff;box-sizing:border-box}
+.gate-card{max-width:420px;width:100%;background:#fff;color:#111;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.gate-card h1{font-size:1.5rem;margin:0 0 8px}
+.gate-card p{margin:0 0 16px;color:#444}
+.gate-card label{display:block;font-weight:700;margin-bottom:6px}
+.gate-card input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #bbb;border-radius:8px;font:inherit;box-sizing:border-box}
+.gate-card button{width:100%;min-height:44px;margin-top:14px;padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#gate-erro{margin-top:12px;color:#b42318}
+</style>
+<div class="gate-card">
+  <div id="gate-check"><h1>Verificando seu acesso…</h1><p>Isso pode levar alguns segundos.</p></div>
+  <div id="gate-auth" hidden><h1>Entre para acessar o curso</h1><p>Entre com seu e-mail e senha. Se for a primeira vez, clique em Criar conta.</p>
+  <form id="form-auth"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email" required><label for="auth-senha">Senha (mínimo 6 caracteres)</label><input id="auth-senha" type="password" autocomplete="current-password" required minlength="6"><button type="submit">Entrar</button><button type="button" id="gate-criar">Criar conta</button><button type="button" id="gate-esqueci" style="background:none;color:#2563eb;text-decoration:underline;margin-top:6px">Esqueci minha senha</button></form></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <form id="gate-cad" hidden><h1>Faça seu cadastro</h1><p>Como você quer ser chamado no curso?</p><label for="gate-nome">Nome</label><input id="gate-nome" name="nome" autocomplete="given-name" required minlength="2" maxlength="60"><button type="submit">Entrar no curso</button></form>
+  <form id="gate-nova" hidden><h1>Crie uma nova senha</h1><p>Escolha uma senha nova para a sua conta.</p><label for="nova-senha">Nova senha (mínimo 6 caracteres)</label><input id="nova-senha" type="password" autocomplete="new-password" required minlength="6"><button type="submit">Salvar nova senha</button></form>
+<div id="gate-erro" role="alert"></div>
+</div>
+</div>
+
+<header class="band hero" id="inicio"><div class="wrap hv">
+  <div class="ht">
+    <h1>Do zero ao seu primeiro site publicado: HTML, CSS e JavaScript na prática</h1>
+    <p class="lead">Você lê a aula, mexe no código ao lado e vê o resultado na hora. No fim, terá publicado o seu próprio site.</p>
+    <div class="hb">
+      <a class="go" id="go" href="#comece">Começar o curso</a>
+      <a class="go2" href="#modulos">Ver os módulos</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="prev" aria-label="Prévia do primeiro exemplo do curso">
+    <pre><code>&lt;h3&gt;Olá, mundo!&lt;/h3&gt;
+&lt;a href="#"&gt;Saiba mais&lt;/a&gt;</code></pre>
+    <div class="res"><div class="cd"><h3>Olá, mundo!</h3><a href="#">Saiba mais</a></div></div>
+  </div>
+  <details class="more hm"><summary>Experimentar o editor de código</summary>
+  <div class="pg" data-title="Experimente: mude a cor, o texto ou o tamanho">
+<textarea spellcheck="false" aria-label="Código de exemplo do topo">
+<article class="cartao">
+  <h1>Olá, mundo!</h1>
+  <p>Este cartão é feito só com HTML e CSS.
+     Troque o texto e as cores à esquerda.</p>
+  <a href="#">Saiba mais</a>
+</article>
+
+<style>
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 90vh;
+    background: #eef1fb;
+  }
+  .cartao {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    max-width: 320px;
+    box-shadow: 0 10px 30px rgb(11 31 75 / .15);
+  }
+  h1 { color: #0b1f4b; margin-top: 0; }
+  a {
+    display: inline-block;
+    background: #e0115f;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 99px;
+    text-decoration: none;
+  }
+</style></textarea>
+  </div>
+  </details>
+</div></header>
+
+<div class="trail"><div class="wrap">
+  <a class="brand" href="#inicio" aria-label="Início do curso"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span class="bt">Curso HTML e CSS</span></a>
+  <nav class="scroll" id="trail" aria-label="Navegação do curso"></nav>
+  <div class="prog" aria-live="polite"><div class="tr"><div class="fi" id="fill"></div></div><span id="pct">0%</span></div>
+</div></div>
+
+<section class="band resumo" id="resumo"><div class="wrap">
+  <h2>Resumo do curso</h2>
+  <p>Em 11 semanas, com cerca de uma hora por dia, você sai do zero e publica o seu próprio site. Depois, pode seguir para a trilha de Java. O conteúdo está dividido em cinco blocos:</p>
+  <div class="rg">
+    <a href="#essenciais"><b>Base</b><span>Lógica, internet, terminal e Git, e como estudar. Comece por aqui.</span></a>
+    <a href="#modulos"><b>HTML e CSS</b><span>Estrutura, estilo, Flexbox, Grid e layouts responsivos.</span></a>
+    <a href="#javascript"><b>JavaScript</b><span>Do básico ao intermediário: DOM, eventos, assincronia, APIs, classes e testes.</span></a>
+    <a href="#java-fundamentos"><b>Java</b><span>Da instalação do JDK a uma API REST com Spring Boot, em três módulos.</span></a>
+    <a href="#projetos"><b>Prática e carreira</b><span>Quizzes, exercícios, projetos e como montar o seu portfólio.</span></a>
+  </div>
+</div></section>
+
+<style>
+@supports (animation-timeline: view()){
+ @media (prefers-reduced-motion: no-preference){
+  .mc,.pj,.gl div,.sobre-passos>div,.bl li,.faq details{animation:surgir linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+ }
+}
+@keyframes surgir{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+</style>
+<section class="band sobre" id="sobre"><div class="wrap">
+<h2>Como o site funciona</h2>
+<p class="sobre-lead">Este curso foi feito para você aprender HTML e CSS sem instalar nada. Tudo roda no navegador: você lê, testa o código ao lado e vê o resultado na hora.</p>
+<div class="steps sobre-passos">
+ <div><b>1. Leia a aula</b>Explicações curtas, com exemplos fáceis de entender.</div>
+ <div><b>2. Teste no editor</b>Mude o código e veja o resultado sem sair da página.</div>
+ <div><b>3. Confira</b>Faça o quiz e o exercício, e compare com o gabarito.</div>
+ <div><b>4. Publique</b>No fim, seus projetos estão no ar, prontos para o seu currículo.</div>
+</div>
+<p class="sobre-nota">Seu progresso fica salvo neste navegador. Para acompanhar pelo celular ou por outro computador, será preciso entrar com sua conta.</p>
+</div></section>
+<style>
+.sobre-lead{font-size:19px;color:var(--soft);max-width:70ch;margin:16px 0 24px}
+.sobre-passos{max-width:1000px}
+.sobre-passos div{box-shadow:var(--sh);border-radius:var(--r);padding:20px;font-size:16px}
+.sobre-passos b{font-size:19px}
+.sobre-nota{margin-top:20px;color:var(--soft);font-size:15.5px}
+</style>
+<section class="band beneficios" id="beneficios"><div class="wrap">
+<h2>O que você leva deste curso</h2>
+<ul class="bl">
+<li>Aulas explicativas, com exemplos que você pode copiar e testar</li>
+<li>Editores de código ao vivo em cada aula</li>
+<li>Exercícios com gabarito e quiz para fixar o conteúdo</li>
+<li>Projetos guiados que viram o seu portfólio publicado</li>
+<li>Glossário com busca e progresso salvo no navegador</li>
+</ul>
+</div></section>
+<section class="band faq" id="duvidas"><div class="wrap">
+<h2>Perguntas frequentes</h2>
+<details><summary>O curso é gratuito?</summary><p>Sim. Todas as aulas, exercícios e projetos estão disponíveis sem custo.</p></details>
+<details><summary>Preciso instalar algum programa?</summary><p>Para começar, não. Você pode usar qualquer navegador. Depois, a aula de VS Code mostra como instalar um editor gratuito.</p></details>
+<details><summary>Preciso saber programar?</summary><p>Não. O curso começa do zero, com HTML antes de CSS e JavaScript.</p></details>
+<details><summary>Quanto tempo leva?</summary><p>O plano de estudos sugere 11 semanas, com cerca de uma hora por dia.</p></details>
+</div></section>
+<style>
+.bl{display:grid;gap:12px;padding:0;list-style:none;margin:24px 0 0;max-width:760px}
+.bl li{padding:16px 20px;border-radius:14px;background:var(--panel);box-shadow:var(--sh)}
+.faq details{max-width:760px;margin-top:12px;background:var(--bg);border-radius:14px;box-shadow:var(--sh);padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:700;font-family:'Red Hat Display',sans-serif;font-size:19px;min-height:44px;display:flex;align-items:center}
+.faq details p{margin:8px 0 0;color:var(--soft)}
+</style>
+<section class="band plan" id="plano"><div class="wrap">
+  <h2>Plano de estudos em 11 semanas</h2>
+  <p>Com cerca de uma hora por dia, cinco dias por semana. Se tiver mais tempo, acelere; o importante é não pular os exercícios. Marque cada aula como concluída e o seu progresso fica salvo neste navegador. Reserve também uma parte de cada semana para os módulos essenciais, mais abaixo.</p>
+  <details class="more"><summary>Ver o plano semana a semana</summary><div class="weeks" id="weeks"></div></details>
+</div></section>
+
+<details class="more all" id="conteudo"><summary>Ver todo o conteúdo do curso</summary>
+<section class="band mods" id="modulos"><div class="wrap">
+  <h2>Módulos do curso</h2>
+  <p>Escolha um módulo para abrir. Cada bloco mostra quantas aulas você já concluiu e como foi no quiz.</p>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section class="band ess" id="essenciais"><div class="wrap">
+  <h2>Essenciais para quem está começando</h2>
+  <p>Conhecimentos que não são HTML nem CSS, mas que todo iniciante em programação precisa: lógica, internet, terminal e Git, como estudar e como entrar no mercado. Estude em paralelo aos módulos, um pouco por semana.</p>
+  <div class="mgrid" id="xgrid"></div>
+</div></section>
+
+<section class="band glo" id="glossario"><div class="wrap">
+  <h2>Glossário do iniciante</h2>
+  <p>Os termos que você vai ouvir no primeiro mês de estudos, explicados em uma frase.</p>
+  <label class="gs" for="gsearch">Buscar termo<input id="gsearch" type="search" placeholder="Ex.: API, commit, DNS" autocomplete="off"></label>
+  <p class="gc" id="gcount" aria-live="polite"></p>
+  <dl class="gl" id="glist"></dl>
+</div></section>
+
+<main id="curso">
+
+<!-- MÓDULO 0 -->
+<section class="band mod cur" id="responsivo" data-t="Responsivo"><div class="wrap">
+<div class="mh"><div><span class="n">Módulo 10</span><h2>Design responsivo</h2></div><p>Um site, todas as telas. A maior parte do tráfego da web hoje vem de celulares.</p></div>
+
+<article class="les" id="a-mq">
+<h3>Mobile first e media queries</h3>
+<p>Três ingredientes fazem um site responsivo:</p>
+<ol>
+  <li>A meta <code>viewport</code> no <code>head</code> (módulo 0).</li>
+  <li>Layouts flexíveis: porcentagens, <code>fr</code>, <code>max-width</code>, Flexbox e Grid.</li>
+  <li><strong>Media queries</strong>: regras aplicadas só a partir de certa largura.</li>
+</ol>
+<p><strong>Mobile first</strong> significa escrever primeiro o CSS do celular (o mais simples, geralmente uma coluna) e ir adicionando com <code>min-width</code> conforme a tela cresce. O código fica menor e o celular baixa menos regras.</p>
+<div class="pg" data-title="Arraste o canto da prévia para mudar a largura">
+<textarea spellcheck="false" aria-label="Código: media queries">
+<div class="cards">
+  <div>A</div><div>B</div><div>C</div><div>D</div>
+</div>
+<p class="info"></p>
+
+<style>
+  body { font-family: system-ui; }
+  .cards { display: grid; gap: 10px; }      /* celular: 1 coluna */
+  .cards div { background: #0b1f4b; color: white; padding: 24px; border-radius: 10px; }
+  .info::after { content: "Celular: 1 coluna"; }
+
+  @media (min-width: 400px) {               /* tablet */
+    .cards { grid-template-columns: 1fr 1fr; }
+    .info::after { content: "Tablet: 2 colunas"; }
+  }
+  @media (min-width: 560px) {               /* desktop */
+    .cards { grid-template-columns: repeat(4, 1fr); }
+    .cards div { background: #e0115f; }
+    .info::after { content: "Desktop: 4 colunas"; }
+  }
+</style></textarea>
+</div>
+<p>Escolha os pontos de quebra (<em>breakpoints</em>) onde o <strong>seu</strong> layout quebra, não pelo tamanho de aparelhos. Valores comuns: <code>600px</code>, <code>900px</code> e <code>1200px</code>. Outras consultas úteis: <code>(prefers-color-scheme: dark)</code>, <code>(prefers-reduced-motion: reduce)</code>, <code>(hover: hover)</code>, <code>(orientation: landscape)</code>.</p>
+</article>
+
+<article class="les" id="a-fluido">
+<h3>Tamanhos fluidos e imagens responsivas</h3>
+<p><code>clamp(mínimo, ideal, máximo)</code> cria tamanhos que crescem com a tela, mas dentro de limites. Muitas vezes substitui várias media queries:</p>
+<div class="cb"><pre><code>h1 { font-size: clamp(2rem, 1rem + 4vw, 3.5rem); }
+.secao { padding: clamp(24px, 6vw, 96px); }
+.container { width: min(100% - 32px, 1200px); margin-inline: auto; }</code></pre></div>
+<h4>Imagens</h4>
+<div class="cb"><pre><code>img { max-width: 100%; height: auto; display: block; }
+
+.capa { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }</code></pre></div>
+<p>Para servir arquivos menores no celular, use <code>srcset</code> e <code>sizes</code>; para trocar o recorte da imagem conforme a tela, use <code>&lt;picture&gt;</code>:</p>
+<div class="cb"><pre><code>&lt;img src="foto-800.jpg"
+     srcset="foto-400.jpg 400w, foto-800.jpg 800w, foto-1600.jpg 1600w"
+     sizes="(min-width: 900px) 50vw, 100vw"
+     alt="Praia ao entardecer" width="800" height="533" loading="lazy"&gt;
+
+&lt;picture&gt;
+  &lt;source media="(min-width: 900px)" srcset="banner-largo.webp"&gt;
+  &lt;img src="banner-quadrado.webp" alt="Promoção de verão"&gt;
+&lt;/picture&gt;</code></pre></div>
+</article>
+
+<article class="les" id="a-container">
+<h3>Container queries</h3>
+<p>Media queries olham para a janela. <strong>Container queries</strong> olham para o espaço onde o componente está. O mesmo card fica horizontal numa área larga e vertical numa coluna estreita, sem você precisar saber onde ele será usado. Funcionam em todos os navegadores modernos.</p>
+<div class="pg" data-title="Container query (redimensione a prévia)">
+<textarea spellcheck="false" aria-label="Código: container queries">
+<div class="slot">
+  <article class="card">
+    <div class="foto"></div>
+    <div><h3>Apartamento no centro</h3><p>2 quartos, varanda, perto do metrô.</p></div>
+  </article>
+</div>
+
+<style>
+  body { font-family: system-ui; }
+  .slot { container-type: inline-size; }
+  .card { display: grid; gap: 12px; border: 1px solid #ccd; border-radius: 12px; padding: 12px; }
+  .foto { background: linear-gradient(135deg, #0b1f4b, #e0115f); border-radius: 8px; aspect-ratio: 16/9; }
+  .card h3 { margin: 0; }
+
+  @container (min-width: 420px) {
+    .card { grid-template-columns: 160px 1fr; align-items: center; }
+  }
+</style></textarea>
+</div>
+</article>
+
+<article class="les" id="a-viewport-units">
+<h3>Unidades de viewport modernas</h3>
+<p><code>100vh</code> deveria ser a altura da tela, mas no celular a barra de endereço aparece e some, e o <code>100vh</code> fica maior que a área visível, cortando conteúdo. Por isso surgiram novas unidades:</p>
+<table class="t stack">
+<thead><tr><th>Unidade</th><th>Altura considerada</th><th>Use para</th></tr></thead>
+<tbody>
+<tr><td><code>svh</code></td><td>A menor (com as barras do navegador visíveis)</td><td>Garantir que tudo cabe na tela</td></tr>
+<tr><td><code>lvh</code></td><td>A maior (com as barras escondidas)</td><td>Fundos que nunca podem deixar buraco</td></tr>
+<tr><td><code>dvh</code></td><td>Dinâmica: muda conforme as barras aparecem</td><td>Seções de tela cheia</td></tr>
+<tr><td><code>vw</code>, <code>vi</code></td><td>Largura da janela</td><td>Tamanhos fluidos</td></tr>
+</tbody></table>
+<div class="cb"><pre><code>.capa {
+  min-height: 100vh;    /* reserva para navegadores antigos */
+  min-height: 100dvh;   /* navegadores modernos usam esta */
+}</code></pre></div>
+<p>Repetir a propriedade é uma técnica comum: o navegador que não entende a segunda linha fica com a primeira.</p>
+<div class="tip"><p>Cuidado com <code>100vw</code>: ele inclui a barra de rolagem no computador e pode causar rolagem horizontal. Para largura total, prefira <code>100%</code>.</p></div>
+</article>
+
+<article class="les" id="a-tipo-fluida">
+<h3>Tipografia fluida e escala de tamanhos</h3>
+<p>Em vez de trocar tamanhos de fonte a cada breakpoint, defina uma <strong>escala</strong> com <code>clamp()</code> em variáveis. Cada nível é proporcional ao anterior, o que dá harmonia ao texto.</p>
+<div class="pg" data-title="Escala tipográfica fluida (redimensione a prévia)">
+<textarea spellcheck="false" aria-label="Código: tipografia fluida">
+<h1>Título principal</h1>
+<h2>Subtítulo da seção</h2>
+<h3>Título do card</h3>
+<p>Texto de corpo, confortável em qualquer tela.</p>
+<small>Legenda e textos de apoio</small>
+
+<style>
+  :root {
+    --t-sm: clamp(0.83rem, 0.8rem + 0.1vw, 0.9rem);
+    --t-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --t-lg: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+    --t-xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+    --t-2xl: clamp(2rem, 1.5rem + 2.6vw, 3.6rem);
+  }
+  body { font-family: system-ui; font-size: var(--t-base); line-height: 1.6; }
+  h1 { font-size: var(--t-2xl); line-height: 1.05; margin: 0 0 8px; }
+  h2 { font-size: var(--t-xl); line-height: 1.15; margin: 0 0 8px; }
+  h3 { font-size: var(--t-lg); margin: 0 0 8px; }
+  small { font-size: var(--t-sm); color: #556; }
+  h1, h2 { text-wrap: balance; }
+</style></textarea>
+</div>
+<p>Sites como Utopia (utopia.fyi) geram essas escalas automaticamente. Use sempre <code>rem</code> junto com <code>vw</code> no <code>clamp</code>: só <code>vw</code> ignoraria o zoom do usuário.</p>
+</article>
+
+<article class="les" id="a-menu-resp">
+<h3>Menu responsivo sem JavaScript</h3>
+<p>Um menu que vira “hambúrguer” no celular pode ser feito só com HTML e CSS, usando <code>&lt;details&gt;</code>, que já é acessível pelo teclado:</p>
+<div class="pg" data-title="Menu responsivo (redimensione a prévia)">
+<textarea spellcheck="false" aria-label="Código: menu responsivo">
+<header class="topo">
+  <strong>Logo</strong>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav>
+      <a href="#">Início</a><a href="#">Serviços</a><a href="#">Portfólio</a><a href="#">Contato</a>
+    </nav>
+  </details>
+  <nav class="desk">
+    <a href="#">Início</a><a href="#">Serviços</a><a href="#">Portfólio</a><a href="#">Contato</a>
+  </nav>
+</header>
+
+<style>
+  body { margin: 0; font-family: system-ui; }
+  .topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 12px 16px; background: #0b1f4b; color: white; }
+  a { color: white; text-decoration: none; padding: 10px; }
+  .menu summary { cursor: pointer; list-style: none; border: 1px solid #fff6; padding: 8px 14px; border-radius: 8px; }
+  .menu nav { display: flex; flex-direction: column; }
+  .menu[open] { flex-basis: 100%; }
+  .desk { display: none; gap: 4px; }
+
+  @media (min-width: 560px) {
+    .menu { display: none; }
+    .desk { display: flex; }
+  }
+</style></textarea>
+</div>
+<p>Para menus mais complexos (fechar ao clicar fora, animações), entra o JavaScript que você vê no módulo 12, sempre com <code>aria-expanded</code> no botão.</p>
+</article>
+
+<article class="les" id="a-teste-resp">
+<h3>Testando e afinando a responsividade</h3>
+<h4>Checklist</h4>
+<ul>
+  <li>Teste em 320px de largura (celulares pequenos) até 1920px. Nada de rolagem horizontal.</li>
+  <li><strong>Alvos de toque</strong> com pelo menos 44 × 44 px e espaço entre eles.</li>
+  <li>Texto de pelo menos 16px nos campos de formulário: no iPhone, campos menores fazem a tela dar zoom sozinha.</li>
+  <li>Nada depende de <code>:hover</code>: no celular não existe passar o mouse. Use <code>@media (hover: hover)</code> para efeitos que só fazem sentido com mouse.</li>
+  <li>Teste deitado (paisagem): cabeçalhos fixos altos podem tomar metade da tela.</li>
+  <li>Teste num celular de verdade. O modo dispositivo das DevTools não simula tudo, como a barra de endereço e a lentidão de celulares mais simples.</li>
+</ul>
+<h4>Abrindo o seu site no celular</h4>
+<p>Com o Live Server rodando, o seu computador e o celular na mesma rede Wi-Fi, acesse no celular o IP do computador e a porta, como <code>http://192.168.0.10:5500</code>. Para descobrir o IP: <code>ipconfig</code> no Windows, ou nas configurações de rede no Mac.</p>
+<div class="cb"><pre><code>/* Efeito de hover só para quem tem mouse */
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); }
+}
+
+/* Alvos de toque confortáveis */
+nav a { min-height: 44px; display: inline-flex; align-items: center; }</code></pre></div>
+</article>
+
+<article class="les" id="a-aprof-resp">
+<h3>Caçando a rolagem horizontal</h3>
+<p>O problema mais comum no celular é a página ter uma rolagem lateral que ninguém pediu. Quase sempre é um destes culpados: uma imagem sem <code>max-width</code>, uma largura fixa como <code>width: 600px</code>, uma tabela larga, um bloco de código com linha longa ou uma URL sem espaços.</p>
+<p>Para descobrir qual elemento está estourando, cole isto no Console das DevTools com a página aberta no modo de dispositivo:</p>
+<div class="cb"><pre><code>[...document.querySelectorAll("*")]
+  .filter(el =&gt; el.getBoundingClientRect().right &gt; window.innerWidth)
+  .map(el =&gt; el.tagName + "." + el.className);</code></pre></div>
+<p>A lista mostra os elementos que passam da borda da tela. Depois, aplique a correspondência certa:</p>
+<div class="cb"><pre><code>/* tabelas e blocos de código podem rolar sozinhos, dentro de si */
+.tabela-wrap,
+pre {
+  overflow-x: auto;
+}
+
+/* textos longos quebram em vez de empurrar a página */
+p, li, a {
+  overflow-wrap: anywhere;
+}
+
+/* item de flex ou grid que precisa encolher */
+.campo {
+  min-width: 0;
+}</code></pre></div>
+<div class="tip"><p>Um erro frequente é colocar <code>overflow: hidden</code> na página inteira para esconder o problema. Ele esconde o conteúdo, mas não o corrige: o texto cortado continua inacessível.</p></div>
+<h4>Desafio</h4>
+<p>Esta tabela estoura a tela no celular. Deixe-a rolar dentro do próprio bloco, sem alterar a tabela em si.</p>
+<div class="cb"><pre><code>&lt;div class="tabela-wrap"&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Produto&lt;/th&gt;&lt;th&gt;Jan&lt;/th&gt;&lt;th&gt;Fev&lt;/th&gt;&lt;th&gt;Mar&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Camiseta&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;td&gt;98&lt;/td&gt;&lt;td&gt;143&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.tabela-wrap {
+  overflow-x: auto;   /* a rolagem fica dentro do wrapper */
+}
+
+.tabela-wrap table {
+  min-width: 420px;   /* a tabela mantém a largura para caber as colunas */
+}</code></pre></div>
+<p>O <code>min-width</code> na tabela impede que as colunas se espremam, e o wrapper mostra a barra de rolagem no lugar da página inteira.</p>
+</details>
+</article>
+<article class="les" id="m9-breakpoints">
+<h3>Escolhendo breakpoints pelo conteúdo</h3>
+<p>Muita gente escolhe os pontos de quebra pelos tamanhos de aparelhos conhecidos, como 768 px. Uma abordagem melhor é olhar para o conteúdo: aumente a janela até o layout quebrar e crie o <code>media query</code> ali. Assim, o site responde ao seu texto, e não a um modelo específico de celular.</p>
+<div class="cb"><pre><code>/* o card quebra quando fica estreito demais, não porque é um celular */
+@media (min-width: 540px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um card com título e texto fica apertado abaixo de 420 px de largura. Escreva o <code>media query</code> que muda a disposição acima desse ponto.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>@media (min-width: 420px) {
+  .card { display: flex; gap: 16px; }
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m9-srcset">
+<h3>Imagens do tamanho certo: srcset e sizes</h3>
+<p>Um celular não precisa baixar a imagem de 2000 px que um monitor usa. Com <code>srcset</code>, você oferece várias larguras de uma mesma imagem, e o navegador escolhe a melhor. O <code>sizes</code> diz quanto espaço a imagem ocupa na tela, para que a escolha seja correta.</p>
+<div class="cb"><pre><code>&lt;img src="img/foto-800.jpg"
+     srcset="img/foto-400.jpg 400w, img/foto-800.jpg 800w, img/foto-1600.jpg 1600w"
+     sizes="(max-width: 600px) 100vw, 50vw"
+     alt="Praia de Ubatuba"&gt;</code></pre></div>
+<h4>Desafio</h4>
+<p>Uma imagem ocupa a largura toda em telas até 600 px e metade da tela acima disso. Escreva o <code>sizes</code> correspondente.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>sizes="(max-width: 600px) 100vw, 50vw"</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m9-dvh">
+<h3>Altura da tela no celular: dvh, svh e lvh</h3>
+<p>Em celulares, <code>100vh</code> pode ser maior que a tela visível, porque a barra do navegador sobe e desce ao rolar. As unidades <code>dvh</code> acompanham a altura real visível naquele momento. <code>svh</code> usa a menor altura possível, e <code>lvh</code>, a maior. Para uma seção de tela cheia, <code>dvh</code> é a escolha mais segura.</p>
+<div class="cb"><pre><code>.hero {
+  min-height: 100vh;   /* pode ser maior que a tela no celular */
+  min-height: 100dvh;  /* acompanha a altura visível */
+}</code></pre></div>
+<div class="tip"><p>Deixe o <code>100vh</code> antes do <code>100dvh</code>. Navegadores antigos entendem a primeira linha e ignoram a segunda.</p></div>
+<h4>Desafio</h4>
+<p>Uma capa deve ocupar a tela visível inteira no celular. Escreva a regra com o fallback.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.capa {
+  min-height: 100vh;
+  min-height: 100dvh;
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m9-hover-pointer">
+<h3>Interface por tipo de dispositivo: hover e pointer</h3>
+<p>Um celular não tem mouse, e um notebook pode ter tela sensível ao toque. As media queries <code>hover</code> e <code>pointer</code> dizem o que o usuário pode fazer. Botões que dependem de passar o mouse devem aparecer sempre no toque. Alvos de toque devem ter pelo menos 44 px.</p>
+<div class="cb"><pre><code>@media (pointer: coarse) {
+  .botao { min-height: 44px; min-width: 44px; }
+}
+@media (hover: hover) {
+  .card:hover { box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um ícone de ajuda só aparece quando o mouse passa por cima. Como deixar esse ícone sempre visível em telas de toque?</p>
+<details><summary>Ver uma solução</summary>
+<p>Mostre o ícone por padrão e esconda-o apenas dentro de <code>@media (hover: hover)</code>, para que o toque não dependa do passar do mouse.</p>
+</details>
+</article>
+
+<article class="les" id="m9-container-nome">
+<h3>Container queries com nome</h3>
+<p>Para usar container queries, o elemento pai precisa declarar <code>container-type</code>. Dar um <code>container-name</code> permite escolher de qual contêiner a regra depende, o que é útil quando há contêineres dentro de outros contêineres.</p>
+<div class="cb"><pre><code>.area { container-type: inline-size; container-name: cartoes; }
+@container cartoes (min-width: 500px) {
+  .card { display: flex; }
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um contêiner chamado <code>sidebar</code> deve mudar a disposição dos itens quando tiver pelo menos 300 px. Escreva as duas regras.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.sidebar { container-type: inline-size; container-name: sidebar; }
+@container sidebar (min-width: 300px) {
+  .item { display: grid; grid-template-columns: 1fr 1fr; }
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m9-clamp-espaco">
+<h3>Espaçamentos fluidos com clamp</h3>
+<p>Além do texto, espaçamentos também podem crescer com a tela. Com <code>clamp(mínimo, ideal, máximo)</code>, o padding do container aumenta aos poucos, sem precisar de um <code>media query</code> para cada tamanho.</p>
+<div class="cb"><pre><code>.container {
+  padding-inline: clamp(16px, 4vw, 48px);
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um contêiner deve ter padding lateral de no mínimo 12 px, que cresce com 5% da largura e para em 40 px. Escreva a regra.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.container {
+  padding-inline: clamp(12px, 5vw, 40px);
+}</code></pre></div>
+</details>
+</article>
+
+<article class="les" id="m9-ocultar-leitor">
+<h3>Ocultar sem sumir da leitura</h3>
+<p>Se você usa <code>display: none</code> para esconder um menu no celular, ele some para todos, inclusive para o leitor de tela. Quando o conteúdo ainda precisa ser lido, mas não precisa aparecer visualmente, use uma classe que o tire da tela sem removê-lo da leitura.</p>
+<div class="cb"><pre><code>.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}</code></pre></div>
+<h4>Desafio</h4>
+<p>Um ícone de busca em telas pequenas deve continuar anunciado como "Buscar" para o leitor de tela. Qual abordagem usar, <code>display: none</code> ou a classe acima?</p>
+<details><summary>Ver uma solução</summary>
+<p>A classe de leitura de tela, porque mantém o texto "Buscar" para quem usa leitor, enquanto o ícone fica visualmente escondido.</p>
+</details>
+</article>
+
+<article class="les" id="m9-zoom-200">
+<h3>Teste de zoom a 200%</h3>
+<p>As diretrizes de acessibilidade pedem que o conteúdo continue usando a largura da tela quando o zoom chega a 200%, sem rolagem horizontal. Isso acontece com layouts fluidos e textos em <code>rem</code>. Para testar, aumente o zoom do navegador para 200% e confira se nada some ou corta.</p>
+<div class="tip"><p>Um texto que some com o zoom geralmente tem altura fixa em <code>px</code>. Troque por <code>min-height</code>, que cresce com o conteúdo.</p></div>
+<h4>Desafio</h4>
+<p>Um botão tem <code>height: 40px</code> e o texto corta quando o zoom aumenta. Escreva a regra que corrige isso.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.botao {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+}</code></pre></div>
+</details>
+</article>
+
+<div class="ex"><h3>Exercício do módulo</h3>
+<p>Abra o seu site nas DevTools no modo de dispositivo (<code>Ctrl+Shift+M</code>) e deixe-o perfeito em 360px, 768px e 1280px de largura. Nenhuma rolagem horizontal é permitida.</p></div>
+</div></section>
+
+<!-- MÓDULO 10 -->
+</main>
+
+<section class="band projs" id="projetos"><div class="wrap">
+  <h2>Projetos práticos</h2>
+  <p>Aprender é fazer. Cada projeto junta o que você viu até ali. Publique todos no GitHub: eles serão o seu portfólio.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="band next" id="depois"><div class="wrap">
+  <div>
+    <h2>E depois do curso?</h2>
+    <p>Com HTML e CSS sólidos, você já consegue criar sites institucionais, landing pages e portfólios. Para seguir na carreira de front-end, este é o caminho mais comum.</p>
+  </div>
+  <ol>
+    <li><b>JavaScript a fundo:</b> você já tem a base do módulo 13. Agora vêm requisições com <code style="color:#fff;background:rgba(255,255,255,.12)">fetch</code>, promises, async/await e módulos.</li>
+    <li><b>Um framework:</b> React é o mais pedido em vagas; Vue e Svelte também são ótimos.</li>
+    <li><b>Ferramentas:</b> npm, Vite, TypeScript e testes.</li>
+    <li><b>Prática constante:</b> recrie interfaces de sites que você admira (para estudo, sem publicar como seu) e resolva desafios do <a href="https://www.frontendmentor.io/" style="color:#ff8fb8">Frontend Mentor</a>.</li>
+    <li><b>Referência para a vida:</b> a <a href="https://developer.mozilla.org/pt-BR/docs/Web" style="color:#ff8fb8">documentação MDN</a>, em português, e o <a href="https://caniuse.com/" style="color:#ff8fb8">Can I use</a> para checar suporte dos navegadores.</li>
+  </ol>
+</div></section>
+
+</details>
+<footer><div class="wrap fw">
+  <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span>Curso HTML e CSS</span></a>
+  <nav class="fl" aria-label="Rodapé"><a href="#modulos">Módulos</a><a href="#essenciais">Essenciais</a><a href="#glossario">Glossário</a><a href="#projetos">Projetos</a></nav>
+  <p>Seu progresso e as respostas dos quizzes ficam salvos apenas neste navegador.</p>
+</div></footer>
+
+<script>
+/* idioma: decide antes de tudo e baixa só a tradução necessária (português não baixa nada) */
+{const STORE='curso-html-css:lang',SUP=['pt','en','es'];
+let L=null;
+try{L=localStorage.getItem(STORE)}catch(e){}
+if(!SUP.includes(L)){const m=/(?:^|;)lang:(\w\w)/.exec(window.name||'');if(m)L=m[1]}
+if(!SUP.includes(L)&&/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent||''))L='pt';
+if(!SUP.includes(L)){L='en';for(const x of (navigator.languages||[navigator.language||''])){const b=String(x).slice(0,2).toLowerCase();if(SUP.includes(b)){L=b;break}}}
+window.I18N_L=L;
+if(L!=='pt')document.write('<script src="/i18n-'+L+'.js?v=1"><\/script>');}
+</script>
+<script>
+{
+const STORE='curso-html-css:lang',SUP=['pt','en','es'];
+let L=window.I18N_L;
+const D=window.I18N_D||{},ix=L==='en'?0:L==='es'?1:-1,REC=window.I18N_REC;
+const hs=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507);a^=Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507);b^=Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const get=s=>{if(REC)REC.add(s);if(ix<0)return null;const v=D[hs(s)];return v==null?null:typeof v==='string'?v:v[ix]};
+window.LANG=L;
+window.T=(s,...a)=>{const r=get(s)??s;return a.length?r.replace(/\{(\d)\}/g,(m,i)=>a[i]):r};
+const tr=o=>typeof o==='string'?T(o):Array.isArray(o)?o.map(tr):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,tr(v)])):o;
+window.TR=tr;
+const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','PRE','CODE','NOSCRIPT','svg','SVG','IFRAME','TEMPLATE','SELECT']);
+const INL=new Set(['CODE','B','STRONG','EM','I','A','SPAN','BR','KBD','MARK','SMALL','ABBR','SUB','SUP','S','U','Q','CITE','DFN','VAR','SAMP','TIME','WBR']);
+const AT=['aria-label','title','placeholder','alt','data-title','data-t','data-info'];
+const norm=s=>s.replace(/\s+/g,' ').trim();
+const word=/[A-Za-zÀ-ÿ]/;
+const inl=e=>{for(const c of e.children){if(!INL.has(c.tagName)||c.id||c.hasAttribute('contenteditable')||!inl(c))return false}return true};
+const blk=e=>{let t=false;for(const n of e.childNodes)if(n.nodeType===3&&word.test(n.data)){t=true;break}return t&&inl(e)};
+const walk=e=>{
+ if(SKIP.has(e.tagName))return;
+ for(const a of AT){const v=e.getAttribute(a);if(v&&word.test(v)){const r=get(norm(v));if(r!=null)e.setAttribute(a,r)}}
+ if(blk(e)){const r=get(norm(e.innerHTML));if(r!=null)e.innerHTML=r;return}
+ for(const n of [...e.childNodes]){
+  if(n.nodeType===1)walk(n);
+  else if(n.nodeType===3&&word.test(n.data)){const r=get(norm(n.data));if(r!=null){const m=n.data.match(/^\s*/)[0],z=n.data.match(/\s*$/)[0];n.data=m+r+z}}
+ }
+};
+window.I18N_WALK=walk;
+document.documentElement.lang=L==='pt'?'pt-BR':L;
+if(ix>=0||REC){
+ document.title=T(document.title);
+ walk(document.body);
+ const h=document.querySelector('.prev .cd h3'),a=document.querySelector('.prev .cd a'),c=document.querySelector('.prev pre code');
+ if(h&&a&&c)c.textContent='<h3>'+h.textContent+'</h3>\n<a href="#">'+a.textContent+'</a>';
+}
+/* seletor de idioma */
+const st=document.createElement('style');
+st.textContent='@media(max-width:720px){.trail .wrap{gap:8px}.trail nav{min-width:0;overflow-x:auto!important;scrollbar-width:none;justify-content:flex-start!important}.trail nav a{padding:10px 8px}.trail nav{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:24px}.trail .lang svg{display:none}.trail .lang select{min-height:36px;padding:0 24px 0 10px;font-size:14px;background-position:right 9px center}}@media(max-width:520px){.trail .wrap{flex-wrap:wrap;row-gap:0}.trail nav{order:3;flex-basis:100%;justify-content:space-around!important;-webkit-mask-image:none;mask-image:none;padding-right:0}.trail .lang{margin-left:auto}}.lang{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--ink,#111)}.lang svg{width:18px;height:18px;flex:none;opacity:.75}.lang select{min-height:40px;padding:0 30px 0 12px;border-radius:999px;border:2px solid var(--line,#ccc);background:var(--bg,#fff) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27%23888%27/%3E%3C/svg%3E") no-repeat right 12px center;color:inherit;font:600 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer;appearance:none;-webkit-appearance:none}.gate-card .lang{display:flex;justify-content:flex-end;margin-bottom:12px;color:#111}.gate-card .lang select{width:auto;min-height:40px;margin:0;background-color:#fff;border-color:#bbb}@media(max-width:700px){.trail .lang select{padding:0 26px 0 10px;font-size:14px}}';
+document.head.appendChild(st);
+const NAMES={pt:'Português',en:'English',es:'Español'};
+const mk=()=>{
+ const w=document.createElement('label');w.className='lang';
+ w.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg><select aria-label="Idioma / Language / Idioma">'+SUP.map(k=>'<option value="'+k+'" lang="'+k+'"'+(k===L?' selected':'')+'>'+NAMES[k]+'</option>').join('')+'</select>';
+ w.querySelector('select').addEventListener('change',e=>{const v=e.target.value;try{localStorage.setItem(STORE,v)}catch(_){}try{window.name=(window.name||'').replace(/(^|;)lang:\w\w/g,'')+';lang:'+v}catch(_){}location.reload()});
+ return w;
+};
+const tw=document.querySelector('.trail .wrap');if(tw)tw.appendChild(mk());
+const gc=document.querySelector('.gate-card');if(gc)gc.prepend(mk());
+}
+
+</script>
+<script>
+{
+const SB_URL='https://wfepegugmcmbdttgbbuq.supabase.co';
+const SB_KEY='sb_publishable_iGJiW1cf4y_Pvoj1tj8Cfg_XgHEGEkG';
+(async()=>{
+ const $=id=>document.getElementById(id);
+ const show=id=>['gate-check','gate-auth','gate-cad'].forEach(x=>{$(x).hidden=x!==id});
+ const erro=t=>{$('gate-erro').textContent=t||''};
+ const unlock=()=>{document.body.classList.remove('locked');$('gate').hidden=true};
+ const hdBox=document.querySelector('.trail .wrap');
+ if(hdBox){
+  const hd=document.createElement('div');
+  hd.className='hd-auth';
+  hd.innerHTML='<style>.hd-auth{display:flex;gap:10px;align-items:center;flex:none}.hd-auth button{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font:600 15px "Red Hat Text",sans-serif;cursor:pointer}.hd-auth .hd-in{border:2px solid var(--line);background:var(--bg);color:var(--ink)}.hd-auth .hd-up{border:0;background:var(--mag);color:#fff}@media(max-width:700px){.hd-auth .hd-in{display:none}}</style><button type="button" class="hd-in" id="hd-entrar">'+T('Entrar')+'</button><button type="button" class="hd-up" id="hd-criar">'+T('Criar conta')+'</button>';
+  hdBox.appendChild(hd);
+  const barra=hdBox.closest('.trail');
+  if(barra)document.body.insertBefore(barra,document.body.firstChild);
+  document.querySelectorAll('.trail .logo').forEach(el=>{el.innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="4" width="32" height="28" rx="8" fill="#0b1f4b"/><circle cx="8.5" cy="10" r="1.8" fill="#e0115f"/><circle cx="13.5" cy="10" r="1.8" fill="#ffffff" opacity=".6"/><circle cx="18.5" cy="10" r="1.8" fill="#ffffff" opacity=".3"/><path d="M11 17L7 21.5L11 26" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 17L29 21.5L25 26" fill="none" stroke="#e0115f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 16L16.5 27" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></svg>'});
+  if(barra){
+   const painel=TR([
+    ['plano','O que você vai estudar, semana a semana',['Semana 1: fundamentos, HTML básico e semântica','Semana 2: tabelas e formulários','Semana 3: projeto de perfil e primeiros passos com CSS','Semana 4: box model e posicionamento','Semana 5: projeto de site de receitas','Semana 6: Flexbox','Semana 7: Grid','Semana 8: layout responsivo e landing page','Semana 9: CSS moderno e profissional','Semana 10: primeiros passos com JavaScript','Semana 11: seu portfólio publicado']],
+    ['modulos','Os 22 módulos do curso',['Módulo 1: Comece aqui e VS Code','Módulo 2: Fundamentos do HTML','Módulo 3: Semântica','Módulo 4: Tabelas e formulários','Módulo 5: CSS básico','Módulo 6: Box model','Módulo 7: Posicionamento','Módulo 8: Flexbox','Módulo 9: Grid','Módulo 10: Responsivo','Módulo 11: CSS moderno','Módulo 12: CSS profissional','Módulo 13: JavaScript','Módulo 14: Java, fundamentos','Módulo 15: Java, orientação a objetos','Módulo 16: Java moderno e Spring Boot','Projetos guiados','Essenciais: lógica, internet, terminal e Git, como estudar e carreira']],
+    ['projetos','Os projetos que você vai construir',['Projeto 1: página de perfil com HTML semântico','Projeto 2: site de receitas com tabela, formulário e box model','Projeto 3: landing page responsiva com Flexbox e Grid','Projeto final: seu portfólio publicado, com tema escuro e menu em JavaScript']]
+   ]);
+   const mega=document.createElement('div');
+   mega.className='mega';
+   mega.innerHTML=painel.map(([k,titulo,itens])=>`<section class="mg mg-${k}"><h4>${titulo}</h4><ol>${itens.map(i=>`<li>${i}</li>`).join('')}</ol></section>`).join('');
+   barra.appendChild(mega);
+   barra.addEventListener('mouseover',e=>{const a=e.target.closest('nav a');if(a)barra.dataset.mg=a.getAttribute('href').slice(1)});
+   barra.addEventListener('mouseleave',()=>{delete barra.dataset.mg});
+  }
+  const abrirLogin=()=>{document.body.classList.add('locked');$('gate').hidden=false;show('gate-auth');window.scrollTo(0,0)};
+  hd.querySelector('#hd-entrar').addEventListener('click',abrirLogin);
+  hd.querySelector('#hd-criar').addEventListener('click',abrirLogin);
+ }
+ if(!window.supabase){show('gate-auth');erro(T('Não consegui carregar o sistema de login. Verifique a conexão e recarregue a página.'));return}
+ const sb=window.supabase.createClient(SB_URL,SB_KEY);
+ const decidir=async()=>{
+  try{
+   const {data:{user}}=await sb.auth.getUser();
+   if(!user){show('gate-auth');return}
+   const {data,error}=await sb.from('perfis').select('id').eq('id',user.id).maybeSingle();
+   if(error)throw error;
+   if(data){unlock();return}
+   show('gate-cad');
+  }catch(e){show('gate-auth');erro(T('Não foi possível verificar o cadastro. Tente de novo.'))}
+ };
+ $('form-auth').addEventListener('submit',async e=>{
+  e.preventDefault();erro('');
+  const email=$('auth-email').value.trim(),password=$('auth-senha').value;
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  if(error){erro(T('E-mail ou senha incorretos.'));return}
+  await decidir();
+ });
+ $('gate-criar').addEventListener('click',async()=>{
+  erro('');
+  const form=$('form-auth');
+  if(!form.reportValidity())return;
+  const email=$('auth-email').value.trim(),password=$('auth-senha').value;
+  const {data,error}=await sb.auth.signUp({email,password});
+  if(error){erro(T('Não foi possível criar a conta: ')+error.message);return}
+  if(!data.session){erro(T('Enviamos um e-mail de confirmação. Confirme e depois entre aqui.'));return}
+  await decidir();
+ });
+ $('gate-cad').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nome=$('gate-nome').value.trim();
+  if(nome.length<2)return;
+  const {data:{user}}=await sb.auth.getUser();
+  const {error}=await sb.from('perfis').insert({id:user.id,nome});
+  if(error){erro(T('Não foi possível salvar o cadastro. Tente de novo.'));return}
+  unlock();
+ });
+ $('gate-esqueci').addEventListener('click',async()=>{
+  erro('');
+  const email=$('auth-email').value.trim();
+  if(!email){erro(T('Digite seu e-mail acima para receber o link.'));return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  erro(error?T('Não foi possível enviar: ')+error.message:T('Enviamos um link para o seu e-mail. Abra o link para criar uma nova senha.'));
+});
+sb.auth.onAuthStateChange((evento)=>{
+  if(evento==='PASSWORD_RECOVERY'){
+    $('gate-check').hidden=true;
+    $('gate-auth').hidden=true;
+    $('gate-cad').hidden=true;
+    $('gate-nova').hidden=false;
+  }
+});
+$('gate-nova').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const {error}=await sb.auth.updateUser({password:$('nova-senha').value});
+  if(error){erro(T('Não foi possível trocar a senha: ')+error.message);return}
+  $('gate-nova').hidden=true;
+  await decidir();
+});
+await decidir();
+})();
+
+{
+ const cod=document.querySelector('.prev pre code');
+ const prev=document.querySelector('.prev');
+ if(cod&&prev&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const txt=cod.textContent;
+  cod.textContent='';
+  const digitar=()=>{let i=0;const t=setInterval(()=>{cod.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(t)},28)};
+  new IntersectionObserver((ent,ob)=>{if(ent[0].isIntersecting){ob.disconnect();digitar()}},{threshold:.6}).observe(prev);
+ }
+}
+/* cartões que sobem ao rolar: versão em JavaScript para navegadores sem animation-timeline */
+(function(){
+  if(CSS.supports('animation-timeline','view()'))return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const sel='.mc,.pj,.gl div,.sobre-passos>div,.bl li,.faq details';
+  const st=document.createElement('style');
+  st.textContent='.jsrev :is('+sel+'):not(.vis){opacity:0;translate:0 28px}.jsrev :is('+sel+'){transition:opacity .6s ease,translate .6s ease,transform .15s,border-color .15s,box-shadow .15s}';
+  document.head.appendChild(st);
+  document.documentElement.classList.add('jsrev');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+  const seen=new WeakSet();
+  const run=()=>document.querySelectorAll(sel).forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});
+  run();
+  let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true});
+})();
+/* prévia do topo: o texto do cartão é editável e o código acompanha */
+(function(){
+  const cd=document.querySelector('.prev .cd'); if(!cd)return;
+  const h=cd.querySelector('h3'), a=cd.querySelector('a'), code=document.querySelector('.prev pre code');
+  const st=document.createElement('style');
+  st.textContent='.prev .cd [contenteditable]{outline:none;border-radius:6px;cursor:text;transition:box-shadow .15s}.prev .cd [contenteditable]:hover{box-shadow:0 0 0 2px rgb(224 17 95/.35)}.prev .cd [contenteditable]:focus{box-shadow:0 0 0 2px #e0115f}.prev .cd a:hover{filter:brightness(1.1);transform:translateY(-1px)}.prev .dica{margin:12px 0 0;font-size:13px;color:#4b5878;max-width:30ch;text-align:center}';
+  document.head.appendChild(st);
+  [h,a].forEach(el=>{
+    el.contentEditable='true';
+    el.spellcheck=false;
+    el.title=T('Clique para editar');
+    el.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+  });
+  a.addEventListener('click',e=>e.preventDefault());
+  const atualiza=()=>{ if(code) code.textContent='<h3>'+h.textContent+'</h3>\n<a href="#">'+a.textContent+'</a>'; };
+  h.addEventListener('input',atualiza);
+  a.addEventListener('input',atualiza);
+  const dica=document.createElement('p');
+  dica.className='dica';
+  dica.textContent=T('Clique no título ou no botão e edite o texto. O código ao lado muda junto.');
+  cd.parentElement.appendChild(dica);
+})();
+const PROJ=TR([
+ {n:'Depois do módulo 3',t:'Página de perfil',d:'Uma página sobre você, só com HTML semântico.',r:['header, main e footer','Foto com alt e figcaption','Lista de hobbies e links para redes','Navegável por teclado']},
+ {n:'Depois do módulo 6',t:'Site de receitas',d:'Três páginas ligadas entre si, com um CSS externo.',r:['Tabela de ingredientes','Formulário de contato com validação','Tipografia do Google Fonts','Cards com box model caprichado']},
+ {n:'Depois do módulo 10',t:'Landing page responsiva',d:'A página de um produto ou serviço fictício, mobile first.',r:['Menu com Flexbox','Seção de planos com Grid','Perfeita de 360px a 1440px','Imagens otimizadas e com lazy loading']},
+ {n:'Projeto final',t:'Seu portfólio publicado',d:'O site que vai para o seu currículo e LinkedIn.',r:['Variáveis, tema escuro e animações suaves','Menu mobile e botão de tema com JavaScript','Organizado com BEM e reset','Lighthouse acima de 90 em tudo','No ar pelo GitHub Pages ou Netlify']}
+]);
+const WEEKS=TR([['Semana 1','Módulos 1 e 2: fundamentos'],['Semana 2','Módulos 3 e 4: semântica, tabelas e formulários'],['Semana 3','Projeto 1 e módulo 5: primeiros passos com CSS',1],['Semana 4','Módulos 6 e 7: box model e posicionamento'],['Semana 5','Projeto 2: site de receitas',1],['Semana 6','Módulo 8: Flexbox'],['Semana 7','Módulo 9: Grid'],['Semana 8','Módulo 10 e projeto 3: landing page responsiva',1],['Semana 9','Módulos 11 e 12: CSS moderno e profissional'],['Semana 10','Módulo 13: primeiros passos com JavaScript'],['Semana 11','Projeto final: seu portfólio publicado',1],['Depois','Módulos 14 a 16: trilha de Java, no seu ritmo']]);
+const QZ=TR({
+comece:[
+ {q:'Qual a diferença entre um caminho relativo e um absoluto?',o:['O relativo parte da pasta atual; o que começa com barra parte da raiz do site','O absoluto é sempre mais curto','O relativo só funciona na internet','Não há diferença'],e:'Por isso `css/style.css` depende de onde o arquivo está, enquanto `/css/style.css` sempre parte da raiz.'},
+ {q:'O que o Live Server faz?',o:['Recarrega a página no navegador sempre que você salva','Publica o site na internet','Corrige erros de CSS','Cria a estrutura do HTML'],e:'Ele roda um servidor local para testar o site do jeito que ele vai funcionar na web.'},
+ {q:'Qual linguagem define a estrutura e o conteúdo de uma página?',o:['HTML','CSS','JavaScript','DNS'],e:'HTML marca o conteúdo; CSS cuida da aparência e JavaScript do comportamento.'},
+ {q:'Qual meta tag faz a página se ajustar à tela do celular?',o:['`<meta name="viewport">`','`<meta charset="UTF-8">`','`<meta name="description">`','`<title>`'],e:'Sem a meta viewport, o celular mostra a página como se fosse um computador, minúscula.'},
+ {q:'Qual deve ser o nome do arquivo da página inicial?',o:['`index.html`','`home.html`','`Inicio.html`','`principal.html`'],e:'Servidores procuram o index.html automaticamente quando ninguém pede um arquivo específico.'},
+ {q:'Que atalho abre as DevTools na maioria dos navegadores?',o:['F12','F5','Ctrl+S','Alt+Tab'],e:'F12 (ou clique direito → Inspecionar). F5 apenas recarrega a página.'}],
+'html-basico':[
+ {q:'Qual a diferença entre div e span?',o:['div é de bloco e ocupa a linha; span fica no fluxo do texto','span é de bloco e div fica no fluxo do texto','Não há diferença','div só existe no CSS'],e:'Ambos são caixas sem significado semântico: use-os quando nenhuma tag semântica servir.'},
+ {q:'Para que serve o validador do W3C?',o:['Encontrar erros de sintaxe no HTML','Publicar o site','Medir a velocidade da página','Traduzir o conteúdo'],e:'Ele aponta tags fechadas de forma errada, atributos inválidos e elementos mal aninhados.'},
+ {q:'Qual destes é um elemento vazio, sem tag de fechamento?',o:['`<img>`','`<p>`','`<a>`','`<li>`'],e:'img, br, hr, input e meta não têm conteúdo nem fechamento.'},
+ {q:'Quantos h1 uma página deve ter?',o:['Um','Nenhum','Um por parágrafo','Quantos quiser, para deixar o texto grande'],e:'Um h1 por página, com o assunto principal. O tamanho se ajusta no CSS.'},
+ {q:'Como fazer um link para o elemento com id="contato" na mesma página?',o:['`href="#contato"`','`href="contato"`','`href=".contato"`','`href="@contato"`'],e:'O # indica uma âncora: o navegador rola até o elemento com aquele id.'},
+ {q:'Qual o alt certo para uma imagem puramente decorativa?',o:['`alt=""` (vazio)','Não colocar alt','`alt="imagem"`','`alt="decoração"`'],e:'alt vazio diz ao leitor de tela para pular a imagem. Sem alt, ele pode ler o nome do arquivo.'}],
+semantica:[
+ {q:'Qual elemento representa um bloco de navegação principal?',o:['nav','aside','section','menu'],e:'nav agrupa os links de navegação principais e é anunciado como navegação pelos leitores de tela.'},
+ {q:'O que faz aria-hidden="true"?',o:['Esconde o elemento dos leitores de tela, sem mudar a aparência','Esconde o elemento da tela e dos leitores de tela','Desativa o JavaScript do elemento','Torna o texto invisível para buscadores'],e:'Use em ícones decorativos que repetem um texto ao lado. Ele não esconde nada de quem enxerga.'},
+ {q:'Quantos elementos main uma página deve ter?',o:['Um','Um por seção','Nenhum, é opcional e antigo','Dois: um para o menu e um para o texto'],e:'main marca o conteúdo principal e só pode haver um visível por página.'},
+ {q:'Qual elemento usar para um conteúdo que faz sentido sozinho, como um post?',o:['`<article>`','`<aside>`','`<div>`','`<nav>`'],e:'article é conteúdo independente: post, notícia, card de produto.'},
+ {q:'Para um elemento que executa uma ação, como abrir um menu, use:',o:['`<button>`','`<div>` com evento de clique','`<span>`','`<a href="#">`'],e:'button já recebe foco do teclado, funciona com Enter e Espaço e é anunciado como botão.'},
+ {q:'Qual é o melhor texto para um link?',o:['Ver preços dos planos','Clique aqui','Saiba mais','Link'],e:'O texto deve fazer sentido fora do contexto: leitores de tela listam os links sozinhos.'}],
+'tabelas-forms':[
+ {q:'Qual método de envio é mais indicado para senhas?',o:['POST, porque os dados não aparecem na URL','GET, porque é mais rápido','Tanto faz','PUT, porque é o mais seguro'],e:'Com GET os dados viajam na URL e podem ficar guardados em históricos. Mesmo com POST, a conexão precisa ser HTTPS.'},
+ {q:'O que aparece na URL quando um formulário usa GET?',o:['Os campos, como ?nome=Ana','Nada, os dados somem','Apenas a senha','O código do CSS'],e:'GET coloca os dados na URL depois do ponto de interrogação; POST os envia no corpo da requisição.'},
+ {q:'Para que servem as tabelas em HTML?',o:['Mostrar dados em linhas e colunas','Montar o layout da página','Centralizar elementos','Criar colunas de texto'],e:'Layout se faz com Flexbox e Grid. Tabelas são para dados tabulares.'},
+ {q:'Como ligar um label a um campo?',o:['O `for` do label igual ao `id` do campo','O `name` igual nos dois','Usando placeholder','Uma `class` igual nos dois'],e:'Com for e id ligados, clicar no rótulo foca o campo e o leitor de tela lê o rótulo.'},
+ {q:'Qual atributo torna um campo obrigatório?',o:['`required`','`needed`','`mandatory`','`validate`'],e:'required impede o envio enquanto o campo estiver vazio.'},
+ {q:'Como fazer uma célula ocupar três colunas?',o:['`colspan="3"`','`rowspan="3"`','`span="3"`','`cols="3"`'],e:'colspan junta colunas; rowspan junta linhas.'}],
+'css-basico':[
+ {q:'Qual propriedade define a cor do texto?',o:['color','background','font-color','text-color'],e:'color muda o texto; background-color muda o fundo do elemento.'},
+ {q:'O que faz text-decoration: none em um link?',o:['Remove o sublinhado','Remove o link','Deixa o texto invisível','Muda a cor do link'],e:'O link continua funcionando; só o traço embaixo some. Mantenha o link distinguível do texto comum por outro meio, como a cor.'},
+ {q:'Qual seletor tem maior especificidade?',o:['`#menu`','`.menu a`','`nav a`','`a:hover`'],e:'Um id (1,0,0) vence qualquer quantidade de classes e tags.'},
+ {q:'Qual a forma recomendada de incluir CSS num site?',o:['Arquivo externo com `<link>`','Atributo `style` em cada elemento','Um `<style>` copiado em cada página','Dentro do `<title>`'],e:'Um arquivo externo serve todas as páginas e fica em cache no navegador.'},
+ {q:'Qual destas propriedades é herdada pelos filhos?',o:['`color`','`margin`','`border`','`background`'],e:'Propriedades de texto (color, font-family, line-height) são herdadas; as de caixa, não.'},
+ {q:'Qual unidade respeita o tamanho de fonte escolhido pelo usuário?',o:['`rem`','`px`','`vw`','`cm`'],e:'rem é relativa à fonte do html, que acompanha a configuração do navegador.'}],
+'box-model':[
+ {q:'Qual propriedade cria o espaço entre a borda e o conteúdo?',o:['padding','margin','border-spacing','gap'],e:'Padding fica dentro da borda e herda a cor de fundo; margin fica do lado de fora.'},
+ {q:'Num bloco com largura definida, o que faz margin: 0 auto?',o:['Centraliza o bloco na horizontal','Deixa o bloco à esquerda','Faz o bloco sumir','Estica o bloco até a borda da tela'],e:'As margens laterais automáticas dividem o espaço livre igualmente.'},
+ {q:'Com `box-sizing: border-box`, o width inclui:',o:['Conteúdo, padding e borda','Só o conteúdo','Conteúdo e margem','Tudo, inclusive a margem'],e:'A margem fica sempre de fora. É por isso que border-box facilita as contas.'},
+ {q:'O que significa `margin: 10px 20px`?',o:['10px em cima e embaixo, 20px nos lados','10px em cima, 20px embaixo','10px à esquerda, 20px à direita','10px fora, 20px dentro'],e:'Com dois valores: o primeiro é vertical, o segundo horizontal.'},
+ {q:'Um bloco tem margin-bottom de 20px e o seguinte margin-top de 30px. Qual o espaço entre eles?',o:['30px','50px','20px','25px'],e:'Margens verticais vizinhas se fundem e vale a maior.'},
+ {q:'Qual a largura ideal para linhas de texto?',o:['Cerca de 65 caracteres (`65ch`)','100% da tela','20 caracteres','Exatamente 1200px'],e:'Entre 50 e 75 caracteres por linha a leitura fica confortável.'}],
+posicao:[
+ {q:'Qual valor de position mantém o elemento fixo na tela mesmo quando a página rola?',o:['fixed','absolute','relative','static'],e:'Com fixed, o elemento se prende à janela. Por isso é o recurso de botões flutuantes e avisos.'},
+ {q:'O que muda num elemento com position: relative?',o:['Ele continua no fluxo, mas pode ser deslocado com top e left','Ele sai do fluxo da página','Ele fica sempre no topo','Ele perde o z-index'],e:'relative não tira o elemento do lugar; ele só serve de referência para filhos absolute.'},
+ {q:'Um elemento com position: absolute se posiciona em relação a:',o:['Ao ancestral posicionado mais próximo','Sempre ao body','Ao elemento anterior','Sempre à janela'],e:'Por isso se coloca position: relative no pai, como no card com selo.'},
+ {q:'Qual valor faz um cabeçalho rolar com a página e depois grudar no topo?',o:['`sticky`','`fixed`','`absolute`','`static`'],e:'sticky rola normalmente até o ponto definido em top e então gruda.'},
+ {q:'Qual propriedade decide quem fica por cima quando elementos se sobrepõem?',o:['`z-index`','`order`','`top`','`float`'],e:'z-index maior fica na frente, entre elementos posicionados.'},
+ {q:'O que usar para montar o layout de uma página?',o:['Flexbox e Grid','position: absolute','float','Tabelas'],e:'Flexbox e Grid se adaptam ao conteúdo e ao tamanho da tela.'}],
+flexbox:[
+ {q:'Com flex-direction: column, justify-content alinha em qual eixo?',o:['Vertical','Horizontal','Nos dois','Nenhum'],e:'Em coluna, o eixo principal é o vertical. Por isso justify-content alinha na vertical e align-items na horizontal.'},
+ {q:'Qual valor de align-items estica os itens até a altura da linha?',o:['stretch','center','flex-end','baseline'],e:'stretch é o padrão: os itens ocupam toda a altura disponível, por isso os cards ficam do mesmo tamanho.'},
+ {q:'Em flex-direction: row, justify-content alinha os itens:',o:['Na horizontal, o eixo principal','Na vertical','Só o primeiro item','O texto dentro dos itens'],e:'justify-content atua no eixo principal; align-items no cruzado.'},
+ {q:'Como empurrar um item, e os seguintes, para a direita num menu flex?',o:['`margin-left: auto` no item','`float: right`','`position: absolute`','`order: 99`'],e:'A margem automática ocupa todo o espaço livre antes do item.'},
+ {q:'Um item tem `flex: 1` e outro `flex: 2`. O que acontece?',o:['O segundo recebe o dobro do espaço livre','Os dois ficam iguais','O primeiro fica maior','O segundo vai para a linha de baixo'],e:'O valor de flex-grow distribui o espaço livre proporcionalmente.'},
+ {q:'Qual combinação centraliza um item na horizontal e na vertical?',o:['`display: flex; justify-content: center; align-items: center`','`text-align: center`','`margin: auto` num elemento inline','`vertical-align: middle`'],e:'Com altura no pai (min-height), essas três linhas centralizam qualquer coisa.'}],
+grid:[
+ {q:'Qual propriedade define o espaço entre linhas e colunas do grid?',o:['gap','padding','margin','spacing'],e:'gap (ou row-gap e column-gap) cria o espaço entre as trilhas sem mexer nas bordas externas.'},
+ {q:'Em grid-template-columns: 1fr 2fr, qual coluna é maior?',o:['A segunda','A primeira','As duas são iguais','Depende do texto'],e:'O espaço livre é dividido em três partes: a primeira coluna recebe uma, e a segunda, duas.'},
+ {q:'O que significa 1fr?',o:['Uma fração do espaço livre','1 pixel','1% da tela','Uma linha de grade'],e:'1fr 2fr divide o espaço livre em três partes: uma e duas.'},
+ {q:'Qual linha cria uma grade responsiva sem media query?',o:['`repeat(auto-fit, minmax(200px, 1fr))`','`repeat(3, 200px)`','`grid-auto-flow: column`','`grid-gap: auto`'],e:'Cabem quantas colunas de pelo menos 200px a largura permitir.'},
+ {q:'Como fazer um item ocupar duas colunas?',o:['`grid-column: span 2`','`colspan: 2`','`flex: 2`','`width: 200%`'],e:'span 2 estende o item por duas trilhas a partir de onde ele cai.'},
+ {q:'Para uma galeria com linhas e colunas alinhadas, o melhor é:',o:['Grid','Flexbox','position: absolute','Tabelas'],e:'Grid controla as duas dimensões ao mesmo tempo.'}],
+responsivo:[
+ {q:'Qual é a diferença entre mobile first e desktop first?',o:['Mobile first começa pelo celular e adiciona regras com min-width','Desktop first usa apenas min-width','Não há diferença','Mobile first não usa media query'],e:'Começar pelo caso mais simples facilita a manutenção, e o celular baixa menos CSS.'},
+ {q:'Para que serve loading="lazy" numa imagem?',o:['Adiar o carregamento até a imagem se aproximar da tela','Carregar a imagem duas vezes','Diminuir a qualidade da imagem','Ocultar a imagem'],e:'Imagens fora da tela não disputam banda com o conteúdo principal, o que deixa a página mais rápida.'},
+ {q:'No mobile first, as media queries normalmente usam:',o:['`min-width`','`max-width`','`orientation`','`hover`'],e:'Você parte do celular e adiciona regras conforme a tela cresce.'},
+ {q:'O que faz `font-size: clamp(1rem, 4vw, 2rem)`?',o:['Cresce com a tela, entre 1rem e 2rem','Fica sempre em 4vw','Fica sempre em 1rem','Alterna entre 1rem e 2rem'],e:'clamp(mínimo, ideal, máximo) limita um valor fluido.'},
+ {q:'Container queries respondem ao tamanho:',o:['Do container onde o componente está','Da janela do navegador','Do aparelho','Da fonte'],e:'O mesmo componente se adapta ao espaço disponível, onde quer que seja usado.'},
+ {q:'Qual regra impede uma imagem de estourar a largura do pai?',o:['`max-width: 100%`','`width: 100vw`','`overflow: visible`','`height: 100%`'],e:'Com height: auto, a imagem encolhe mantendo a proporção.'}],
+'css-moderno':[
+ {q:'Qual função escolhe um valor conforme o tema claro ou escuro?',o:['light-dark()','theme()','dark()','mode()'],e:'light-dark(claro, escuro) usa a cor certa conforme o color-scheme do sistema.'},
+ {q:'O que :is() faz?',o:['Agrupa seletores para reduzir repetição','Verifica se o elemento existe','Cria variáveis CSS','Anima elementos'],e:'.card :is(h2, h3) equivale a escrever .card h2 e .card h3 separados.'},
+ {q:'Como se declara uma variável CSS?',o:['`--marca: #e0115f;` dentro de `:root`','`$marca: #e0115f;`','`var-marca: #e0115f;`','`@marca: #e0115f;`'],e:'Custom properties começam com dois hifens e são lidas com var(--marca). $ é do Sass.'},
+ {q:'Quais propriedades são mais leves para animar?',o:['`transform` e `opacity`','`width` e `height`','`margin` e `top`','`font-size` e `padding`'],e:'transform e opacity não obrigam o navegador a recalcular o layout.'},
+ {q:'O que o seletor `:has()` permite?',o:['Estilizar um elemento pelo que ele contém','Selecionar só ids','Criar variáveis','Animar elementos'],e:'.card:has(img) seleciona o card que tem uma imagem dentro.'},
+ {q:'Para que serve `prefers-reduced-motion`?',o:['Respeitar quem prefere menos movimento','Acelerar animações','Detectar celulares','Ativar o tema escuro'],e:'Para algumas pessoas, movimento causa tontura. Reduza ou desligue as animações.'}],
+profissional:[
+ {q:'Qual métrica mede o tempo de resposta a cliques e toques?',o:['INP','LCP','CLS','TTFB'],e:'INP mede a rapidez de resposta. LCP mede o carregamento visual e CLS, o quanto a página pula.'},
+ {q:'Para que serve um arquivo .gitignore?',o:['Indicar arquivos que o Git não deve versionar','Ignorar erros de CSS','Esconder o site da busca','Listar as branches'],e:'Use para pastas geradas e segredos, como node_modules e .env.'},
+ {q:'Na convenção BEM, o que é `.card__titulo`?',o:['Um elemento do bloco card','Um modificador do card','Um bloco independente','Um id'],e:'Dois underlines indicam elemento; dois hifens (.card--destaque) indicam modificador.'},
+ {q:'Qual ferramenta do navegador mede desempenho, acessibilidade e SEO?',o:['Lighthouse','Console','Figma','Git'],e:'O Lighthouse fica numa aba das DevTools e dá uma nota de 0 a 100 em cada área.'},
+ {q:'Quais tags definem a prévia de um link compartilhado no WhatsApp ou LinkedIn?',o:['Open Graph (`og:`)','ARIA','BEM','srcset'],e:'og:title, og:description e og:image montam o cartão da prévia.'},
+ {q:'Qual comando envia seus commits para o GitHub?',o:['`git push`','`git add`','`git commit`','`git init`'],e:'add prepara, commit salva localmente e push envia para o repositório remoto.'}],
+javascript:[
+ {q:'Qual evento dispara a cada tecla digitada num campo?',o:['input','submit','load','resize'],e:'input dispara a cada alteração do valor. submit acontece no envio do formulário.'},
+ {q:'Por que usar const por padrão?',o:['Evita reatribuições acidentais','Deixa o código sempre mais rápido','É obrigatório no HTML','Não há diferença'],e:'Quando o valor não muda, const deixa a intenção clara e impede trocas acidentais da variável.'},
+ {q:'O que o atributo `defer` faz no `<script>`?',o:['Roda o script depois que o HTML foi lido','Desativa o script','Roda o script duas vezes','Carrega o script só no celular'],e:'Com defer, o script pode ficar no head e ainda encontrar todos os elementos da página.'},
+ {q:'Qual palavra declara uma variável que não será reatribuída?',o:['`const`','`let`','`var`','`fixed`'],e:'Use const por padrão e let só quando o valor precisar mudar.'},
+ {q:'Quanto vale `"5" + 3` em JavaScript?',o:['`"53"`','`8`','Um erro','`"8"`'],e:'Com um texto envolvido, + junta em vez de somar. Converta com Number("5").'},
+ {q:'Como pegar o primeiro elemento com a classe botao?',o:['`document.querySelector(".botao")`','`document.getClass("botao")`','`document.find("botao")`','`$botao`'],e:'querySelector aceita qualquer seletor CSS.'},
+ {q:'Como executar uma função quando um botão é clicado?',o:['`botao.addEventListener("click", funcao)`','`botao.click = funcao()`','`botao.on("clique", funcao)`','`click(botao)`'],e:'addEventListener liga um evento a uma função, que roda a cada clique.'},
+ {q:"O que `Promise.all` faz?",o:["Espera várias Promises em paralelo e devolve todos os resultados","Roda as Promises uma depois da outra","Cancela as Promises que demoram","Transforma uma Promise em callback"],e:"Todas começam juntas, e o tempo total é o da mais lenta. Se uma falhar, o `Promise.all` inteiro é rejeitado."},
+ {q:"Em que ordem aparecem: `console.log(1)`, `setTimeout(() => console.log(2))`, `Promise.resolve().then(() => console.log(3))`?",o:["1, 3, 2","1, 2, 3","3, 1, 2","2, 3, 1"],e:"Código síncrono primeiro, depois microtarefas (Promises) e por último tarefas (setTimeout)."},
+ {q:"O que é uma closure?",o:["Uma função que lembra as variáveis do lugar onde foi criada","Um jeito de fechar a aba do navegador","Um laço que termina sozinho","Uma classe sem construtor"],e:"Closures permitem dados privados, como o contador que só as funções internas enxergam."},
+ {q:"Como importar uma função exportada com nome de `./util.js`?",o:["`import { formatar } from \"./util.js\"`","`import formatar from util`","`require(\"formatar\")`","`include ./util.js`"],e:"Exports com nome são importados entre chaves; o `export default` é importado sem chaves."},
+ {q:"Quando o bloco `finally` executa?",o:["Sempre, com ou sem erro","Só quando há erro","Só quando não há erro","Nunca, é opcional"],e:"Ele é o lugar certo para limpar a interface, como reativar um botão."},
+ {q:"Qual a diferença entre `localStorage` e `sessionStorage`?",o:["O sessionStorage some quando a aba é fechada","O localStorage só guarda números","O sessionStorage é enviado ao servidor","Não há diferença"],e:"Os dois têm a mesma interface; muda só quanto tempo os dados duram."},
+ {q:"O que `class Gato extends Animal` significa?",o:["Gato herda os campos e métodos de Animal","Animal herda de Gato","Gato vira uma cópia vazia de Animal","Os dois passam a ser o mesmo objeto"],e:"Com extends, a classe filha reaproveita a mãe e pode sobrescrever métodos, chamando a versão original com `super`."}],
+'java-fundamentos':[
+ {q:"O que a JVM faz?",o:["Executa o bytecode gerado pelo compilador","Edita o código-fonte","Converte Java em JavaScript","Hospeda sites na internet"],e:"O javac compila o código para bytecode, e a JVM o executa em qualquer sistema operacional."},
+ {q:"Qual é a assinatura do método que inicia um programa Java?",o:["`public static void main(String[] args)`","`function main()`","`void start()`","`public main(args)`"],e:"A JVM procura exatamente esse método para começar a execução."},
+ {q:"Quanto vale `7 / 2` quando os dois são `int`?",o:["3","3.5","4","Um erro"],e:"Divisão entre inteiros descarta a parte decimal. Use `7 / 2.0` ou um cast para `double`."},
+ {q:"Como comparar se duas Strings têm o mesmo texto?",o:["`a.equals(b)`","`a == b`","`a === b`","`a.compare == b`"],e:"`==` compara referências (se é o mesmo objeto). `equals` compara o conteúdo."},
+ {q:"Qual o índice do último item de um array com 5 elementos?",o:["4","5","6","-1"],e:"Os índices começam em 0, então vão de 0 a `length - 1`."},
+ {q:"O que significa `void` na declaração de um método?",o:["O método não devolve nenhum valor","O método está vazio","O método é privado","O método pode receber qualquer tipo"],e:"Quando o método devolve algo, o tipo de retorno aparece no lugar de `void`, como `int` ou `String`."}],
+'java-oo':[
+ {q:"O que o construtor de uma classe faz?",o:["Prepara o objeto quando ele é criado com `new`","Apaga o objeto da memória","Compila a classe","Cria uma subclasse"],e:"O construtor tem o mesmo nome da classe e costuma preencher os atributos."},
+ {q:"Por que deixar atributos `private`?",o:["Para que só métodos da classe possam alterá-los, garantindo as regras","Para o programa rodar mais rápido","Porque é obrigatório em Java","Para esconder o código-fonte"],e:"Isso é encapsulamento: ninguém de fora deixa um saldo negativo, por exemplo."},
+ {q:"Quantas classes uma classe Java pode estender com `extends`?",o:["Uma","Duas","Quantas quiser","Nenhuma"],e:"A herança de classes é única, mas uma classe pode implementar várias interfaces."},
+ {q:"Se você sobrescreve `equals`, o que mais deve sobrescrever?",o:["`hashCode`","`toString`","`main`","`finalize`"],e:"HashSet e HashMap usam o hashCode; objetos iguais precisam ter o mesmo hashCode."},
+ {q:"Qual coleção não aceita elementos repetidos?",o:["`Set`","`List`","`ArrayList`","Array"],e:"Adicionar um item que já está no Set não muda nada, e `add` devolve false."},
+ {q:"Qual é a diferença entre exceções checadas e não checadas?",o:["O compilador obriga a tratar ou declarar as checadas","As não checadas nunca acontecem","As checadas só aparecem em testes","Não há diferença"],e:"IOException é checada; RuntimeException e suas filhas, como IllegalArgumentException, não são."},
+ {q:"O que um `record` gera automaticamente?",o:["Construtor, getters, equals, hashCode e toString","Setters para todos os campos","Uma tabela no banco de dados","Uma interface"],e:"Records são imutáveis, por isso não têm setters."}],
+'java-moderno':[
+ {q:"O que é uma interface funcional?",o:["Uma interface com um único método abstrato, que pode ser implementada por uma lambda","Uma interface sem nenhum método","Uma classe que só tem métodos estáticos","Uma interface gráfica"],e:"Predicate, Function, Consumer e Supplier são exemplos prontos do pacote java.util.function."},
+ {q:"Numa stream, qual operação mantém só os elementos que passam num teste?",o:["`filter`","`map`","`collect`","`forEach`"],e:"map transforma cada elemento; collect junta o resultado numa coleção."},
+ {q:"Para que serve o `Optional`?",o:["Representar um valor que pode estar ausente, sem usar null","Deixar um parâmetro opcional","Acelerar o programa","Criar threads"],e:"Com orElse, map e ifPresent, você trata o caso vazio de forma explícita."},
+ {q:"Qual arquivo configura um projeto Maven?",o:["`pom.xml`","`package.json`","`build.xml`","`maven.txt`"],e:"No Gradle, o equivalente é o build.gradle."},
+ {q:"Para que serve um mock do Mockito num teste?",o:["Substituir uma dependência por um objeto falso controlado","Deixar o teste mais lento","Gerar a documentação","Compilar o projeto"],e:"Assim você testa só a sua classe, sem depender de banco, rede ou e-mail de verdade."},
+ {q:"Por que usar `PreparedStatement` com `?` no JDBC?",o:["Protege contra SQL injection","É a única forma de fazer SELECT","Cria as tabelas automaticamente","Dispensa o banco de dados"],e:"Os valores são enviados separados do SQL, então um texto malicioso nunca vira comando."},
+ {q:"Qual anotação do Spring transforma uma classe num controller que devolve JSON?",o:["`@RestController`","`@Entity`","`@Test`","`@Override`"],e:"@Entity é da JPA (tabelas), @Test é do JUnit e @Override marca um método sobrescrito."}],
+logica:[
+ {q:'Quantas vezes o laço for (let i = 0; i < 3; i++) executa o bloco?',o:['3','2','4','Infinitas'],e:'i vale 0, 1 e 2. Quando i chega a 3, a condição deixa de ser verdadeira e o laço para.'},
+ {q:'Quanto vale 7 / 2 em JavaScript?',o:['3.5','3','4','3.0'],e:'Diferente de outras contas, a divisão em JavaScript guarda a parte decimal. Para arredondar para baixo, use Math.floor.'},
+ {q:'O que é um algoritmo?',o:['Uma sequência finita de passos que resolve um problema','Uma linguagem de programação','Um tipo de computador','Um erro no código'],e:'Uma receita de bolo é um algoritmo. Programas são algoritmos escritos numa linguagem que o computador entende.'},
+ {q:'Quanto vale `10 % 3`?',o:['1','3','3.33','0'],e:'% é o resto da divisão: 10 dividido por 3 dá 3 e sobra 1.'},
+ {q:'O que causa um loop infinito?',o:['Uma condição de repetição que nunca fica falsa','Usar if dentro de for','Um número muito grande','Esquecer o ponto e vírgula'],e:'Algo dentro do laço precisa aproximar o fim, como um contador que aumenta.'},
+ {q:'No FizzBuzz, por que testar o 15 antes do 3 e do 5?',o:['Porque 15 também é múltiplo de 3 e de 5','Porque 15 é o maior','Porque o computador lê de baixo para cima','Não faz diferença'],e:'As condições são testadas em ordem: a primeira verdadeira ganha.'}],
+internet:[
+ {q:'Qual é a porta padrão do HTTPS?',o:['443','80','8080','21'],e:'A porta 80 é do HTTP sem criptografia. O HTTPS usa a 443 por padrão.'},
+ {q:'Qual é a principal função do HTTPS?',o:['Criptografar os dados entre o navegador e o servidor','Deixar o site mais rápido','Substituir o DNS','Criar o HTML da página'],e:'Ele impede que terceiros na rede leiam ou alterem o que é enviado.'},
+ {q:'Qual a função do DNS?',o:['Traduzir nomes de domínio em endereços IP','Criptografar a conexão','Guardar senhas','Desenhar a página'],e:'O DNS é a agenda de contatos da internet: nome → número.'},
+ {q:'O que significa o status 404?',o:['Não encontrado','Erro no servidor','Sucesso','Sem permissão'],e:'4xx são erros de quem pediu; 404 é o recurso que não existe.'},
+ {q:'Qual método HTTP se usa para buscar uma página?',o:['`GET`','`POST`','`DELETE`','`PUT`'],e:'GET busca; POST envia algo novo; PUT/PATCH atualiza; DELETE apaga.'},
+ {q:'Onde roda o back-end?',o:['No servidor','No navegador do usuário','No DNS','No banco de dados'],e:'O back-end roda no servidor e conversa com o banco de dados; o front-end roda no navegador.'}],
+terminal:[
+ {q:'Qual comando cria uma nova branch e já entra nela?',o:['git switch -c nome','git push nome','git merge nome','git log nome'],e:'O -c do switch cria a branch. Depois, git push -u origin nome envia para o GitHub.'},
+ {q:'O que git status mostra?',o:['Arquivos modificados, preparados e não rastreados','O histórico completo de commits','A senha do GitHub','O tamanho do projeto'],e:'É o comando para ver o estado atual antes de fazer um add ou um commit.'},
+ {q:'Qual comando mostra em que pasta você está?',o:['`pwd`','`ls`','`cd`','`mkdir`'],e:'pwd = print working directory. ls lista, cd entra, mkdir cria.'},
+ {q:'Qual a ordem certa para salvar uma mudança no GitHub?',o:['`git add`, `git commit`, `git push`','`git push`, `git add`, `git commit`','`git commit`, `git push`, `git add`','`git init`, `git push`, `git add`'],e:'Prepara, salva localmente, envia.'},
+ {q:'Para que serve uma branch?',o:['Trabalhar numa linha paralela sem afetar a main','Apagar commits antigos','Publicar o site','Guardar senhas'],e:'Cada funcionalidade nova ganha sua branch, que depois é juntada com merge ou pull request.'},
+ {q:'O que nunca deve ir para um commit?',o:['Senhas e chaves de API','O README','Arquivos CSS','Imagens do site'],e:'O histórico guarda tudo, mesmo o que for apagado depois. Use o .gitignore.'}],
+estudar:[
+ {q:'Qual é a melhor forma de revisar um assunto para fixá-lo?',o:['Revisar em intervalos crescentes, como 1 dia, 1 semana e 1 mês','Reler tudo no mesmo dia','Nunca revisar, basta entender na aula','Revisar só na véspera da prova'],e:'A revisão espaçada combate o esquecimento de forma bem mais eficiente que a releitura concentrada.'},
+ {q:'Ao pedir ajuda, o que aumenta as chances de uma resposta rápida?',o:['Mostrar o que você tentou, a mensagem de erro e um trecho mínimo do código','Enviar só “não funciona”','Mandar o projeto inteiro sem contexto','Perguntar apenas por áudio'],e:'Contexto claro permite reproduzir o problema sem precisar adivinhar nada.'},
+ {q:'Qual a forma mais eficiente de aprender programação?',o:['Praticar escrevendo código e criando projetos próprios','Assistir a muitos vídeos sem pausar','Decorar a documentação','Estudar dez horas seguidas uma vez por semana'],e:'Prática ativa e constância vencem consumo passivo.'},
+ {q:'A mensagem `Cannot read properties of null` geralmente indica que:',o:['O `querySelector` não encontrou o elemento','Falta uma vírgula','O CSS está errado','A internet caiu'],e:'Confira o seletor e se o script roda depois do HTML (use defer).'},
+ {q:'Qual a melhor forma de usar IA enquanto aprende?',o:['Pedir explicações e entender cada linha antes de usar','Copiar o código gerado sem ler','Nunca usar','Pedir para fazer todos os exercícios'],e:'Se você não consegue explicar o código, ainda não aprendeu.'},
+ {q:'O que é a técnica Pomodoro?',o:['Blocos de foco de 25 minutos com pausas curtas','Estudar só de manhã','Um editor de código','Uma linguagem de programação'],e:'25 minutos de foco, 5 de pausa, e uma pausa longa a cada quatro ciclos.'}],
+carreira:[
+ {q:'Por que é bom fazer perguntas no final da entrevista?',o:['Mostra interesse e ajuda a entender o time e o dia a dia','É obrigatório por lei','Serve para testar o entrevistador','Não tem nenhuma utilidade'],e:'Perguntas sobre processos, revisão de código e rotina mostram que você está pensando em como seria trabalhar ali.'},
+ {q:'Qual cuidado ajuda o currículo a passar na triagem automática?',o:['Usar as mesmas palavras-chave da descrição da vaga','Escrever tudo em inglês','Citar apenas empresas antigas','Incluir uma foto grande'],e:'Muitos sistemas filtram currículos pelos termos da vaga. Adapte o texto com honestidade, sem inventar experiência.'},
+ {q:'Qual área cuida das interfaces que o usuário vê no navegador?',o:['Front-end','Back-end','DevOps','Banco de dados'],e:'Front-end é a interface; back-end é o servidor; DevOps cuida da infraestrutura.'},
+ {q:'O que mais conta num portfólio de iniciante?',o:['Poucos projetos bem feitos, no ar e explicados','Muitos projetos pela metade','Só certificados','Código sem README'],e:'Três a cinco projetos completos, com link e explicação, valem mais que vinte inacabados.'},
+ {q:'O que significa STAR, usado em entrevistas comportamentais?',o:['Situação, Tarefa, Ação e Resultado','Estudo, Teste, Análise, Revisão','Uma linguagem de programação','Uma nota de avaliação'],e:'Uma estrutura para contar experiências de forma clara e completa.'},
+ {q:'Na entrevista técnica, quando você não sabe a resposta, o melhor é:',o:['Explicar como você descobriria','Inventar uma resposta','Ficar em silêncio','Mudar de assunto'],e:'Mostrar raciocínio e honestidade conta mais que acertar tudo.'}]
+});
+const KEY='curso-html-css:feitas';
+let done=[];
+try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+const mods=[...document.querySelectorAll('.mod')];
+const lessons=[...document.querySelectorAll('.les')];
+const pgs=[...document.querySelectorAll('.pg')];
+
+document.getElementById('stats').innerHTML=[[mods.length,T('módulos')],[lessons.length,T('aulas')],[pgs.length,T('editores ao vivo')],[Object.values(QZ).flat().length,T('perguntas de quiz')],[PROJ.length,{en:'projects',es:'proyectos'}[LANG]||'projetos']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('weeks').innerHTML=WEEKS.map(([w,t,p])=>`<div class="wk"><b>${w}</b><div class="bar${p?' pj':''}">${t}</div></div>`).join('');
+const PROJ_GO=['proj-perfil','proj-receitas','proj-landing','proj-portfolio'];
+document.getElementById('pgrid').innerHTML=PROJ.map((p,i)=>`<a class="pj" href="#${PROJ_GO[i]}"><span class="lv">${p.n}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><span class="ir">${T('Ver o módulo →')}</span></a>`).join('');
+
+let refresh=()=>{};
+const QKEY='curso-html-css:quiz';
+let ans={};
+try{ans=JSON.parse(localStorage.getItem(QKEY)||'{}')||{}}catch(e){}
+const saveQ=()=>{try{localStorage.setItem(QKEY,JSON.stringify(ans))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+mods.forEach(m=>{
+ const qs=QZ[m.id];if(!qs)return;
+ const box=document.createElement('div');box.className='quiz';
+ m.querySelector('.wrap').appendChild(box);
+ const draw=()=>{
+  let right=0,answered=0;
+  box.innerHTML=`<h3>${T('Quiz')}: ${esc(m.dataset.t)}</h3><p>${T('Responda para fixar o conteúdo. A explicação aparece depois de cada resposta.')}</p>`+qs.map((q,qi)=>{
+   const id=m.id+':'+qi,a=ans[id],n=q.o.length,rot=(qi*3+m.id.length)%n;
+   const order=q.o.map((_,i)=>(i+rot)%n);
+   if(a!==undefined){answered++;if(a===0)right++}
+   return `<div class="q"><p class="qt">${qi+1}. ${fmt(q.q)}</p><div class="opts" role="group" aria-label="${T('Opções da pergunta {0}',qi+1)}">${order.map(i=>`<button type="button" data-q="${qi}" data-i="${i}" ${a!==undefined?'disabled':''} class="${a!==undefined&&i===0?'right':a===i?'wrong':''}">${fmt(q.o[i])}</button>`).join('')}</div>${a!==undefined?`<p class="fb" role="status">${a===0?'<b>'+T('Certo!')+'</b>':'<b class="no">'+T('Não foi dessa vez.')+'</b>'} ${fmt(q.e)}</p>`:''}</div>`;
+  }).join('')+`<div class="qs"><span>${answered<qs.length?T('{0} de {1} respondidas',answered,qs.length):T('Você acertou {0} de {1}',right,qs.length)+(right===qs.length?T('. Mandou bem!'):'')}</span>${answered?'<button type="button" class="redo">'+T('Refazer quiz')+'</button>':''}</div>`;
+ };
+ box.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('redo')){qs.forEach((_,qi)=>delete ans[m.id+':'+qi]);saveQ();draw();refresh();box.querySelector('.opts button')?.focus();return}
+  const qi=+b.dataset.q;ans[m.id+':'+qi]=+b.dataset.i;saveQ();draw();refresh();
+  box.querySelectorAll('.q')[qi].querySelector('.fb')?.focus?.();
+ });
+ draw();
+});
+
+const trail=document.getElementById('trail'),mgrid=document.getElementById('mgrid'),go=document.getElementById('go');
+const info=m=>{const ls=[...m.querySelectorAll('.les')],d=ls.filter(l=>done.includes(l.id)).length,q=QZ[m.id]||[];
+ const qa=q.filter((_,i)=>ans[m.id+':'+i]!==undefined).length,qr=q.filter((_,i)=>ans[m.id+':'+i]===0).length;
+ return {ls,d,q:q.length,qa,qr,ok:ls.length&&d===ls.length}};
+let cur=null;
+const core=mods.filter(m=>!m.dataset.g),extra=mods.filter(m=>m.dataset.g);
+const nextMod=()=>core.find(m=>!info(m).ok);
+const drawCards=()=>{
+ const nx=nextMod(),any=done.length>0;
+ const card=m=>{const i=info(m);
+  const lab=m.querySelector('.mh .n').textContent,num=lab.replace(/\D+/g,''),tl=(m.dataset.g?'E':'')+(num||lab.charAt(0));
+  return `<a class="mc${i.ok?' ok':''}${any&&m===nx?' nx':''}" href="/${m.id}/"><span class="hd"><span class="tile" aria-hidden="true">${tl}</span><span class="n">${i.q?T('{0} aulas · quiz de {1} perguntas',i.ls.length,i.q):T('{0} aulas',i.ls.length)}</span></span><h3>${esc(m.querySelector('.mh h2').textContent)}</h3><p>${esc(m.querySelector('.mh p').textContent)}</p><div class="ft"><span><span>${T('{0} de {1} concluídas',i.d,i.ls.length)}</span><span>${i.qa?T('Quiz: {0} de {1}',i.qr,i.q):T('Quiz pendente')}</span></span><div class="tr"><div class="fi" style="width:${Math.round(i.d/i.ls.length*100)}%"></div></div></div></a>`};
+ mgrid.innerHTML=core.map(card).join('');document.getElementById('xgrid').innerHTML=extra.map(card).join('');
+ if(any&&nx){const l=info(nx).ls.find(l=>!done.includes(l.id));go.href='#'+(l?l.id:nx.id);go.textContent=T('Continuar: ')+nx.dataset.t}
+ else if(any){go.href='#projetos';go.textContent=T('Ir para os projetos')}
+ else{go.href='#comece';go.textContent=T('Começar o curso')}
+};
+const drawTrail=()=>{
+ trail.innerHTML=cur?`<a href="#modulos">${T('← Todos os módulos')}</a><a href="#${cur.id}" aria-current="page">${esc(cur.querySelector('.mh .n').textContent)}: ${esc(cur.dataset.t)}</a>`:
+  TR([['plano','Plano de estudos','As 11 semanas do curso, com a ordem sugerida dos módulos e dos projetos.'],['modulos','Módulos','Os 22 módulos, do HTML básico ao JavaScript e ao Java, com aulas, quizzes e exercícios.'],['projetos','Projetos','Quatro projetos guiados e o portfólio final, com exemplos e correção.']]).map(([h,t,d])=>`<a href="#${h}" data-info="${d}">${t}</a>`).join('');
+ const p=Math.round(lessons.filter(l=>done.includes(l.id)).length/lessons.length*100);
+ document.getElementById('fill').style.width=p+'%';
+ document.getElementById('pct').textContent=T('{0}% concluído',p);
+};
+const drawSide=()=>{mods.forEach(m=>{const sd=m.querySelector('.side');if(!sd)return;const i=info(m);
+ sd.innerHTML=`<p class="sn">${esc(m.querySelector('.mh .n').textContent)}</p><p class="st">${esc(m.dataset.t)}</p><div class="sp"><div class="tr"><div class="fi" style="width:${Math.round(i.d/i.ls.length*100)}%"></div></div><span>${T('{0} de {1}',i.d,i.ls.length)}</span></div><ol>${i.ls.map((l,k)=>`<li><a href="#${l.id}" class="${done.includes(l.id)?'ok':''}${l.classList.contains('shut')?'':' op'}"><span class="d">${done.includes(l.id)?'✓':k+1}</span><span>${esc(l.querySelector('.tt').textContent)}</span></a></li>`).join('')}</ol><div class="ext">${m.querySelector('.ex')?`<a href="#${m.id}-ex"><span class="d">✎</span><span>${T('Exercício')}</span></a>`:''}${m.querySelector('.quiz')?`<a href="#${m.id}-quiz"><span class="d">?</span><span>${T('Quiz')}${i.qa?': '+T('{0} de {1}',i.qr,i.q):''}</span></a>`:''}</div>`;})};
+refresh=()=>{drawCards();drawTrail();drawSide()};
+
+/* módulo 1: VS Code primeiro */
+{
+ const cw=document.querySelector('#comece .wrap');
+ if(cw){
+  const hdr=cw.querySelector(':scope > .mh');
+  const vsMh=[...cw.querySelectorAll(':scope > .mh')].find(x=>x!==hdr);
+  const vsLes=[...cw.querySelectorAll(':scope > .les')].filter(l=>l.id.startsWith('vs-'));
+  let at=hdr;
+  if(vsMh){at.after(vsMh);at=vsMh}
+  vsLes.forEach(l=>{at.after(l);at=l});
+ }
+}
+
+/* aulas em blocos */
+lessons.forEach(l=>{
+ const h=l.querySelector('h3'),n=[...l.parentElement.querySelectorAll('.les')].indexOf(l)+1;
+ const body=document.createElement('div');body.className='lb';body.id=l.id+'-c';
+ while(h.nextSibling)body.appendChild(h.nextSibling);
+ const t=h.textContent;
+ h.innerHTML=`<button type="button" class="lh" aria-expanded="false" aria-controls="${l.id}-c"><span class="nb">${n}</span><span class="tt"></span><span class="ch" aria-hidden="true"></span></button>`;
+ h.querySelector('.tt').textContent=t;
+ l.appendChild(body);l.classList.add('shut');
+ const hb=h.querySelector('.lh');
+ hb.addEventListener('click',()=>{const open=l.classList.toggle('shut');hb.setAttribute('aria-expanded',!open);drawSide()});
+ const b=document.createElement('button');b.type='button';b.className='done';
+ const set=()=>{const on=done.includes(l.id);b.setAttribute('aria-pressed',on);b.textContent=on?T('Aula concluída'):T('Marcar aula como concluída');l.classList.toggle('ok',on)};
+ b.addEventListener('click',()=>{done=done.includes(l.id)?done.filter(x=>x!==l.id):[...done,l.id];save();set();refresh()});
+ set();body.appendChild(b);
+});
+const openLes=(l,on=true)=>{l.classList.toggle('shut',!on);l.querySelector('.lh').setAttribute('aria-expanded',on);if(typeof drawSide==='function')drawSide()};
+
+/* barra e navegação de cada módulo */
+mods.forEach(m=>{
+ const w=m.querySelector('.wrap');
+ const bar=document.createElement('div');bar.className='mbar';
+ bar.innerHTML=`<a class="pill" href="#modulos">${T('← Todos os módulos')}</a><button type="button" class="pill">${T('Abrir todas as aulas')}</button>`;
+ const tg=bar.querySelector('button');
+ tg.addEventListener('click',()=>{const ls=[...m.querySelectorAll('.les')],open=ls.some(l=>l.classList.contains('shut'));ls.forEach(l=>openLes(l,open));tg.textContent=open?T('Fechar todas as aulas'):T('Abrir todas as aulas')});
+ w.prepend(bar);
+ const col=document.createElement('div');col.className='mcol';
+ [...w.children].filter(c=>c!==bar).forEach(c=>col.appendChild(c));
+ const side=document.createElement('aside');side.className='side';side.setAttribute('aria-label',T('Aulas deste módulo'));
+ w.append(side,col);
+ const ex=col.querySelector('.ex'),qz=col.querySelector('.quiz');if(ex)ex.id=m.id+'-ex';if(qz)qz.id=m.id+'-quiz';
+ const grp=window.MOD_LIST?window.MOD_LIST.filter(x=>!x.g===!m.dataset.g).map(x=>({id:x.id,dataset:{t:T(x.t)},h:'/'+x.id+'/'})):(m.dataset.g?extra:core),k=grp.findIndex(x=>x.id===m.id),pv=grp[k-1],nx=grp[k+1],nav=document.createElement('nav');nav.className='mnav';nav.setAttribute('aria-label',T('Módulo anterior e próximo'));
+ nav.innerHTML=(pv?`<a href="${pv.h||'#'+pv.id}"><small>${T('← Módulo anterior')}</small><b>${esc(pv.dataset.t)}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="${nx.h||'#'+nx.id}"><small>${T('Próximo módulo →')}</small><b>${esc(nx.dataset.t)}</b></a>`:`${m.dataset.g?'<a class="nx" href="#glossario"><small>'+T('Fim dos essenciais →')+'</small><b>'+T('Glossário do iniciante')+'</b></a>':'<a class="nx" href="#projetos"><small>'+T('Fim dos módulos →')+'</small><b>'+T('Projetos práticos')+'</b></a>'}`);
+ col.appendChild(nav);
+});
+
+const GL=TR([['Algoritmo','Sequência finita de passos que resolve um problema.'],['API','Interface que um sistema oferece para outros programas pedirem dados ou ações, geralmente respondendo em JSON.'],['Back-end','A parte do sistema que roda no servidor: regras, login, pagamentos, acesso ao banco de dados.'],['Banco de dados','Sistema que guarda informações de forma organizada, como usuários e pedidos.'],['Biblioteca','Código pronto, feito por outras pessoas, que você usa no seu projeto para não reinventar a roda.'],['Branch','Linha paralela de trabalho no Git, para mexer no código sem afetar a versão principal.'],['Bug','Defeito no programa, que faz ele se comportar diferente do esperado.'],['Cache','Cópia guardada de um arquivo ou dado para carregar mais rápido da próxima vez.'],['CDN','Rede de servidores espalhados pelo mundo que entrega arquivos a partir do mais próximo do usuário.'],['Commit','Um ponto salvo no histórico do Git, com uma mensagem descrevendo a mudança.'],['Compilar','Traduzir o código escrito por pessoas para uma forma que o computador executa.'],['Cookie','Pequeno dado que um site guarda no navegador, por exemplo para lembrar que você está logado.'],['CRUD','Criar, ler, atualizar e apagar: as quatro operações básicas com dados.'],['CSS','Linguagem que define a aparência das páginas: cores, fontes, espaços e layout.'],['Debug','Depurar: investigar e corrigir erros no código.'],['Deploy','Publicar o código num servidor para que as pessoas possam usar.'],['DevTools','Ferramentas de desenvolvedor do navegador, abertas com F12.'],['DNS','Sistema que traduz nomes de domínio em endereços IP.'],['DOM','Representação da página HTML como uma árvore de objetos que o JavaScript pode ler e alterar.'],['Domínio','O nome de um site, como exemplo.com.br.'],['Framework','Estrutura pronta que define como organizar o projeto e oferece muitas funções, como React ou Angular.'],['Front-end','A parte do sistema que roda no navegador ou no app: a interface que o usuário vê.'],['Full stack','Pessoa ou trabalho que cobre front-end e back-end.'],['Função','Bloco de código com nome, que recebe dados, faz algo e pode devolver um resultado.'],['Git','Ferramenta de versionamento que guarda o histórico de mudanças do código.'],['GitHub','Site que hospeda repositórios Git e facilita o trabalho em equipe.'],['Hospedagem','Serviço que mantém os arquivos do seu site num servidor ligado o tempo todo.'],['HTML','Linguagem de marcação que define a estrutura e o conteúdo das páginas.'],['HTTP / HTTPS','Protocolo de comunicação entre navegador e servidor; o S indica conexão criptografada.'],['IDE / editor','Programa para escrever código, como o VS Code.'],['IP','Endereço numérico de um computador na rede.'],['JavaScript','Linguagem de programação que dá comportamento e interatividade às páginas.'],['JSON','Formato de texto para trocar dados, parecido com objetos de JavaScript.'],['Loop','Laço de repetição: um bloco de código que executa várias vezes.'],['Merge','Juntar as mudanças de uma branch em outra.'],['Open source','Código aberto: software cujo código qualquer pessoa pode ver, usar e contribuir.'],['Pull request','Pedido para juntar uma branch na principal, onde o código é revisado pela equipe.'],['Repositório','A pasta de um projeto versionada pelo Git, com todo o histórico.'],['Responsivo','Que se adapta bem a qualquer tamanho de tela.'],['SEO','Otimização para buscadores: práticas que ajudam o site a aparecer no Google.'],['Servidor','Computador que fica ligado respondendo pedidos de outros computadores.'],['Stack','O conjunto de tecnologias usadas num projeto ou por uma pessoa.'],['Status code','Número que o servidor devolve indicando o resultado do pedido, como 200 ou 404.'],['Terminal','Programa para controlar o computador digitando comandos.'],['UI','Interface do usuário: o visual de telas, botões e elementos.'],['URL','Endereço completo de um recurso na web.'],['UX','Experiência do usuário: o quanto um produto é fácil e agradável de usar.'],['Variável','Espaço com nome que guarda um valor no programa.'],['Versionamento','Controle do histórico de mudanças de um projeto, para poder voltar atrás e trabalhar em equipe.'],['Viewport','A área visível da página na tela do aparelho.']]).sort((a,b)=>a[0].localeCompare(b[0],LANG));
+const gl=document.getElementById('glist'),gs=document.getElementById('gsearch'),gc=document.getElementById('gcount');
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const drawGl=()=>{const q=norm(gs.value.trim());const r=GL.filter(([t,d])=>!q||norm(t+' '+d).includes(q));
+ gl.innerHTML=r.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+ gc.textContent=r.length?`${r.length} ${r.length>1?T('termos'):T('termo')}`:T('Nenhum termo encontrado. Tente outra palavra.')};
+gs.addEventListener('input',drawGl);drawGl();
+
+/* rotas pelo # */
+const route=()=>{
+ const id=decodeURIComponent(location.hash.slice(1))||window.PAGE_MOD||'',el=id&&document.getElementById(id),m=el&&el.closest('.mod');
+ if(window.PAGE_MOD&&(!m||m.id!==window.PAGE_MOD)){const h=location.hash.slice(1);location.replace((window.MOD_LIST||[]).some(x=>x.id===h)?'/'+h+'/':'/'+location.hash);return}
+ if(!window.PAGE_MOD&&m&&location.protocol!=='file:'){location.replace('/'+m.id+'/'+(el!==m?'#'+id:''));return}
+ for(let d=el&&el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
+ mods.forEach(x=>x.classList.toggle('cur',x===m));
+ document.body.classList.toggle('vm',!!m);
+ cur=m||null;drawTrail();
+ if(m){
+  const l=el.closest('.les');
+  if(l)openLes(l);
+  else if(![...m.querySelectorAll('.les')].some(x=>!x.classList.contains('shut'))){const f=info(m).ls.find(x=>!done.includes(x.id))||m.querySelector('.les');if(f)openLes(f)}
+  requestAnimationFrame(()=>{if(l)l.scrollIntoView();else if(el!==m)el.scrollIntoView();else window.scrollTo(0,0)});
+ }else if(el){requestAnimationFrame(()=>el.scrollIntoView())}
+};
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('.side a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
+drawCards();drawSide();route();
+
+const copy=async(text,btn)=>{try{await navigator.clipboard.writeText(text);const o=btn.textContent;btn.textContent=T('Copiado!');setTimeout(()=>btn.textContent=o,1500)}catch(e){btn.textContent=T('Selecione e copie')}};
+document.querySelectorAll('.cb').forEach(c=>{
+ const b=document.createElement('button');b.type='button';b.className='sm cp';b.textContent=T('Copiar');
+ b.addEventListener('click',()=>copy(c.querySelector('pre').textContent,b));c.appendChild(b);
+});
+
+const BASE='<style>html{color-scheme:light}body{font:16px/1.5 system-ui,sans-serif;margin:16px;color:#111;background:#fff}</style>';
+const LOG='<script>(function(){var b=document.createElement("pre");b.setAttribute("aria-label","Console");b.style.cssText="margin:16px 0 0;padding:10px 12px;background:#0a1635;color:#e6ebff;border-radius:8px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap";b.textContent="Console";function out(a,err){var l=document.createElement("div");l.textContent=(err?"✖ ":"› ")+a.map(function(x){if(typeof x==="string")return x;try{return JSON.stringify(x)}catch(e){return String(x)}}).join(" ");if(err)l.style.color="#ff8fb8";b.appendChild(l)}console.log=function(){out([].slice.call(arguments))};window.onerror=function(m,s,ln){out([m+(ln?" ('+T('linha')+' "+ln+")":"")],1)};document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(b)})})()<\/script>';
+pgs.forEach(pg=>{
+ const ta=pg.querySelector('textarea'),orig=ta.value;
+ const bar=document.createElement('div');bar.className='bar';
+ bar.innerHTML=`<span></span><button type="button" class="sm">${T('Resetar')}</button><button type="button" class="sm">${T('Copiar')}</button>`;
+ bar.querySelector('span').textContent=pg.dataset.title||T('Editor ao vivo');
+ const pv=document.createElement('div');pv.className='pv';
+ const fr=document.createElement('iframe');fr.title=T('Resultado do código');const js=pg.hasAttribute('data-js');fr.setAttribute('sandbox',js?'allow-scripts allow-forms':'');
+ pv.appendChild(fr);pg.prepend(bar);pg.appendChild(pv);
+ let t;const run=()=>{fr.srcdoc=BASE+(js?LOG:'')+ta.value};
+ ta.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,250)});
+ ta.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');run()}if(e.key==='Escape')ta.blur()});
+ const [rb,cb]=bar.querySelectorAll('button');
+ rb.addEventListener('click',()=>{ta.value=orig;run()});
+ cb.addEventListener('click',()=>copy(ta.value,cb));
+ run();
+});
+
+const fx=document.getElementById('fx'),code=document.getElementById('fxcode');
+const ids=['f-dir','f-jc','f-ai','f-wr','f-gap'].map(i=>document.getElementById(i));
+const flex=()=>{
+ const [d,j,a,w,g]=ids.map(i=>i.value);
+ Object.assign(fx.style,{flexDirection:d,justifyContent:j,alignItems:a,flexWrap:w,gap:g+'px'});
+ code.textContent=`.container {\n  display: flex;\n  flex-direction: ${d};\n  justify-content: ${j};\n  align-items: ${a};\n  flex-wrap: ${w};\n  gap: ${g}px;\n}`;
+};
+if(fx&&ids.every(Boolean)){ids.forEach(i=>i.addEventListener('input',flex));flex()}
+}
+</script>
+<script>if(window.LANG&&LANG!=='pt'){const h=document.querySelector('#responsivo .mh h2');if(h)document.title=h.textContent+T(": aulas e exercícios grátis")+' | Aprenda HTML'}</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="d4895f48-cddd-46ea-b49a-6bc987454f0e" data-app-host="app.netlify.com" data-account-tier="free"></script>
