@@ -1099,8 +1099,8 @@ body.locked > :not(#gate){display:none!important}
 </article>
 
 <article class="les" id="m1-elementos-novos">
-<h3>Elementos novos ainda em teste: hgroup, search e portal</h3>
-<p>A <code>hgroup</code> agrupa um título principal com seu subtítulo. A <code>search</code> marca uma área de busca do site. A <code>portal</code> permite carregar outra página com transição, mas ainda é experimental e não tem suporte em todos os navegadores. Use as duas primeiras; deixe a <code>portal</code> de lado.</p>
+<h3>Elementos recentes: hgroup e search</h3>
+<p>A <code>hgroup</code> agrupa um título com o seu subtítulo, escrito num <code>p</code> logo abaixo. A <code>search</code>, criada em 2023, marca a área de busca do site e já funciona nos navegadores atuais. Leitores de tela a anunciam como uma região de busca.</p>
 <div class="cb"><pre><code>&lt;hgroup&gt;
   &lt;h1&gt;Guia de Paraty&lt;/h1&gt;
   &lt;p&gt;História e praias&lt;/p&gt;
@@ -1112,6 +1112,7 @@ body.locked > :not(#gate){display:none!important}
     &lt;button&gt;Buscar&lt;/button&gt;
   &lt;/form&gt;
 &lt;/search&gt;</code></pre></div>
+<div class="tip"><p>Em artigos antigos você pode encontrar a <code>portal</code>, que carregaria outra página com transição. Ela foi abandonada e não vai virar padrão. Para animar a troca entre páginas, o caminho atual é a View Transitions API.</p></div>
 <h4>Desafio</h4>
 <p>Crie um cabeçalho com <code>hgroup</code> para o título "Receitas" e o subtítulo "Da família".</p>
 <details><summary>Ver uma solução</summary>

@@ -918,6 +918,20 @@ body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
 </style></textarea>
 </div>
 <p>Para imagem de fundo: <code>background-image: url(img/fundo.jpg)</code> com <code>background-size: cover</code> e <code>background-position: center</code>. Há também <code>radial-gradient</code>, <code>outline</code> (borda que não ocupa espaço) e <code>opacity</code>.</p>
+<h4>Desafio</h4>
+<p>Faça um botão com fundo em degradê de azul para roxo, cantos bem arredondados e uma sombra que cresce quando o mouse passa por cima.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.botao {
+  padding: 12px 24px;
+  color: white;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2347a8, #7c3aed);
+  box-shadow: 0 4px 10px rgb(0 0 0 / .2);
+  transition: box-shadow .2s;
+}
+.botao:hover { box-shadow: 0 8px 20px rgb(0 0 0 / .3); }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-sombras">

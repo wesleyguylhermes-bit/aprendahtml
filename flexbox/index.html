@@ -1001,7 +1001,14 @@ body.locked > :not(#gate){display:none!important}
 </nav>
 
 <div class="cards">
-  <article><h3>Básico</h3><p>Pouco texto.</p><a href="#">Assinar</a></article>
+  <article><h3>Básico</h3><p>Pouco texto.</p><a href="#">Assinar</a><h4>Desafio</h4>
+<p>Na barra com título e ações, como deixar os botões colados à direita sem usar <code>justify-content</code>?</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.barra { display: flex; align-items: center; }
+.acoes { margin-left: auto; }</code></pre></div>
+<p>A margem automática ocupa todo o espaço livre antes do elemento e o empurra para o fim da linha.</p>
+</details>
+</article>
   <article><h3>Pro</h3><p>Um texto bem maior, que ocupa várias linhas para mostrar que o botão continua alinhado embaixo.</p><a href="#">Assinar</a></article>
   <article><h3>Equipe</h3><p>Texto médio aqui.</p><a href="#">Assinar</a></article>
 </div>

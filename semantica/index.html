@@ -729,6 +729,7 @@ body.locked > :not(#gate){display:none!important}
 
 <article class="les" id="a-estrutura">
 <h3>Montando uma página semântica</h3>
+<p>Uma página semântica divide o conteúdo em regiões com significado: <code>header</code> para o topo, <code>nav</code> para os links de navegação, <code>main</code> para o conteúdo principal (um por página), <code>article</code> para um conteúdo que faz sentido sozinho e <code>footer</code> para o rodapé. Mexa no exemplo: a aparência quase não muda, mas leitores de tela e buscadores passam a entender cada parte.</p>
 <div class="pg" data-title="Estrutura semântica">
 <textarea spellcheck="false" aria-label="Código: estrutura semântica">
 <header>
@@ -746,7 +747,22 @@ body.locked > :not(#gate){display:none!important}
     <blockquote>
       <p>A melhor hora para começar foi ontem. A segunda melhor é agora.</p>
     </blockquote>
-  </article>
+  <h4>Desafio</h4>
+<p>Acrescente ao exemplo uma área com links para outros posts. Qual elemento usar, e onde colocá-lo?</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;main&gt;
+  &lt;article&gt; ... &lt;/article&gt;
+  &lt;aside&gt;
+    &lt;h2&gt;Outros posts&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Meu primeiro site no ar&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;O que aprendi com CSS Grid&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</code></pre></div>
+<p>A <code>aside</code> guarda conteúdo relacionado, mas secundário. Ela pode ficar dentro do <code>main</code>, ao lado do <code>article</code>.</p>
+</details>
+</article>
 
   <aside>
     <h2>Sobre a autora</h2>
@@ -796,6 +812,11 @@ body.locked > :not(#gate){display:none!important}
 </pre></textarea>
 </div>
 <p>O visitante quase não vê diferença, mas leitores de tela, tradutores e buscadores entendem melhor o conteúdo.</p>
+<h4>Desafio</h4>
+<p>Marque esta frase com as tags certas: “Aperte Ctrl+C para copiar, como ensina o livro Aprenda HTML.”</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p&gt;Aperte &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;C&lt;/kbd&gt; para copiar, como ensina o livro &lt;cite&gt;Aprenda HTML&lt;/cite&gt;.&lt;/p&gt;</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-titulos">

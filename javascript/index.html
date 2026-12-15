@@ -967,6 +967,14 @@ const resultado = numeros
 </script></textarea>
 </div>
 <p><code>toLocaleString("pt-BR", ...)</code> formata números e moedas no padrão brasileiro, com vírgula e “R$”. Também funciona com datas: <code>new Date().toLocaleDateString("pt-BR")</code>.</p>
+<h4>Desafio</h4>
+<p>Continue o código da aula: calcule o valor total do estoque (preço vezes quantidade de cada produto) e mostre o resultado em reais.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>const totalEstoque = produtos.reduce((soma, p) =&gt; soma + p.preco * p.estoque, 0);
+console.log(totalEstoque.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
+// R$ 1.198,40</code></pre></div>
+<p>O <code>reduce</code> passa por todos os produtos somando o valor de cada um. O zero no fim é o valor inicial da soma.</p>
+</details>
 </article>
 
 <article class="les" id="m12-desestruturacao">

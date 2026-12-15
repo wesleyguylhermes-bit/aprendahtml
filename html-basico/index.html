@@ -959,6 +959,21 @@ Pão        R$ 1,50
   <dd>Cerca de 180 °C.</dd>
 </dl></textarea>
 </div>
+<h4>Desafio</h4>
+<p>Monte a lista de compras de uma festa: uma lista sem ordem com três seções (Bebidas, Comidas e Decoração), cada uma com uma lista dentro.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;ul&gt;
+  &lt;li&gt;Bebidas
+    &lt;ul&gt;&lt;li&gt;Suco&lt;/li&gt;&lt;li&gt;Água&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Comidas
+    &lt;ul&gt;&lt;li&gt;Salgadinhos&lt;/li&gt;&lt;li&gt;Bolo&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Decoração
+    &lt;ul&gt;&lt;li&gt;Balões&lt;/li&gt;&lt;li&gt;Faixa&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="m1-listas-aninhadas">
@@ -1110,7 +1125,7 @@ Pão        R$ 1,50
 
 <article class="les" id="m1-nova-aba">
 <h3>Abrir links em nova aba com segurança</h3>
-<p>Com <code>target="_blank"</code>, o link abre em outra aba. Sempre que usar essa opção, acrescente <code>rel="noopener"</code>, que impede a página nova de controlar a sua aba original.</p>
+<p>Com <code>target="_blank"</code>, o link abre em outra aba. Os navegadores atuais já impedem que a página nova controle a sua aba original, mas acrescentar <code>rel="noopener"</code> continua sendo uma boa prática: deixa a intenção clara e protege quem usa navegadores antigos.</p>
 <div class="cb"><pre><code>&lt;a href="https://www.w3.org" target="_blank" rel="noopener"&gt;
   Site do W3C (abre em nova aba)
 &lt;/a&gt;</code></pre></div>

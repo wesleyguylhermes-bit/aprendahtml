@@ -1082,6 +1082,18 @@ body.locked > :not(#gate){display:none!important}
   <p>O texto fica numa coluna confortável de ler, centralizada.</p>
   <div class="largura-total"></div>
   <p>Mas a imagem pode ocupar a largura inteira da tela, quebrando a coluna.</p>
+<h4>Desafio</h4>
+<p>Use a receita de 12 colunas para montar uma linha com um bloco principal de 8 colunas e uma lateral de 4.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;div class="doze"&gt;
+  &lt;main class="principal"&gt;...&lt;/main&gt;
+  &lt;aside class="lateral"&gt;...&lt;/aside&gt;
+&lt;/div&gt;
+
+.doze { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.principal { grid-column: span 8; }
+.lateral { grid-column: span 4; }</code></pre></div>
+</details>
 </article>
 
 <style>

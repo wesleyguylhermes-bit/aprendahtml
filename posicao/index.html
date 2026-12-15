@@ -1061,6 +1061,17 @@ main { padding-top: 56px; }</code></pre></div>
 </style></textarea>
 </div>
 <p>O triângulo é um truque clássico: um elemento sem tamanho com bordas grossas, sendo só uma delas colorida.</p>
+<h4>Desafio</h4>
+<p>Faça o balão aparecer embaixo do botão, e não em cima. Lembre de virar também o triângulo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.balao { bottom: auto; top: calc(100% + 10px); }
+.balao::after {
+  top: auto; bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #0b1f4b;
+}
+.dica:hover .balao, .dica:focus-visible .balao { translate: -50% 4px; }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-aprof-posicao">

@@ -1217,6 +1217,21 @@ Pão        R$ 1,50
   <dd>Cerca de 180 °C.</dd>
 </dl></textarea>
 </div>
+<h4>Desafio</h4>
+<p>Monte a lista de compras de uma festa: uma lista sem ordem com três seções (Bebidas, Comidas e Decoração), cada uma com uma lista dentro.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;ul&gt;
+  &lt;li&gt;Bebidas
+    &lt;ul&gt;&lt;li&gt;Suco&lt;/li&gt;&lt;li&gt;Água&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Comidas
+    &lt;ul&gt;&lt;li&gt;Salgadinhos&lt;/li&gt;&lt;li&gt;Bolo&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Decoração
+    &lt;ul&gt;&lt;li&gt;Balões&lt;/li&gt;&lt;li&gt;Faixa&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="m1-listas-aninhadas">
@@ -1368,7 +1383,7 @@ Pão        R$ 1,50
 
 <article class="les" id="m1-nova-aba">
 <h3>Abrir links em nova aba com segurança</h3>
-<p>Com <code>target="_blank"</code>, o link abre em outra aba. Sempre que usar essa opção, acrescente <code>rel="noopener"</code>, que impede a página nova de controlar a sua aba original.</p>
+<p>Com <code>target="_blank"</code>, o link abre em outra aba. Os navegadores atuais já impedem que a página nova controle a sua aba original, mas acrescentar <code>rel="noopener"</code> continua sendo uma boa prática: deixa a intenção clara e protege quem usa navegadores antigos.</p>
 <div class="cb"><pre><code>&lt;a href="https://www.w3.org" target="_blank" rel="noopener"&gt;
   Site do W3C (abre em nova aba)
 &lt;/a&gt;</code></pre></div>
@@ -1848,6 +1863,7 @@ Pão        R$ 1,50
 
 <article class="les" id="a-estrutura">
 <h3>Montando uma página semântica</h3>
+<p>Uma página semântica divide o conteúdo em regiões com significado: <code>header</code> para o topo, <code>nav</code> para os links de navegação, <code>main</code> para o conteúdo principal (um por página), <code>article</code> para um conteúdo que faz sentido sozinho e <code>footer</code> para o rodapé. Mexa no exemplo: a aparência quase não muda, mas leitores de tela e buscadores passam a entender cada parte.</p>
 <div class="pg" data-title="Estrutura semântica">
 <textarea spellcheck="false" aria-label="Código: estrutura semântica">
 <header>
@@ -1865,7 +1881,22 @@ Pão        R$ 1,50
     <blockquote>
       <p>A melhor hora para começar foi ontem. A segunda melhor é agora.</p>
     </blockquote>
-  </article>
+  <h4>Desafio</h4>
+<p>Acrescente ao exemplo uma área com links para outros posts. Qual elemento usar, e onde colocá-lo?</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;main&gt;
+  &lt;article&gt; ... &lt;/article&gt;
+  &lt;aside&gt;
+    &lt;h2&gt;Outros posts&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Meu primeiro site no ar&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;O que aprendi com CSS Grid&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</code></pre></div>
+<p>A <code>aside</code> guarda conteúdo relacionado, mas secundário. Ela pode ficar dentro do <code>main</code>, ao lado do <code>article</code>.</p>
+</details>
+</article>
 
   <aside>
     <h2>Sobre a autora</h2>
@@ -1915,6 +1946,11 @@ Pão        R$ 1,50
 </pre></textarea>
 </div>
 <p>O visitante quase não vê diferença, mas leitores de tela, tradutores e buscadores entendem melhor o conteúdo.</p>
+<h4>Desafio</h4>
+<p>Marque esta frase com as tags certas: “Aperte Ctrl+C para copiar, como ensina o livro Aprenda HTML.”</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;p&gt;Aperte &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;C&lt;/kbd&gt; para copiar, como ensina o livro &lt;cite&gt;Aprenda HTML&lt;/cite&gt;.&lt;/p&gt;</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-titulos">
@@ -3441,6 +3477,20 @@ body { font-family: "Minha Fonte", system-ui, sans-serif; }</code></pre></div>
 </style></textarea>
 </div>
 <p>Para imagem de fundo: <code>background-image: url(img/fundo.jpg)</code> com <code>background-size: cover</code> e <code>background-position: center</code>. Há também <code>radial-gradient</code>, <code>outline</code> (borda que não ocupa espaço) e <code>opacity</code>.</p>
+<h4>Desafio</h4>
+<p>Faça um botão com fundo em degradê de azul para roxo, cantos bem arredondados e uma sombra que cresce quando o mouse passa por cima.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.botao {
+  padding: 12px 24px;
+  color: white;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2347a8, #7c3aed);
+  box-shadow: 0 4px 10px rgb(0 0 0 / .2);
+  transition: box-shadow .2s;
+}
+.botao:hover { box-shadow: 0 8px 20px rgb(0 0 0 / .3); }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-sombras">
@@ -4022,6 +4072,17 @@ main { padding-top: 56px; }</code></pre></div>
 </style></textarea>
 </div>
 <p>O triângulo é um truque clássico: um elemento sem tamanho com bordas grossas, sendo só uma delas colorida.</p>
+<h4>Desafio</h4>
+<p>Faça o balão aparecer embaixo do botão, e não em cima. Lembre de virar também o triângulo.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.balao { bottom: auto; top: calc(100% + 10px); }
+.balao::after {
+  top: auto; bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #0b1f4b;
+}
+.dica:hover .balao, .dica:focus-visible .balao { translate: -50% 4px; }</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-aprof-posicao">
@@ -4408,7 +4469,14 @@ main { padding-top: 56px; }</code></pre></div>
 </nav>
 
 <div class="cards">
-  <article><h3>Básico</h3><p>Pouco texto.</p><a href="#">Assinar</a></article>
+  <article><h3>Básico</h3><p>Pouco texto.</p><a href="#">Assinar</a><h4>Desafio</h4>
+<p>Na barra com título e ações, como deixar os botões colados à direita sem usar <code>justify-content</code>?</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>.barra { display: flex; align-items: center; }
+.acoes { margin-left: auto; }</code></pre></div>
+<p>A margem automática ocupa todo o espaço livre antes do elemento e o empurra para o fim da linha.</p>
+</details>
+</article>
   <article><h3>Pro</h3><p>Um texto bem maior, que ocupa várias linhas para mostrar que o botão continua alinhado embaixo.</p><a href="#">Assinar</a></article>
   <article><h3>Equipe</h3><p>Texto médio aqui.</p><a href="#">Assinar</a></article>
 </div>
@@ -4901,6 +4969,18 @@ main { padding-top: 56px; }</code></pre></div>
   <p>O texto fica numa coluna confortável de ler, centralizada.</p>
   <div class="largura-total"></div>
   <p>Mas a imagem pode ocupar a largura inteira da tela, quebrando a coluna.</p>
+<h4>Desafio</h4>
+<p>Use a receita de 12 colunas para montar uma linha com um bloco principal de 8 colunas e uma lateral de 4.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;div class="doze"&gt;
+  &lt;main class="principal"&gt;...&lt;/main&gt;
+  &lt;aside class="lateral"&gt;...&lt;/aside&gt;
+&lt;/div&gt;
+
+.doze { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.principal { grid-column: span 8; }
+.lateral { grid-column: span 4; }</code></pre></div>
+</details>
 </article>
 
 <style>
@@ -5450,6 +5530,14 @@ p, li, a {
   }
 </style></textarea>
 </div>
+<h4>Desafio</h4>
+<p>Crie um botão de perigo, com a classe <code>.perigo</code>, que fica vermelho mudando só o valor de <code>--marca</code> dentro dele.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;button class="perigo"&gt;Excluir conta&lt;/button&gt;
+
+.perigo { --marca: #c0392b; }</code></pre></div>
+<p>Variáveis são herdadas: redefinir <code>--marca</code> no <code>.perigo</code> muda a cor só dentro dele. O resto da página continua igual.</p>
+</details>
 </article>
 
 <article class="les" id="m10-var-escopo">
@@ -6500,6 +6588,14 @@ const resultado = numeros
 </script></textarea>
 </div>
 <p><code>toLocaleString("pt-BR", ...)</code> formata números e moedas no padrão brasileiro, com vírgula e “R$”. Também funciona com datas: <code>new Date().toLocaleDateString("pt-BR")</code>.</p>
+<h4>Desafio</h4>
+<p>Continue o código da aula: calcule o valor total do estoque (preço vezes quantidade de cada produto) e mostre o resultado em reais.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>const totalEstoque = produtos.reduce((soma, p) =&gt; soma + p.preco * p.estoque, 0);
+console.log(totalEstoque.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
+// R$ 1.198,40</code></pre></div>
+<p>O <code>reduce</code> passa por todos os produtos somando o valor de cada um. O zero no fim é o valor inicial da soma.</p>
+</details>
 </article>
 
 <article class="les" id="m12-desestruturacao">
@@ -8211,6 +8307,17 @@ java Ola         # roda na JVM</code></pre></div>
 <li><strong>Ponto e vírgula</strong> encerra cada instrução, e <strong>chaves</strong> delimitam blocos.</li>
 <li><code>printf</code> formata: <code>%d</code> inteiro, <code>%.2f</code> decimal com duas casas, <code>%s</code> texto, <code>%n</code> quebra de linha. O separador decimal segue o idioma do sistema.</li>
 </ul>
+<h4>Novidade do Java 25: um começo mais curto</h4>
+<p>A partir do Java 25, um arquivo pode ter só o método <code>main</code>, sem declarar a classe, e a classe <code>IO</code> facilita mostrar e ler texto. Classes básicas, como <code>List</code>, já vêm importadas.</p>
+<div class="cb"><pre><code>// Ola.java (Java 25 ou mais novo)
+void main() {
+    IO.println("Olá, Java!");
+    String nome = IO.readln("Qual é o seu nome? ");
+    IO.println("Prazer, " + nome + "!");
+    List&lt;String&gt; linguagens = List.of("HTML", "CSS", "Java");
+    IO.println(linguagens);
+}</code></pre></div>
+<p>Rode com <code>java Ola.java</code>. Esse formato é ótimo para exercícios e programas curtos. Em projetos e na maioria das vagas, você ainda vai ver a forma completa, com <code>public class</code> e <code>public static void main(String[] args)</code>, por isso o curso ensina as duas.</p>
 <h4>Desafio</h4>
 <p>Escreva um programa que mostre seu nome numa linha e o ano atual na linha seguinte.</p>
 <details><summary>Ver uma solução</summary>
@@ -10133,8 +10240,8 @@ class ContatoControllerTest {
 </article>
 
 <article class="les" id="m1-elementos-novos">
-<h3>Elementos novos ainda em teste: hgroup, search e portal</h3>
-<p>A <code>hgroup</code> agrupa um título principal com seu subtítulo. A <code>search</code> marca uma área de busca do site. A <code>portal</code> permite carregar outra página com transição, mas ainda é experimental e não tem suporte em todos os navegadores. Use as duas primeiras; deixe a <code>portal</code> de lado.</p>
+<h3>Elementos recentes: hgroup e search</h3>
+<p>A <code>hgroup</code> agrupa um título com o seu subtítulo, escrito num <code>p</code> logo abaixo. A <code>search</code>, criada em 2023, marca a área de busca do site e já funciona nos navegadores atuais. Leitores de tela a anunciam como uma região de busca.</p>
 <div class="cb"><pre><code>&lt;hgroup&gt;
   &lt;h1&gt;Guia de Paraty&lt;/h1&gt;
   &lt;p&gt;História e praias&lt;/p&gt;
@@ -10146,6 +10253,7 @@ class ContatoControllerTest {
     &lt;button&gt;Buscar&lt;/button&gt;
   &lt;/form&gt;
 &lt;/search&gt;</code></pre></div>
+<div class="tip"><p>Em artigos antigos você pode encontrar a <code>portal</code>, que carregaria outra página com transição. Ela foi abandonada e não vai virar padrão. Para animar a troca entre páginas, o caminho atual é a View Transitions API.</p></div>
 <h4>Desafio</h4>
 <p>Crie um cabeçalho com <code>hgroup</code> para o título "Receitas" e o subtítulo "Da família".</p>
 <details><summary>Ver uma solução</summary>
@@ -10376,6 +10484,16 @@ fimalgoritmo</code></pre></div>
   console.log("X venceu na diagonal?", d.every(c => c === "X"));
 </script></textarea>
 </div>
+<h4>Desafio</h4>
+<p>Com o vetor de notas, conte quantos alunos foram aprovados, com nota 7 ou mais.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>const notas = [7.5, 9, 4, 8, 6.5];
+let aprovados = 0;
+for (const nota of notas) {
+  if (nota &gt;= 7) aprovados++;
+}
+console.log("Aprovados:", aprovados); // 3</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-l-busca">

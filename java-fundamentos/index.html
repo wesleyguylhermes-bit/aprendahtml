@@ -749,6 +749,17 @@ java Ola         # roda na JVM</code></pre></div>
 <li><strong>Ponto e vírgula</strong> encerra cada instrução, e <strong>chaves</strong> delimitam blocos.</li>
 <li><code>printf</code> formata: <code>%d</code> inteiro, <code>%.2f</code> decimal com duas casas, <code>%s</code> texto, <code>%n</code> quebra de linha. O separador decimal segue o idioma do sistema.</li>
 </ul>
+<h4>Novidade do Java 25: um começo mais curto</h4>
+<p>A partir do Java 25, um arquivo pode ter só o método <code>main</code>, sem declarar a classe, e a classe <code>IO</code> facilita mostrar e ler texto. Classes básicas, como <code>List</code>, já vêm importadas.</p>
+<div class="cb"><pre><code>// Ola.java (Java 25 ou mais novo)
+void main() {
+    IO.println("Olá, Java!");
+    String nome = IO.readln("Qual é o seu nome? ");
+    IO.println("Prazer, " + nome + "!");
+    List&lt;String&gt; linguagens = List.of("HTML", "CSS", "Java");
+    IO.println(linguagens);
+}</code></pre></div>
+<p>Rode com <code>java Ola.java</code>. Esse formato é ótimo para exercícios e programas curtos. Em projetos e na maioria das vagas, você ainda vai ver a forma completa, com <code>public class</code> e <code>public static void main(String[] args)</code>, por isso o curso ensina as duas.</p>
 <h4>Desafio</h4>
 <p>Escreva um programa que mostre seu nome numa linha e o ano atual na linha seguinte.</p>
 <details><summary>Ver uma solução</summary>

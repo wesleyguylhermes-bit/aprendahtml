@@ -733,6 +733,14 @@ body.locked > :not(#gate){display:none!important}
   }
 </style></textarea>
 </div>
+<h4>Desafio</h4>
+<p>Crie um botão de perigo, com a classe <code>.perigo</code>, que fica vermelho mudando só o valor de <code>--marca</code> dentro dele.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>&lt;button class="perigo"&gt;Excluir conta&lt;/button&gt;
+
+.perigo { --marca: #c0392b; }</code></pre></div>
+<p>Variáveis são herdadas: redefinir <code>--marca</code> no <code>.perigo</code> muda a cor só dentro dele. O resto da página continua igual.</p>
+</details>
 </article>
 
 <article class="les" id="m10-var-escopo">

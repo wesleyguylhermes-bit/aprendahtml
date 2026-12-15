@@ -881,6 +881,16 @@ fimalgoritmo</code></pre></div>
   console.log("X venceu na diagonal?", d.every(c => c === "X"));
 </script></textarea>
 </div>
+<h4>Desafio</h4>
+<p>Com o vetor de notas, conte quantos alunos foram aprovados, com nota 7 ou mais.</p>
+<details><summary>Ver uma solução</summary>
+<div class="cb"><pre><code>const notas = [7.5, 9, 4, 8, 6.5];
+let aprovados = 0;
+for (const nota of notas) {
+  if (nota &gt;= 7) aprovados++;
+}
+console.log("Aprovados:", aprovados); // 3</code></pre></div>
+</details>
 </article>
 
 <article class="les" id="a-l-busca">
