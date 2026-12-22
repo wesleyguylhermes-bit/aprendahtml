@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nível profissional: aulas e exercícios grátis | Aprenda HTML</title>
-<meta name="description" content="O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar. 17 aulas com editor de código ao vivo, quiz e…">
+<meta name="description" content="O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar. 17 aulas com quiz e exercícios, em português.">
 <link rel="canonical" href="https://aprendahtml.com.br/profissional/">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Aprenda HTML">
 <meta property="og:url" content="https://aprendahtml.com.br/profissional/">
 <meta property="og:title" content="Nível profissional: aulas e exercícios grátis">
-<meta property="og:description" content="O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar. 17 aulas com editor de código ao vivo, quiz e…">
-<meta property="og:image" content="https://aprendahtml.com.br/og.png">
+<meta property="og:description" content="O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar. 17 aulas com quiz e exercícios, em português.">
+<meta property="og:image" content="https://aprendahtml.com.br/og/profissional.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Curso de HTML, CSS e JavaScript grátis e interativo">
+<meta property="og:image:alt" content="Nível profissional: aulas e exercícios grátis">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Nível profissional","description":"O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar. 17 aulas com editor de código ao vivo, quiz e…","url":"https://aprendahtml.com.br/profissional/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Nível profissional","description":"O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar. 17 aulas com quiz e exercícios, em português.","url":"https://aprendahtml.com.br/profissional/","inLanguage":"pt-BR","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aprenda HTML","url":"https://aprendahtml.com.br/"}}
 </script>
 <meta name="claude:search" content="Curso interativo de HTML, CSS, JavaScript e Java em português, com seletor de idioma para inglês e espanhol, do zero ao profissional, com módulos essenciais de lógica, internet, Git, estudo e carreira. Grade de módulos em cartões; cada módulo abre com barra lateral de aulas, aulas em blocos, editores de código ao vivo, quiz e exercícios. Glossário com busca e progresso salvo. Visual moderno azul oxford e magenta, como uma plataforma de cursos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -395,7 +396,7 @@ footer p{flex-basis:100%;margin:0;font-size:14px;color:#aab6e0}
 .mod.cur{padding-top:28px}
 @media(min-width:1000px){.mod .mbar{margin-bottom:-8px}}
 .mod .mh{grid-template-columns:1fr;gap:10px}
-.mod .mh h2{font-size:clamp(32px,4vw,46px)}
+.mod .mh :is(h1,h2){font-size:clamp(32px,4vw,46px)}
 .mc .n{font-size:14px}
 
 /* ===== novo topo ===== */
@@ -483,7 +484,7 @@ p code,li code,td code,h4 code{background:light-dark(#fff3b0,#3a3420);border-col
 .prev{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--sombra);padding:16px;gap:14px}
 .prev pre{border-radius:10px}
 .prev .res{background:repeating-linear-gradient(0deg,transparent 0 27px,light-dark(#e9e2d1,#34323b) 27px 28px),var(--bg)!important;border:2px dashed var(--line)}
-.prev .cd a{background:var(--mag)!important;border-radius:10px!important}
+.prev .cd a{background:var(--mag)!important;color:#fff!important;border-radius:10px!important}
 .prev .dica{color:var(--soft)!important}
 /* cartões, aulas e blocos */
 .mc,.les,.quiz,.pill,.side,.pj,.gl div,.resumo .rg a,.ex,.mnav a{background:var(--card);border:2px solid var(--ink)!important;box-shadow:var(--sh);border-radius:var(--r)}
@@ -538,7 +539,6 @@ body.locked > :not(#gate){display:none!important}
   <div id="gate-check"><h1>Verificando seu acesso…</h1><p>Isso pode levar alguns segundos.</p></div>
   <div id="gate-auth" hidden><h1>Entre para acessar o curso</h1><p>Entre com seu e-mail e senha. Se for a primeira vez, clique em Criar conta.</p>
   <form id="form-auth"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email" required><label for="auth-senha">Senha (mínimo 6 caracteres)</label><input id="auth-senha" type="password" autocomplete="current-password" required minlength="6"><button type="submit">Entrar</button><button type="button" id="gate-criar">Criar conta</button><button type="button" id="gate-esqueci" style="background:none;color:#2563eb;text-decoration:underline;margin-top:6px">Esqueci minha senha</button></form></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <form id="gate-cad" hidden><h1>Faça seu cadastro</h1><p>Como você quer ser chamado no curso?</p><label for="gate-nome">Nome</label><input id="gate-nome" name="nome" autocomplete="given-name" required minlength="2" maxlength="60"><button type="submit">Entrar no curso</button></form>
   <form id="gate-nova" hidden><h1>Crie uma nova senha</h1><p>Escolha uma senha nova para a sua conta.</p><label for="nova-senha">Nova senha (mínimo 6 caracteres)</label><input id="nova-senha" type="password" autocomplete="new-password" required minlength="6"><button type="submit">Salvar nova senha</button></form>
 <div id="gate-erro" role="alert"></div>
@@ -547,7 +547,7 @@ body.locked > :not(#gate){display:none!important}
 
 <header class="band hero" id="inicio"><div class="wrap hv">
   <div class="ht">
-    <h1>Do zero ao seu primeiro site publicado: HTML, CSS e JavaScript na prática</h1>
+    <h2>Do zero ao seu primeiro site publicado: HTML, CSS e JavaScript na prática</h2>
     <p class="lead">Você lê a aula, mexe no código ao lado e vê o resultado na hora. No fim, terá publicado o seu próprio site.</p>
     <div class="hb">
       <a class="go" id="go" href="#comece">Começar o curso</a>
@@ -633,7 +633,7 @@ body.locked > :not(#gate){display:none!important}
  <div><b>3. Confira</b>Faça o quiz e o exercício, e compare com o gabarito.</div>
  <div><b>4. Publique</b>No fim, seus projetos estão no ar, prontos para o seu currículo.</div>
 </div>
-<p class="sobre-nota">Seu progresso fica salvo neste navegador. Para acompanhar pelo celular ou por outro computador, será preciso entrar com sua conta.</p>
+<p class="sobre-nota">Não precisa criar conta: seu progresso fica salvo neste navegador.</p>
 </div></section>
 <style>
 .sobre-lead{font-size:19px;color:var(--soft);max-width:70ch;margin:16px 0 24px}
@@ -697,7 +697,7 @@ body.locked > :not(#gate){display:none!important}
 
 <!-- MÓDULO 0 -->
 <section class="band mod cur" id="profissional" data-t="Profissional"><div class="wrap">
-<div class="mh"><div><span class="n">Módulo 12</span><h2>Nível profissional</h2></div><p>O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar.</p></div>
+<div class="mh"><div><span class="n">Módulo 12</span><h1>Nível profissional</h1></div><p>O que separa um iniciante de alguém contratável: organização, qualidade, desempenho e saber publicar.</p></div>
 
 <article class="les" id="a-org">
 <h3>CSS organizado e escalável</h3>
@@ -1059,9 +1059,22 @@ git push -u origin ajuste/cores</code></pre></div>
 </div></section>
 
 </details>
+<style>
+.share{border-top:2px solid var(--ink);background:var(--marca);color:#1b1b1f}
+.share .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.share h2{font-size:clamp(24px,3vw,32px)}.share p{margin:6px 0 0}
+.share .sb{display:flex;flex-wrap:wrap;gap:10px}
+.share .sb :is(a,button){display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:2px solid #1b1b1f;background:#fff;color:#1b1b1f;font:600 16px 'Source Sans 3',system-ui,sans-serif;text-decoration:none}
+.share .sb :is(a,button):hover{background:#1b1b1f;color:#fff}
+.share :focus-visible{outline-color:#1b1b1f}
+</style>
+<section class="band share" id="compartilhar"><div class="wrap">
+  <div><h2>Conhece alguém que quer aprender a programar?</h2><p>Envie o curso. É grátis e não precisa criar conta.</p></div>
+  <div class="sb" id="sb"></div>
+</div></section>
 <footer><div class="wrap fw">
   <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span>Aprenda HTML</span></a>
-  <nav class="fl" aria-label="Rodapé"><a href="#modulos">Módulos</a><a href="#essenciais">Essenciais</a><a href="#glossario">Glossário</a><a href="#projetos">Projetos</a></nav>
+  <nav class="fl" aria-label="Rodapé"><a href="#modulos">Módulos</a><a href="#essenciais">Essenciais</a><a href="#glossario">Glossário</a><a href="#projetos">Projetos</a><a href="/privacidade/">Privacidade</a></nav>
   <p>Seu progresso e as respostas dos quizzes ficam salvos apenas neste navegador.</p>
 </div></footer>
 
@@ -1074,7 +1087,7 @@ if(!SUP.includes(L)){const m=/(?:^|;)lang:(\w\w)/.exec(window.name||'');if(m)L=m
 if(!SUP.includes(L)&&/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent||''))L='pt';
 if(!SUP.includes(L)){L='en';for(const x of (navigator.languages||[navigator.language||''])){const b=String(x).slice(0,2).toLowerCase();if(SUP.includes(b)){L=b;break}}}
 window.I18N_L=L;
-if(L!=='pt')document.write('<script src="/i18n-'+L+'.js?v=1"><\/script>');}
+if(L!=='pt')document.write('<script src="/i18n-'+L+'.js?v=2"><\/script>');}
 </script>
 <script>
 {
@@ -1136,6 +1149,9 @@ const SB_KEY='sb_publishable_iGJiW1cf4y_Pvoj1tj8Cfg_XgHEGEkG';
  const show=id=>['gate-check','gate-auth','gate-cad'].forEach(x=>{$(x).hidden=x!==id});
  const erro=t=>{$('gate-erro').textContent=t||''};
  const unlock=()=>{document.body.classList.remove('locked');$('gate').hidden=true};
+ /* o sistema de login só é baixado quando alguém abre o login ou chega por um link de e-mail */
+ let pedirLogin=()=>{},recuperando=false;
+ const querLogin=new Promise(ok=>{pedirLogin=ok;if(/access_token=|type=recovery|[?&]code=/.test(location.hash+location.search))ok()});
  const hdBox=document.querySelector('.trail .wrap');
  if(hdBox){
   const hd=document.createElement('div');
@@ -1158,17 +1174,21 @@ const SB_KEY='sb_publishable_iGJiW1cf4y_Pvoj1tj8Cfg_XgHEGEkG';
    barra.addEventListener('mouseover',e=>{const a=e.target.closest('nav a');if(a)barra.dataset.mg=a.getAttribute('href').slice(1)});
    barra.addEventListener('mouseleave',()=>{delete barra.dataset.mg});
   }
-  const abrirLogin=()=>{document.body.classList.add('locked');$('gate').hidden=false;show('gate-auth');window.scrollTo(0,0)};
+  const abrirLogin=()=>{pedirLogin();document.body.classList.add('locked');$('gate').hidden=false;show('gate-auth');window.scrollTo(0,0)};
   hd.querySelector('#hd-entrar').addEventListener('click',abrirLogin);
   hd.querySelector('#hd-criar').addEventListener('click',abrirLogin);
  }
+ await querLogin;
+ await new Promise(ok=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1';x.onload=x.onerror=ok;document.head.appendChild(x)});
  if(!window.supabase){show('gate-auth');erro(T('Não consegui carregar o sistema de login. Verifique a conexão e recarregue a página.'));return}
  const sb=window.supabase.createClient(SB_URL,SB_KEY);
  const decidir=async()=>{
   try{
    const {data:{user}}=await sb.auth.getUser();
+   if(recuperando)return;
    if(!user){show('gate-auth');return}
    const {data,error}=await sb.from('perfis').select('id').eq('id',user.id).maybeSingle();
+   if(recuperando)return;
    if(error)throw error;
    if(data){unlock();return}
    show('gate-cad');
@@ -1209,6 +1229,9 @@ const SB_KEY='sb_publishable_iGJiW1cf4y_Pvoj1tj8Cfg_XgHEGEkG';
 });
 sb.auth.onAuthStateChange((evento)=>{
   if(evento==='PASSWORD_RECOVERY'){
+    recuperando=true;
+    document.body.classList.add('locked');
+    $('gate').hidden=false;
     $('gate-check').hidden=true;
     $('gate-auth').hidden=true;
     $('gate-cad').hidden=true;
@@ -1219,7 +1242,7 @@ $('gate-nova').addEventListener('submit',async e=>{
   e.preventDefault();
   const {error}=await sb.auth.updateUser({password:$('nova-senha').value});
   if(error){erro(T('Não foi possível trocar a senha: ')+error.message);return}
-  $('gate-nova').hidden=true;
+  $('gate-nova').hidden=true;recuperando=false;
   await decidir();
 });
 await decidir();
@@ -1572,7 +1595,7 @@ const drawCards=()=>{
  const nx=nextMod(),any=done.length>0;
  const card=m=>{const i=info(m);
   const lab=m.querySelector('.mh .n').textContent,num=lab.replace(/\D+/g,''),tl=(m.dataset.g?'E':'')+(num||lab.charAt(0));
-  return `<a class="mc${i.ok?' ok':''}${any&&m===nx?' nx':''}" href="/${m.id}/"><span class="hd"><span class="tile" aria-hidden="true">${tl}</span><span class="n">${i.q?T('{0} aulas · quiz de {1} perguntas',i.ls.length,i.q):T('{0} aulas',i.ls.length)}</span></span><h3>${esc(m.querySelector('.mh h2').textContent)}</h3><p>${esc(m.querySelector('.mh p').textContent)}</p><div class="ft"><span><span>${T('{0} de {1} concluídas',i.d,i.ls.length)}</span><span>${i.qa?T('Quiz: {0} de {1}',i.qr,i.q):T('Quiz pendente')}</span></span><div class="tr"><div class="fi" style="width:${Math.round(i.d/i.ls.length*100)}%"></div></div></div></a>`};
+  return `<a class="mc${i.ok?' ok':''}${any&&m===nx?' nx':''}" href="/${m.id}/"><span class="hd"><span class="tile" aria-hidden="true">${tl}</span><span class="n">${i.q?T('{0} aulas · quiz de {1} perguntas',i.ls.length,i.q):T('{0} aulas',i.ls.length)}</span></span><h3>${esc(m.querySelector('.mh h1,.mh h2').textContent)}</h3><p>${esc(m.querySelector('.mh p').textContent)}</p><div class="ft"><span><span>${T('{0} de {1} concluídas',i.d,i.ls.length)}</span><span>${i.qa?T('Quiz: {0} de {1}',i.qr,i.q):T('Quiz pendente')}</span></span><div class="tr"><div class="fi" style="width:${Math.round(i.d/i.ls.length*100)}%"></div></div></div></a>`};
  mgrid.innerHTML=core.map(card).join('');document.getElementById('xgrid').innerHTML=extra.map(card).join('');
  if(any&&nx){const l=info(nx).ls.find(l=>!done.includes(l.id));go.href='#'+(l?l.id:nx.id);go.textContent=T('Continuar: ')+nx.dataset.t}
  else if(any){go.href='#projetos';go.textContent=T('Ir para os projetos')}
@@ -1666,6 +1689,12 @@ window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('.side a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 drawCards();drawSide();route();
 
+/* compartilhar: usa o endereço oficial da página em que a pessoa está */
+{
+ const u=document.querySelector('link[rel=canonical]').href,e=encodeURIComponent,sb=document.getElementById('sb'),msg=T('Estou aprendendo HTML, CSS e JavaScript neste curso grátis:')+' '+u;
+ sb.innerHTML=[['WhatsApp','https://wa.me/?text='+e(msg)],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(u)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(u)]].map(([n,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')+`<button type="button">${T('Copiar link')}</button>`;
+ sb.querySelector('button').addEventListener('click',ev=>copy(u,ev.currentTarget));
+}
 const copy=async(text,btn)=>{try{await navigator.clipboard.writeText(text);const o=btn.textContent;btn.textContent=T('Copiado!');setTimeout(()=>btn.textContent=o,1500)}catch(e){btn.textContent=T('Selecione e copie')}};
 document.querySelectorAll('.cb').forEach(c=>{
  const b=document.createElement('button');b.type='button';b.className='sm cp';b.textContent=T('Copiar');
@@ -1760,6 +1789,6 @@ document.querySelectorAll('.lab[data-lab]').forEach(lab=>{
  });
 })();
 </script>
-<script>if(window.LANG&&LANG!=='pt'){const h=document.querySelector('#profissional .mh h2');if(h)document.title=h.textContent+T(": aulas e exercícios grátis")+' | Aprenda HTML'}</script>
+<script>if(window.LANG&&LANG!=='pt'){const h=document.querySelector('#profissional .mh h1');if(h)document.title=h.textContent+T(": aulas e exercícios grátis")+' | Aprenda HTML'}</script>
 </body>
 </html>

@@ -63,7 +63,11 @@ const mods = ini.map((m, i) => {
   const h2 = texto(/<h2>(.*?)<\/h2>/s.exec(html)[1]);
   const intro = texto((/<\/h2><\/div><p>(.*?)<\/p>/s.exec(html) || [, ''])[1]);
   const aulas = (html.match(/<article class="les"/g) || []).length;
-  return { id: m[1], a, b, html, t, g, h2, intro, aulas };
+  // só anuncia o que o módulo realmente tem
+  const extras = [/class="pg"/.test(html) && 'editor de código ao vivo', new RegExp(`['"]?${m[1]}['"]?:\\[\\s*\\{q:`).test(fonte) && 'quiz',
+    /class="ex"|data-treino=/.test(html) && 'exercícios'].filter(Boolean);
+  const com = extras.length ? ' com ' + extras.join(', ').replace(/, ([^,]*)$/, ' e $1') : '';
+  return { id: m[1], a, b, html, t, g, h2, intro, aulas, com };
 });
 const MOD_LIST = mods.map(({ id, t, g }) => (g ? { id, t, g: 1 } : { id, t }));
 
@@ -73,17 +77,22 @@ for (const m of mods) {
   // só este módulo fica na página (do último para o primeiro, para os índices não mudarem)
   for (const o of [...mods].reverse()) if (o.id !== m.id) p = p.slice(0, o.a) + p.slice(o.b);
   p = troca(p, `<section class="band mod" id="${m.id}"`, `<section class="band mod cur" id="${m.id}"`, 'seção');
+  // o título do módulo é o h1 da página (o h1 do topo, escondido aqui, vira h2)
+  p = p.replace(/<h1>(Do zero ao seu primeiro site.*?)<\/h1>/s, '<h2>$1</h2>');
+  p = p.replace(/(<div class="mh">.*?)<h2>(.*?)<\/h2>/s, '$1<h1>$2</h1>');
   p = troca(p, '<body>', `<body class="vm">\n<script>window.PAGE_MOD=${JSON.stringify(m.id)};window.MOD_LIST=${JSON.stringify(MOD_LIST)};</script>`, 'body');
 
   const url = `${SITE}/${m.id}/`;
   const titulo = `${m.h2}${SUFIXO} | Aprenda HTML`;
-  const desc = corta(`${m.intro} ${m.aulas} aulas com editor de código ao vivo, quiz e exercícios, em português.`, 158);
+  const desc = corta(`${m.intro} ${m.aulas} aulas${m.com}, em português.`, 158);
   p = p.replace(/<title>[^<]*<\/title>/, `<title>${attr(titulo)}</title>`);
   p = p.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${attr(desc)}">`);
   p = p.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
   p = p.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   p = p.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${attr(m.h2 + SUFIXO)}">`);
   p = p.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${attr(desc)}">`);
+  if (fs.existsSync(path.join(RAIZ, 'og', m.id + '.jpg'))) p = p.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}/og/${m.id}.jpg">`);
+  p = p.replace(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${attr(m.h2 + SUFIXO)}">`);
   p = p.replace(/<script type="application\/ld\+json">.*?<\/script>/s, `<script type="application/ld+json">
 ${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Course', name: m.h2, description: desc, url,
@@ -92,7 +101,7 @@ ${JSON.stringify({
 })}
 </script>`);
   // título traduzido em inglês e espanhol
-  p = troca(p, '</body>', `<script>if(window.LANG&&LANG!=='pt'){const h=document.querySelector('#${m.id} .mh h2');if(h)document.title=h.textContent+T(${JSON.stringify(SUFIXO)})+' | Aprenda HTML'}</script>\n</body>`, 'fim');
+  p = troca(p, '</body>', `<script>if(window.LANG&&LANG!=='pt'){const h=document.querySelector('#${m.id} .mh h1');if(h)document.title=h.textContent+T(${JSON.stringify(SUFIXO)})+' | Aprenda HTML'}</script>\n</body>`, 'fim');
 
   fs.mkdirSync(path.join(RAIZ, m.id), { recursive: true });
   fs.writeFileSync(path.join(RAIZ, m.id, 'index.html'), p);
@@ -102,7 +111,7 @@ ${JSON.stringify({
 const hoje = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [`${SITE}/`, ...mods.map(m => `${SITE}/${m.id}/`)].map(u => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join('\n') +
+  [`${SITE}/`, ...mods.map(m => `${SITE}/${m.id}/`), `${SITE}/privacidade/`].map(u => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join('\n') +
   '\n</urlset>\n');
 
 if (mudou) fs.writeFileSync(path.join(RAIZ, 'index.html'), fonte);
