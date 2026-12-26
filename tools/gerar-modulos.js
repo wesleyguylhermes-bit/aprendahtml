@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 /*
- * Gera uma página por módulo (/flexbox/, /grid/ ...) a partir do index.html,
- * atualiza o sitemap.xml e ajusta os links dos cartões da página inicial.
+ * Gera as páginas publicadas a partir de fonte/curso.html:
+ *   - index.html: apresentação, catálogo de módulos, glossário e projetos (sem o texto das aulas)
+ *   - /flexbox/, /grid/ ...: uma página por módulo, só com as aulas dele
+ *   - sitemap.xml
  *
- * O index.html continua sendo a fonte de tudo: edite só ele e rode
+ * Cada aula aparece em UMA única página. Repetir o texto na página inicial faz o
+ * Google tratar as páginas dos módulos como cópias ("conteúdo de baixo valor").
+ *
+ * Edite só o fonte/curso.html e rode
  *   node tools/gerar-modulos.js
- * antes de enviar ao GitHub. As pastas dos módulos são recriadas a cada vez.
+ * antes de enviar ao GitHub. Os arquivos gerados são recriados a cada vez.
  */
 const fs = require('fs');
 const path = require('path');
@@ -14,7 +19,7 @@ const RAIZ = path.join(__dirname, '..');
 const SITE = 'https://aprendahtml.com.br';
 const SUFIXO = ': aulas e exercícios grátis';
 
-let fonte = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+let fonte = fs.readFileSync(path.join(RAIZ, 'fonte', 'curso.html'), 'utf8');
 
 const troca = (s, de, para, rotulo) => {
   const n = s.split(de).length - 1;
@@ -26,31 +31,24 @@ const texto = html => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').repla
 const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const corta = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,;:]$/, '') + '…';
 
-/* 1. Patches no código do app (index.html), aplicados uma única vez */
-const PATCHES = [
-  // cartões da página inicial levam à página do módulo
-  ['href="#${m.id}"><span class="hd">', 'href="/${m.id}/"><span class="hd">', 'cartão'],
-  // rota: nas páginas de módulo, o padrão é o próprio módulo; o resto vai para a página inicial
-  ["const id=decodeURIComponent(location.hash.slice(1)),el=id&&document.getElementById(id),m=el&&el.closest('.mod');",
-   "const id=decodeURIComponent(location.hash.slice(1))||window.PAGE_MOD||'',el=id&&document.getElementById(id),m=el&&el.closest('.mod');\n" +
-   " if(window.PAGE_MOD&&(!m||m.id!==window.PAGE_MOD)){const h=location.hash.slice(1);location.replace((window.MOD_LIST||[]).some(x=>x.id===h)?'/'+h+'/':'/'+location.hash);return}\n" +
-   " if(!window.PAGE_MOD&&m&&location.protocol!=='file:'){location.replace('/'+m.id+'/'+(el!==m?'#'+id:''));return}",
-   'rota'],
-  // anterior / próximo módulo também funcionam numa página com um só módulo
-  ['const grp=m.dataset.g?extra:core,k=grp.indexOf(m),pv=grp[k-1],nx=grp[k+1]',
-   "const grp=window.MOD_LIST?window.MOD_LIST.filter(x=>!x.g===!m.dataset.g).map(x=>({id:x.id,dataset:{t:T(x.t)},h:'/'+x.id+'/'})):(m.dataset.g?extra:core),k=grp.findIndex(x=>x.id===m.id),pv=grp[k-1],nx=grp[k+1]",
-   'navegação'],
-  ['href="#${pv.id}"', 'href="${pv.h||\'#\'+pv.id}"', 'anterior'],
-  ['href="#${nx.id}"', 'href="${nx.h||\'#\'+nx.id}"', 'próximo'],
-  // laboratório de Flexbox só roda na página que tem os controles dele
-  ["ids.forEach(i=>i.addEventListener('input',flex));\nflex();", "if(fx&&ids.every(Boolean)){ids.forEach(i=>i.addEventListener('input',flex));flex()}", 'lab flexbox'],
-];
-let mudou = false;
-for (const [de, para, rotulo] of PATCHES) {
-  if (fonte.includes(para)) continue;
-  fonte = troca(fonte, de, para, rotulo);
-  mudou = true;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
+fonte = fonte.replace(/<meta name="robots" content="noindex">.*\n/, '');
+
+/* 1. Dados do curso (quizzes, projetos, semanas e glossário) que ficam no JavaScript da fonte */
+const LISTAS = {};
+for (const nome of ['PROJ', 'WEEKS', 'QZ', 'GL']) {
+  const a = fonte.indexOf(`const ${nome}=TR(`), i = a + `const ${nome}=TR(`.length;
+  if (a < 0) throw new Error(`não achei a lista ${nome}`);
+  const fim = [...fonte.slice(i).matchAll(/[\]}]\)(?=;|\.sort)/g)].map(x => i + x.index + 1)
+    .find(k => { try { LISTAS[nome] = new Function(`return (${fonte.slice(i, k)})`)(); return true; } catch (e) { return false; } });
+  if (!fim) throw new Error(`não consegui ler a lista ${nome}`);
+  LISTAS[nome + '_txt'] = fonte.slice(i, fim);
 }
+const { PROJ, WEEKS, QZ, GL } = LISTAS;
+// cada página recebe só os dados que usa
+const comDados = (p, dados) => Object.entries(dados).reduce((s, [nome, v]) =>
+  troca(s, `const ${nome}=TR(${LISTAS[nome + '_txt']})`, `const ${nome}=TR(${json(v)})`, nome), p);
 
 /* 2. Encontra os módulos */
 const ini = [...fonte.matchAll(/<section class="band mod" id="([^"]+)"[^>]*>/g)];
@@ -67,18 +65,28 @@ const mods = ini.map((m, i) => {
   const extras = [/class="pg"/.test(html) && 'editor de código ao vivo', new RegExp(`['"]?${m[1]}['"]?:\\[\\s*\\{q:`).test(fonte) && 'quiz',
     /class="ex"|data-treino=/.test(html) && 'exercícios'].filter(Boolean);
   const com = extras.length ? ' com ' + extras.join(', ').replace(/, ([^,]*)$/, ' e $1') : '';
-  return { id: m[1], a, b, html, t, g, h2, intro, aulas, com };
+  const rotulo = texto(/<span class="n">(.*?)<\/span>/s.exec(html)[1]), num = rotulo.replace(/\D+/g, '');
+  const cat = { id: m[1], t, ...(g && { g: 1 }), tl: (g ? 'E' : '') + (num || rotulo.charAt(0)), h2: /<h2>(.*?)<\/h2>/s.exec(html)[1],
+    p: (/<\/h2><\/div><p>(.*?)<\/p>/s.exec(html) || [, ''])[1], les: [...html.matchAll(/<article class="les" id="([^"]+)"/g)].map(x => x[1]) };
+  if (cat.les.length !== aulas) throw new Error(`${m[1]}: há aula sem id`);
+  return { id: m[1], a, b, html, t, g, h2, intro, aulas, com, cat };
 });
 const MOD_LIST = mods.map(({ id, t, g }) => (g ? { id, t, g: 1 } : { id, t }));
+
+const INI_HERO = fonte.indexOf('<header class="band hero"'), INI_TRAIL = fonte.indexOf('<div class="trail">');
+const FIM_TRAIL = fonte.indexOf('<section class="band resumo"');
 
 /* 3. Uma página por módulo */
 for (const m of mods) {
   let p = fonte;
-  // só este módulo fica na página (do último para o primeiro, para os índices não mudarem)
+  // só este módulo fica na página, sem os blocos da página inicial (de trás para a frente, para os índices não mudarem)
+  p = p.slice(0, fimMain) + '</main>\n\n' + p.slice(fonte.indexOf('<section class="band share"', fimMain));
   for (const o of [...mods].reverse()) if (o.id !== m.id) p = p.slice(0, o.a) + p.slice(o.b);
+  p = p.slice(0, INI_HERO) + p.slice(INI_TRAIL, FIM_TRAIL) + p.slice(fonte.indexOf('<main id="curso">'));
+  p = p.replace(/href="#(inicio|modulos|essenciais|glossario|projetos)"/g, (_, h) => h === 'inicio' ? 'href="/"' : `href="/#${h}"`);
+  p = comDados(p, { PROJ: [], WEEKS: [], GL: [], QZ: QZ[m.id] ? { [m.id]: QZ[m.id] } : {} });
   p = troca(p, `<section class="band mod" id="${m.id}"`, `<section class="band mod cur" id="${m.id}"`, 'seção');
-  // o título do módulo é o h1 da página (o h1 do topo, escondido aqui, vira h2)
-  p = p.replace(/<h1>(Do zero ao seu primeiro site.*?)<\/h1>/s, '<h2>$1</h2>');
+  // o título do módulo é o h1 da página
   p = p.replace(/(<div class="mh">.*?)<h2>(.*?)<\/h2>/s, '$1<h1>$2</h1>');
   p = troca(p, '<body>', `<body class="vm">\n<script>window.PAGE_MOD=${JSON.stringify(m.id)};window.MOD_LIST=${JSON.stringify(MOD_LIST)};</script>`, 'body');
 
@@ -107,12 +115,39 @@ ${JSON.stringify({
   fs.writeFileSync(path.join(RAIZ, m.id, 'index.html'), p);
 }
 
-/* 4. Sitemap */
+/* 4. Página inicial: catálogo já escrito no HTML (sem depender de JavaScript) e nenhuma aula repetida */
+{
+  const nAulas = mods.reduce((n, m) => n + m.aulas, 0), nEd = (fonte.match(/<div class="pg"/g) || []).length;
+  const nQuiz = Object.values(QZ).flat().length, dono = id => mods.find(m => m.cat.les.includes(id));
+  const irPara = /const PROJ_GO=(\[.*?\]);/.exec(fonte)[1].match(/[\w-]+/g);
+  // mesmo cartão de drawCards(), em fonte/curso.html: mude os dois juntos
+  const cartao = ({ id, aulas, h2, intro, cat }) => { const q = (QZ[id] || []).length;
+    return `<a class="mc" href="/${id}/"><span class="hd"><span class="tile" aria-hidden="true">${cat.tl}</span><span class="n">${aulas} aulas${q ? ` · quiz de ${q} perguntas` : ''}</span></span><h3>${esc(h2)}</h3><p>${esc(intro)}</p></a>`; };
+  const blocos = {
+    stats: [[mods.length, 'módulos'], [nAulas, 'aulas'], [nEd, 'editores ao vivo'], [nQuiz, 'perguntas de quiz'], [PROJ.length, 'projetos']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`),
+    weeks: WEEKS.map(([w, t, p]) => `<div class="wk"><b>${w}</b><div class="bar${p ? ' pj' : ''}">${t}</div></div>`),
+    mgrid: mods.filter(m => !m.g).map(cartao),
+    xgrid: mods.filter(m => m.g).map(cartao),
+    pgrid: PROJ.map((p, i) => { const d = dono(irPara[i]); if (!d) throw new Error('projeto sem aula: ' + irPara[i]);
+      return `<a class="pj" href="/${d.id}/#${irPara[i]}"><span class="lv">${p.n}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.r.map(x => `<li>${x}</li>`).join('')}</ul></a>`; }),
+    glist: [...GL].sort((a, b) => a[0].localeCompare(b[0], 'pt')).map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`),
+  };
+  let p = fonte.slice(0, fonte.indexOf('<main id="curso">')) + fonte.slice(fimMain + '</main>'.length);
+  for (const [id, itens] of Object.entries(blocos))
+    p = p.replace(new RegExp(`(<(div|dl) [^>]*id="${id}"[^>]*>)(</\\2>)`), (_, a, tag, f) => { blocos[id] = 0; return `${a}\n${itens.join('\n')}\n${f}`; });
+  const faltou = Object.keys(blocos).filter(k => blocos[k]);
+  if (faltou.length) throw new Error('bloco não encontrado: ' + faltou);
+  // aqui o JavaScript só precisa saber quantas perguntas cada quiz tem
+  p = comDados(p, { QZ: Object.fromEntries(Object.entries(QZ).map(([k, v]) => [k, v.map(() => 0)])) });
+  p = troca(p, '<body>', `<body>\n<script>window.CURSO=${json(mods.map(m => m.cat))};window.EDITORES=${nEd};</script>`, 'body');
+  fs.writeFileSync(path.join(RAIZ, 'index.html'), p);
+}
+
+/* 5. Sitemap */
 const hoje = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [`${SITE}/`, ...mods.map(m => `${SITE}/${m.id}/`), `${SITE}/privacidade/`].map(u => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join('\n') +
+  [`${SITE}/`, ...mods.map(m => `${SITE}/${m.id}/`), ...['sobre', 'contato', 'privacidade', 'termos'].map(x => `${SITE}/${x}/`)].map(u => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join('\n') +
   '\n</urlset>\n');
 
-if (mudou) fs.writeFileSync(path.join(RAIZ, 'index.html'), fonte);
-console.log(`${mods.length} páginas de módulo geradas.${mudou ? ' index.html atualizado.' : ''}`);
+console.log(`Página inicial e ${mods.length} páginas de módulo geradas.`);

@@ -522,176 +522,11 @@ footer .logo{background:#1b1b1f;color:var(--marca);border:2px solid var(--marca)
 <body class="vm">
 <script>window.PAGE_MOD="java-moderno";window.MOD_LIST=[{"id":"comece","t":"Comece aqui"},{"id":"html-basico","t":"HTML básico"},{"id":"semantica","t":"Semântica"},{"id":"tabelas-forms","t":"Tabelas e formulários"},{"id":"css-basico","t":"CSS básico"},{"id":"box-model","t":"Box model"},{"id":"posicao","t":"Posicionamento"},{"id":"flexbox","t":"Flexbox"},{"id":"grid","t":"Grid"},{"id":"responsivo","t":"Responsivo"},{"id":"css-moderno","t":"CSS moderno"},{"id":"profissional","t":"Profissional"},{"id":"javascript","t":"JavaScript"},{"id":"projetos-guiados","t":"Projetos guiados"},{"id":"java-fundamentos","t":"Java: fundamentos"},{"id":"java-oo","t":"Java: orientação a objetos"},{"id":"java-moderno","t":"Java moderno e Spring Boot"},{"id":"html-referencia","t":"Referência de HTML"},{"id":"logica","t":"Lógica de programação","g":1},{"id":"internet","t":"Como a internet funciona","g":1},{"id":"terminal","t":"Terminal e Git","g":1},{"id":"estudar","t":"Como estudar","g":1},{"id":"carreira","t":"Carreira em tecnologia","g":1}];</script>
 
-<div id="gate" class="gate" hidden>
-<style>
-body.locked > :not(#gate){display:none!important}
-#gate[hidden],#gate [hidden]{display:none!important}
-.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:#eef4ff;box-sizing:border-box}
-.gate-card{max-width:420px;width:100%;background:#fff;color:#111;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.gate-card h1{font-size:1.5rem;margin:0 0 8px}
-.gate-card p{margin:0 0 16px;color:#444}
-.gate-card label{display:block;font-weight:700;margin-bottom:6px}
-.gate-card input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #bbb;border-radius:8px;font:inherit;box-sizing:border-box}
-.gate-card button{width:100%;min-height:44px;margin-top:14px;padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-#gate-erro{margin-top:12px;color:#b42318}
-</style>
-<div class="gate-card">
-  <div id="gate-check"><h1>Verificando seu acesso…</h1><p>Isso pode levar alguns segundos.</p></div>
-  <div id="gate-auth" hidden><h1>Entre para acessar o curso</h1><p>Entre com seu e-mail e senha. Se for a primeira vez, clique em Criar conta.</p>
-  <form id="form-auth"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email" required><label for="auth-senha">Senha (mínimo 6 caracteres)</label><input id="auth-senha" type="password" autocomplete="current-password" required minlength="6"><button type="submit">Entrar</button><button type="button" id="gate-criar">Criar conta</button><button type="button" id="gate-esqueci" style="background:none;color:#2563eb;text-decoration:underline;margin-top:6px">Esqueci minha senha</button></form></div>
-  <form id="gate-cad" hidden><h1>Faça seu cadastro</h1><p>Como você quer ser chamado no curso?</p><label for="gate-nome">Nome</label><input id="gate-nome" name="nome" autocomplete="given-name" required minlength="2" maxlength="60"><button type="submit">Entrar no curso</button></form>
-  <form id="gate-nova" hidden><h1>Crie uma nova senha</h1><p>Escolha uma senha nova para a sua conta.</p><label for="nova-senha">Nova senha (mínimo 6 caracteres)</label><input id="nova-senha" type="password" autocomplete="new-password" required minlength="6"><button type="submit">Salvar nova senha</button></form>
-<div id="gate-erro" role="alert"></div>
-</div>
-</div>
-
-<header class="band hero" id="inicio"><div class="wrap hv">
-  <div class="ht">
-    <h2>Do zero ao seu primeiro site publicado: HTML, CSS e JavaScript na prática</h2>
-    <p class="lead">Você lê a aula, mexe no código ao lado e vê o resultado na hora. No fim, terá publicado o seu próprio site.</p>
-    <div class="hb">
-      <a class="go" id="go" href="#comece">Começar o curso</a>
-      <a class="go2" href="#modulos">Ver os módulos</a>
-    </div>
-    <div class="stats" id="stats"></div>
-  </div>
-  <div class="prev" aria-label="Prévia do primeiro exemplo do curso">
-    <pre><code>&lt;h3&gt;Olá, mundo!&lt;/h3&gt;
-&lt;a href="#"&gt;Saiba mais&lt;/a&gt;</code></pre>
-    <div class="res"><div class="cd"><h3>Olá, mundo!</h3><a href="#">Saiba mais</a></div></div>
-  </div>
-  <details class="more hm"><summary>Experimentar o editor de código</summary>
-  <div class="pg" data-title="Experimente: mude a cor, o texto ou o tamanho">
-<textarea spellcheck="false" aria-label="Código de exemplo do topo">
-<article class="cartao">
-  <h1>Olá, mundo!</h1>
-  <p>Este cartão é feito só com HTML e CSS.
-     Troque o texto e as cores à esquerda.</p>
-  <a href="#">Saiba mais</a>
-</article>
-
-<style>
-  body {
-    display: grid;
-    place-items: center;
-    min-height: 90vh;
-    background: #eef1fb;
-  }
-  .cartao {
-    background: white;
-    padding: 28px;
-    border-radius: 18px;
-    max-width: 320px;
-    box-shadow: 0 10px 30px rgb(11 31 75 / .15);
-  }
-  h1 { color: #0b1f4b; margin-top: 0; }
-  a {
-    display: inline-block;
-    background: #e0115f;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 99px;
-    text-decoration: none;
-  }
-</style></textarea>
-  </div>
-  </details>
-</div></header>
-
 <div class="trail"><div class="wrap">
-  <a class="brand" href="#inicio" aria-label="Início do curso"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span class="bt">Aprenda HTML</span></a>
+  <a class="brand" href="/" aria-label="Início do curso"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span class="bt">Aprenda HTML</span></a>
   <nav class="scroll" id="trail" aria-label="Navegação do curso"></nav>
   <div class="prog" aria-live="polite"><div class="tr"><div class="fi" id="fill"></div></div><span id="pct">0%</span></div>
 </div></div>
-
-<section class="band resumo" id="resumo"><div class="wrap">
-  <h2>Resumo do curso</h2>
-  <p>Em 11 semanas, com cerca de uma hora por dia, você sai do zero e publica o seu próprio site. Depois, pode seguir para a trilha de Java. O conteúdo está dividido em cinco blocos:</p>
-  <div class="rg">
-    <a href="#essenciais"><b>Base</b><span>Lógica, internet, terminal e Git, e como estudar. Comece por aqui.</span></a>
-    <a href="#modulos"><b>HTML e CSS</b><span>Estrutura, estilo, Flexbox, Grid e layouts responsivos.</span></a>
-    <a href="#javascript"><b>JavaScript</b><span>Do básico ao intermediário: DOM, eventos, assincronia, APIs, classes e testes.</span></a>
-    <a href="#java-fundamentos"><b>Java</b><span>Da instalação do JDK a uma API REST com Spring Boot, em três módulos.</span></a>
-    <a href="#projetos"><b>Prática e carreira</b><span>Quizzes, exercícios, projetos e como montar o seu portfólio.</span></a>
-  </div>
-</div></section>
-
-<style>
-@supports (animation-timeline: view()){
- @media (prefers-reduced-motion: no-preference){
-  .mc,.pj,.gl div,.sobre-passos>div,.bl li,.faq details{animation:surgir linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
- }
-}
-@keyframes surgir{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
-</style>
-<section class="band sobre" id="sobre"><div class="wrap">
-<h2>Como o site funciona</h2>
-<p class="sobre-lead">Este curso foi feito para você aprender HTML e CSS sem instalar nada. Tudo roda no navegador: você lê, testa o código ao lado e vê o resultado na hora.</p>
-<div class="steps sobre-passos">
- <div><b>1. Leia a aula</b>Explicações curtas, com exemplos fáceis de entender.</div>
- <div><b>2. Teste no editor</b>Mude o código e veja o resultado sem sair da página.</div>
- <div><b>3. Confira</b>Faça o quiz e o exercício, e compare com o gabarito.</div>
- <div><b>4. Publique</b>No fim, seus projetos estão no ar, prontos para o seu currículo.</div>
-</div>
-<p class="sobre-nota">Não precisa criar conta: seu progresso fica salvo neste navegador.</p>
-</div></section>
-<style>
-.sobre-lead{font-size:19px;color:var(--soft);max-width:70ch;margin:16px 0 24px}
-.sobre-passos{max-width:1000px}
-.sobre-passos div{box-shadow:var(--sh);border-radius:var(--r);padding:20px;font-size:16px}
-.sobre-passos b{font-size:19px}
-.sobre-nota{margin-top:20px;color:var(--soft);font-size:15.5px}
-</style>
-<section class="band beneficios" id="beneficios"><div class="wrap">
-<h2>O que você leva deste curso</h2>
-<ul class="bl">
-<li>Aulas explicativas, com exemplos que você pode copiar e testar</li>
-<li>Editores de código ao vivo em cada aula</li>
-<li>Exercícios com gabarito e quiz para fixar o conteúdo</li>
-<li>Projetos guiados que viram o seu portfólio publicado</li>
-<li>Glossário com busca e progresso salvo no navegador</li>
-</ul>
-</div></section>
-<section class="band faq" id="duvidas"><div class="wrap">
-<h2>Perguntas frequentes</h2>
-<details><summary>O curso é gratuito?</summary><p>Sim. Todas as aulas, exercícios e projetos estão disponíveis sem custo.</p></details>
-<details><summary>Preciso instalar algum programa?</summary><p>Para começar, não. Você pode usar qualquer navegador. Depois, a aula de VS Code mostra como instalar um editor gratuito.</p></details>
-<details><summary>Preciso saber programar?</summary><p>Não. O curso começa do zero, com HTML antes de CSS e JavaScript.</p></details>
-<details><summary>Quanto tempo leva?</summary><p>O plano de estudos sugere 11 semanas, com cerca de uma hora por dia.</p></details>
-</div></section>
-<style>
-.bl{display:grid;gap:12px;padding:0;list-style:none;margin:24px 0 0;max-width:760px}
-.bl li{padding:16px 20px;border-radius:14px;background:var(--panel);box-shadow:var(--sh)}
-.faq details{max-width:760px;margin-top:12px;background:var(--bg);border-radius:14px;box-shadow:var(--sh);padding:16px 20px}
-.faq summary{cursor:pointer;font-weight:700;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;min-height:44px;display:flex;align-items:center}
-.faq details p{margin:8px 0 0;color:var(--soft)}
-</style>
-<section class="band plan" id="plano"><div class="wrap">
-  <h2>Plano de estudos em 11 semanas</h2>
-  <p>Com cerca de uma hora por dia, cinco dias por semana. Se tiver mais tempo, acelere; o importante é não pular os exercícios. Marque cada aula como concluída e o seu progresso fica salvo neste navegador. Reserve também uma parte de cada semana para os módulos essenciais, mais abaixo.</p>
-  <details class="more"><summary>Ver o plano semana a semana</summary><div class="weeks" id="weeks"></div></details>
-</div></section>
-
-<details class="more all" id="conteudo"><summary>Ver todo o conteúdo do curso</summary>
-<section class="band mods" id="modulos"><div class="wrap">
-  <h2>Módulos do curso</h2>
-  <p>Escolha um módulo para abrir. Cada bloco mostra quantas aulas você já concluiu e como foi no quiz.</p>
-  <div class="mgrid" id="mgrid"></div>
-</div></section>
-
-<section class="band ess" id="essenciais"><div class="wrap">
-  <h2>Essenciais para quem está começando</h2>
-  <p>Conhecimentos que não são HTML nem CSS, mas que todo iniciante em programação precisa: lógica, internet, terminal e Git, como estudar e como entrar no mercado. Estude em paralelo aos módulos, um pouco por semana.</p>
-  <div class="mgrid" id="xgrid"></div>
-</div></section>
-
-<section class="band glo" id="glossario"><div class="wrap">
-  <h2>Glossário do iniciante</h2>
-  <p>Os termos que você vai ouvir no primeiro mês de estudos, explicados em uma frase.</p>
-  <label class="gs" for="gsearch">Buscar termo<input id="gsearch" type="search" placeholder="Ex.: API, commit, DNS" autocomplete="off"></label>
-  <p class="gc" id="gcount" aria-live="polite"></p>
-  <dl class="gl" id="glist"></dl>
-</div></section>
 
 <main id="curso">
 
@@ -1274,45 +1109,38 @@ class ContatoControllerTest {
 <!-- REFERÊNCIA -->
 </main>
 
-<section class="band projs" id="projetos"><div class="wrap">
-  <h2>Projetos práticos</h2>
-  <p>Aprender é fazer. Cada projeto junta o que você viu até ali. Publique todos no GitHub: eles serão o seu portfólio.</p>
-  <div class="pgrid" id="pgrid"></div>
-</div></section>
-
-<section class="band next" id="depois"><div class="wrap">
-  <div>
-    <h2>E depois do curso?</h2>
-    <p>Com HTML e CSS sólidos, você já consegue criar sites institucionais, landing pages e portfólios. Para seguir na carreira de front-end, este é o caminho mais comum.</p>
-  </div>
-  <ol>
-    <li><b>JavaScript a fundo:</b> você já tem a base do módulo 13. Agora vêm requisições com <code style="color:#fff;background:rgba(255,255,255,.12)">fetch</code>, promises, async/await e módulos.</li>
-    <li><b>Um framework:</b> React é o mais pedido em vagas; Vue e Svelte também são ótimos.</li>
-    <li><b>Ferramentas:</b> npm, Vite, TypeScript e testes.</li>
-    <li><b>Prática constante:</b> recrie interfaces de sites que você admira (para estudo, sem publicar como seu) e resolva desafios do <a href="https://www.frontendmentor.io/" style="color:#ff8fb8">Frontend Mentor</a>.</li>
-    <li><b>Referência para a vida:</b> a <a href="https://developer.mozilla.org/pt-BR/docs/Web" style="color:#ff8fb8">documentação MDN</a>, em português, e o <a href="https://caniuse.com/" style="color:#ff8fb8">Can I use</a> para checar suporte dos navegadores.</li>
-  </ol>
-</div></section>
-
-</details>
-<style>
-.share{border-top:2px solid var(--ink);background:var(--marca);color:#1b1b1f}
-.share .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.share h2{font-size:clamp(24px,3vw,32px)}.share p{margin:6px 0 0}
-.share .sb{display:flex;flex-wrap:wrap;gap:10px}
-.share .sb :is(a,button){display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:2px solid #1b1b1f;background:#fff;color:#1b1b1f;font:600 16px 'Source Sans 3',system-ui,sans-serif;text-decoration:none}
-.share .sb :is(a,button):hover{background:#1b1b1f;color:#fff}
-.share :focus-visible{outline-color:#1b1b1f}
-</style>
 <section class="band share" id="compartilhar"><div class="wrap">
   <div><h2>Conhece alguém que quer aprender a programar?</h2><p>Envie o curso. É grátis e não precisa criar conta.</p></div>
   <div class="sb" id="sb"></div>
 </div></section>
 <footer><div class="wrap fw">
-  <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span>Aprenda HTML</span></a>
-  <nav class="fl" aria-label="Rodapé"><a href="#modulos">Módulos</a><a href="#essenciais">Essenciais</a><a href="#glossario">Glossário</a><a href="#projetos">Projetos</a><a href="/privacidade/">Privacidade</a></nav>
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span>Aprenda HTML</span></a>
+  <nav class="fl" aria-label="Rodapé"><a href="/#modulos">Módulos</a><a href="/#essenciais">Essenciais</a><a href="/#glossario">Glossário</a><a href="/#projetos">Projetos</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a></nav>
   <p>Seu progresso e as respostas dos quizzes ficam salvos apenas neste navegador.</p>
 </div></footer>
+
+<div id="gate" class="gate" hidden>
+<style>
+body.locked > :not(#gate){display:none!important}
+#gate[hidden],#gate [hidden]{display:none!important}
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:#eef4ff;box-sizing:border-box}
+.gate-card{max-width:420px;width:100%;background:#fff;color:#111;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.gate-card h2{font-size:1.5rem;margin:0 0 8px}
+.gate-card p{margin:0 0 16px;color:#444}
+.gate-card label{display:block;font-weight:700;margin-bottom:6px}
+.gate-card input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #bbb;border-radius:8px;font:inherit;box-sizing:border-box}
+.gate-card button{width:100%;min-height:44px;margin-top:14px;padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#gate-erro{margin-top:12px;color:#b42318}
+</style>
+<div class="gate-card">
+  <div id="gate-check"><h2>Verificando seu acesso…</h2><p>Isso pode levar alguns segundos.</p></div>
+  <div id="gate-auth" hidden><h2>Entre na sua conta</h2><p>Entre com seu e-mail e senha. Se for a primeira vez, clique em Criar conta.</p>
+  <form id="form-auth"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email" required><label for="auth-senha">Senha (mínimo 6 caracteres)</label><input id="auth-senha" type="password" autocomplete="current-password" required minlength="6"><button type="submit">Entrar</button><button type="button" id="gate-criar">Criar conta</button><button type="button" id="gate-esqueci" style="background:none;color:#2563eb;text-decoration:underline;margin-top:6px">Esqueci minha senha</button></form></div>
+  <form id="gate-cad" hidden><h2>Faça seu cadastro</h2><p>Como você quer ser chamado no curso?</p><label for="gate-nome">Nome</label><input id="gate-nome" name="nome" autocomplete="given-name" required minlength="2" maxlength="60"><button type="submit">Entrar no curso</button></form>
+  <form id="gate-nova" hidden><h2>Crie uma nova senha</h2><p>Escolha uma senha nova para a sua conta.</p><label for="nova-senha">Nova senha (mínimo 6 caracteres)</label><input id="nova-senha" type="password" autocomplete="new-password" required minlength="6"><button type="submit">Salvar nova senha</button></form>
+<div id="gate-erro" role="alert"></div>
+</div>
+</div>
 
 <script>
 /* idioma: decide antes de tudo e baixa só a tradução necessária (português não baixa nada) */
@@ -1320,10 +1148,10 @@ class ContatoControllerTest {
 let L=null;
 try{L=localStorage.getItem(STORE)}catch(e){}
 if(!SUP.includes(L)){const m=/(?:^|;)lang:(\w\w)/.exec(window.name||'');if(m)L=m[1]}
-if(!SUP.includes(L)&&/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent||''))L='pt';
-if(!SUP.includes(L)){L='en';for(const x of (navigator.languages||[navigator.language||''])){const b=String(x).slice(0,2).toLowerCase();if(SUP.includes(b)){L=b;break}}}
+/* sem escolha salva, todos veem português: o mesmo conteúdo para visitantes, buscadores e o robô do AdSense */
+if(!SUP.includes(L))L='pt';
 window.I18N_L=L;
-if(L!=='pt')document.write('<script src="/i18n-'+L+'.js?v=2"><\/script>');}
+if(L!=='pt')document.write('<script src="/i18n-'+L+'.js?v=3"><\/script>');}
 </script>
 <script>
 {
@@ -1494,21 +1322,6 @@ await decidir();
   new IntersectionObserver((ent,ob)=>{if(ent[0].isIntersecting){ob.disconnect();digitar()}},{threshold:.6}).observe(prev);
  }
 }
-/* cartões que sobem ao rolar: versão em JavaScript para navegadores sem animation-timeline */
-(function(){
-  if(CSS.supports('animation-timeline','view()'))return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const sel='.mc,.pj,.gl div,.sobre-passos>div,.bl li,.faq details';
-  const st=document.createElement('style');
-  st.textContent='.jsrev :is('+sel+'):not(.vis){opacity:0;translate:0 28px}.jsrev :is('+sel+'){transition:opacity .6s ease,translate .6s ease,transform .15s,border-color .15s,box-shadow .15s}';
-  document.head.appendChild(st);
-  document.documentElement.classList.add('jsrev');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
-  const seen=new WeakSet();
-  const run=()=>document.querySelectorAll(sel).forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});
-  run();
-  let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true});
-})();
 /* prévia do topo: o texto do cartão é editável e o código acompanha */
 (function(){
   const cd=document.querySelector('.prev .cd'); if(!cd)return;
@@ -1531,252 +1344,9 @@ await decidir();
   dica.textContent=T('Clique no título ou no botão e edite o texto. O código ao lado muda junto.');
   cd.parentElement.appendChild(dica);
 })();
-const PROJ=TR([
- {n:'Depois do módulo 3',t:'Página de perfil',d:'Uma página sobre você, só com HTML semântico.',r:['header, main e footer','Foto com alt e figcaption','Lista de hobbies e links para redes','Navegável por teclado']},
- {n:'Depois do módulo 6',t:'Site de receitas',d:'Três páginas ligadas entre si, com um CSS externo.',r:['Tabela de ingredientes','Formulário de contato com validação','Tipografia do Google Fonts','Cards com box model caprichado']},
- {n:'Depois do módulo 10',t:'Landing page responsiva',d:'A página de um produto ou serviço fictício, mobile first.',r:['Menu com Flexbox','Seção de planos com Grid','Perfeita de 360px a 1440px','Imagens otimizadas e com lazy loading']},
- {n:'Depois do módulo 13',t:'App de previsão do tempo',d:'Mostra o tempo agora em qualquer cidade, com uma API pública.',r:['fetch e async/await','Mensagens de carregamento e de erro','Última cidade salva no localStorage','Formulário acessível']},
- {n:'Projeto final',t:'Seu portfólio publicado',d:'O site que vai para o seu currículo e LinkedIn.',r:['Variáveis, tema escuro e animações suaves','Menu mobile e botão de tema com JavaScript','Organizado com BEM e reset','Lighthouse acima de 90 em tudo','No ar pelo GitHub Pages ou Netlify']},
- {n:'Trilha de Java',t:'API de tarefas com Spring Boot',d:'Uma API REST com banco de dados, validação e testes.',r:['Spring Web e Spring Data JPA','Validação dos dados recebidos','Respostas 201, 204, 400 e 404','Testes automatizados com MockMvc']}
-]);
-const WEEKS=TR([['Semana 1','Módulos 1 e 2: fundamentos'],['Semana 2','Módulos 3 e 4: semântica, tabelas e formulários'],['Semana 3','Projeto 1 e módulo 5: primeiros passos com CSS',1],['Semana 4','Módulos 6 e 7: box model e posicionamento'],['Semana 5','Projeto 2: site de receitas',1],['Semana 6','Módulo 8: Flexbox'],['Semana 7','Módulo 9: Grid'],['Semana 8','Módulo 10 e projeto 3: landing page responsiva',1],['Semana 9','Módulos 11 e 12: CSS moderno e profissional'],['Semana 10','Módulo 13: primeiros passos com JavaScript'],['Semana 11','Projeto 4 e projeto final: app de clima e seu portfólio publicado',1],['Depois','Módulos 14 a 16 e a API de tarefas em Java, no seu ritmo']]);
-const QZ=TR({
-comece:[
- {q:'Qual a diferença entre um caminho relativo e um absoluto?',o:['O relativo parte da pasta atual; o que começa com barra parte da raiz do site','O absoluto é sempre mais curto','O relativo só funciona na internet','Não há diferença'],e:'Por isso `css/style.css` depende de onde o arquivo está, enquanto `/css/style.css` sempre parte da raiz.'},
- {q:'O que o Live Server faz?',o:['Recarrega a página no navegador sempre que você salva','Publica o site na internet','Corrige erros de CSS','Cria a estrutura do HTML'],e:'Ele roda um servidor local para testar o site do jeito que ele vai funcionar na web.'},
- {q:'Qual linguagem define a estrutura e o conteúdo de uma página?',o:['HTML','CSS','JavaScript','DNS'],e:'HTML marca o conteúdo; CSS cuida da aparência e JavaScript do comportamento.'},
- {q:'Qual meta tag faz a página se ajustar à tela do celular?',o:['`<meta name="viewport">`','`<meta charset="UTF-8">`','`<meta name="description">`','`<title>`'],e:'Sem a meta viewport, o celular mostra a página como se fosse um computador, minúscula.'},
- {q:'Qual deve ser o nome do arquivo da página inicial?',o:['`index.html`','`home.html`','`Inicio.html`','`principal.html`'],e:'Servidores procuram o index.html automaticamente quando ninguém pede um arquivo específico.'},
- {q:'Que atalho abre as DevTools na maioria dos navegadores?',o:['F12','F5','Ctrl+S','Alt+Tab'],e:'F12 (ou clique direito → Inspecionar). F5 apenas recarrega a página.'},
- {q:"Onde o navegador procura erros de JavaScript e avisos da página?",o:["Na aba Console das DevTools","Na barra de endereço","No menu Favoritos","No arquivo index.html"],e:"O Console mostra erros, avisos e o que você imprimir com console.log."},
- {q:"Qual é a melhor forma de nomear arquivos e pastas de um site?",o:["Letras minúsculas, sem espaços e sem acentos","Com espaços, para ficar legível","Com letras maiúsculas e acentos","Tanto faz, o servidor corrige"],e:"Servidores diferenciam maiúsculas e minúsculas, e espaços e acentos viram códigos estranhos na URL."},
- {q:"O que o navegador faz primeiro ao receber um arquivo HTML?",o:["Lê o código e monta a árvore de elementos (DOM)","Executa todo o CSS","Envia o arquivo para o servidor","Converte a página em imagem"],e:"Ele lê o HTML de cima para baixo e monta o DOM; depois aplica o CSS e desenha a página."},
- {q:"Por que salvar o arquivo antes de olhar o resultado no navegador?",o:["O navegador só mostra o que está salvo no disco","Para o VS Code corrigir os erros","Para publicar o site","Não faz diferença"],e:"Sem salvar, o navegador continua lendo a versão antiga. O Live Server recarrega a cada salvamento."}],
-'html-basico':[
- {q:'Qual a diferença entre div e span?',o:['div é de bloco e ocupa a linha; span fica no fluxo do texto','span é de bloco e div fica no fluxo do texto','Não há diferença','div só existe no CSS'],e:'Ambos são caixas sem significado semântico: use-os quando nenhuma tag semântica servir.'},
- {q:'Para que serve o validador do W3C?',o:['Encontrar erros de sintaxe no HTML','Publicar o site','Medir a velocidade da página','Traduzir o conteúdo'],e:'Ele aponta tags fechadas de forma errada, atributos inválidos e elementos mal aninhados.'},
- {q:'Qual destes é um elemento vazio, sem tag de fechamento?',o:['`<img>`','`<p>`','`<a>`','`<li>`'],e:'img, br, hr, input e meta não têm conteúdo nem fechamento.'},
- {q:'Quantos h1 uma página deve ter?',o:['Um','Nenhum','Um por parágrafo','Quantos quiser, para deixar o texto grande'],e:'Um h1 por página, com o assunto principal. O tamanho se ajusta no CSS.'},
- {q:'Como fazer um link para o elemento com id="contato" na mesma página?',o:['`href="#contato"`','`href="contato"`','`href=".contato"`','`href="@contato"`'],e:'O # indica uma âncora: o navegador rola até o elemento com aquele id.'},
- {q:'Qual o alt certo para uma imagem puramente decorativa?',o:['`alt=""` (vazio)','Não colocar alt','`alt="imagem"`','`alt="decoração"`'],e:'alt vazio diz ao leitor de tela para pular a imagem. Sem alt, ele pode ler o nome do arquivo.'},
- {q:"Qual atributo de um link define o endereço de destino?",o:["`href`","`src`","`alt`","`target`"],e:"href leva o endereço. src é usado em imagens e scripts, e target define onde o link abre."},
- {q:"Qual tag cria uma lista com marcadores, sem números?",o:["`<ul>`","`<ol>`","`<dl>`","`<list>`"],e:"ul é lista não ordenada; ol é numerada; dl é lista de definições. A tag list não existe."},
- {q:"O que vai dentro do `<head>`?",o:["Informações sobre a página, como título, charset e links para CSS","O conteúdo que aparece na tela","O cabeçalho visível do site","Somente scripts"],e:"O head guarda metadados. O que aparece para a pessoa fica no body."},
- {q:"Para que serve `<figure>` com `<figcaption>`?",o:["Juntar uma imagem e a legenda dela","Deixar a imagem maior","Carregar a imagem mais rápido","Criar uma galeria automática"],e:"figure agrupa a mídia e figcaption descreve o que ela mostra, para todo mundo e para leitores de tela."}],
-semantica:[
- {q:'Qual elemento representa um bloco de navegação principal?',o:['nav','aside','section','menu'],e:'nav agrupa os links de navegação principais e é anunciado como navegação pelos leitores de tela.'},
- {q:'O que faz aria-hidden="true"?',o:['Esconde o elemento dos leitores de tela, sem mudar a aparência','Esconde o elemento da tela e dos leitores de tela','Desativa o JavaScript do elemento','Torna o texto invisível para buscadores'],e:'Use em ícones decorativos que repetem um texto ao lado. Ele não esconde nada de quem enxerga.'},
- {q:'Quantos elementos main uma página deve ter?',o:['Um','Um por seção','Nenhum, é opcional e antigo','Dois: um para o menu e um para o texto'],e:'main marca o conteúdo principal e só pode haver um visível por página.'},
- {q:'Qual elemento usar para um conteúdo que faz sentido sozinho, como um post?',o:['`<article>`','`<aside>`','`<div>`','`<nav>`'],e:'article é conteúdo independente: post, notícia, card de produto.'},
- {q:'Para um elemento que executa uma ação, como abrir um menu, use:',o:['`<button>`','`<div>` com evento de clique','`<span>`','`<a href="#">`'],e:'button já recebe foco do teclado, funciona com Enter e Espaço e é anunciado como botão.'},
- {q:'Qual é o melhor texto para um link?',o:['Ver preços dos planos','Clique aqui','Saiba mais','Link'],e:'O texto deve fazer sentido fora do contexto: leitores de tela listam os links sozinhos.'},
- {q:"Qual elemento marca o rodapé de uma página ou seção?",o:["`<footer>`","`<bottom>`","`<aside>`","`<section>`"],e:"footer guarda informações finais, como contato e direitos. bottom não existe."},
- {q:"Qual tecla leva o foco para o próximo link ou botão?",o:["Tab","Enter","Espaço","Esc"],e:"Tab avança, Shift+Tab volta. Enter e Espaço acionam o que está em foco."},
- {q:"Qual é o contraste mínimo recomendado para texto normal?",o:["4,5 para 1","2 para 1","10 para 1","Não existe mínimo"],e:"As diretrizes WCAG pedem 4,5:1 para texto normal e 3:1 para texto grande."},
- {q:"Quando usar ARIA?",o:["Só quando nenhum elemento HTML nativo resolve","Em todos os elementos","No lugar de botões e links","Para mudar a cor do texto"],e:"A primeira regra do ARIA: se existe um elemento nativo com o comportamento certo, use ele."}],
-'tabelas-forms':[
- {q:'Qual método de envio é mais indicado para senhas?',o:['POST, porque os dados não aparecem na URL','GET, porque é mais rápido','Tanto faz','PUT, porque é o mais seguro'],e:'Com GET os dados viajam na URL e podem ficar guardados em históricos. Mesmo com POST, a conexão precisa ser HTTPS.'},
- {q:'O que aparece na URL quando um formulário usa GET?',o:['Os campos, como ?nome=Ana','Nada, os dados somem','Apenas a senha','O código do CSS'],e:'GET coloca os dados na URL depois do ponto de interrogação; POST os envia no corpo da requisição.'},
- {q:'Para que servem as tabelas em HTML?',o:['Mostrar dados em linhas e colunas','Montar o layout da página','Centralizar elementos','Criar colunas de texto'],e:'Layout se faz com Flexbox e Grid. Tabelas são para dados tabulares.'},
- {q:'Como ligar um label a um campo?',o:['O `for` do label igual ao `id` do campo','O `name` igual nos dois','Usando placeholder','Uma `class` igual nos dois'],e:'Com for e id ligados, clicar no rótulo foca o campo e o leitor de tela lê o rótulo.'},
- {q:'Qual atributo torna um campo obrigatório?',o:['`required`','`needed`','`mandatory`','`validate`'],e:'required impede o envio enquanto o campo estiver vazio.'},
- {q:'Como fazer uma célula ocupar três colunas?',o:['`colspan="3"`','`rowspan="3"`','`span="3"`','`cols="3"`'],e:'colspan junta colunas; rowspan junta linhas.'},
- {q:"Qual elemento dá um título a uma tabela?",o:["`<caption>`","`<title>`","`<th>`","`<legend>`"],e:"caption fica logo depois de table e é lido por leitores de tela antes dos dados."},
- {q:"Qual tipo de input abre o teclado de e-mail no celular e valida o formato?",o:["`type=\"email\"`","`type=\"text\"`","`type=\"mail\"`","`type=\"arroba\"`"],e:"type=\"email\" mostra o @ no teclado e o navegador confere o formato antes de enviar."},
- {q:"Como agrupar opções de rádio relacionadas com um título?",o:["`<fieldset>` com `<legend>`","`<div>` com `<h2>`","`<group>` com `<label>`","`<table>` com `<caption>`"],e:"fieldset agrupa os campos e legend é anunciado junto com cada opção."},
- {q:"Qual a diferença entre `disabled` e `readonly`?",o:["readonly é enviado no formulário; disabled não","disabled é enviado; readonly não","Os dois são iguais","readonly esconde o campo"],e:"Um campo readonly pode ser lido e focado e vai junto no envio. Um campo disabled fica de fora."}],
-'css-basico':[
- {q:'Qual propriedade define a cor do texto?',o:['color','background','font-color','text-color'],e:'color muda o texto; background-color muda o fundo do elemento.'},
- {q:'O que faz text-decoration: none em um link?',o:['Remove o sublinhado','Remove o link','Deixa o texto invisível','Muda a cor do link'],e:'O link continua funcionando; só o traço embaixo some. Mantenha o link distinguível do texto comum por outro meio, como a cor.'},
- {q:'Qual seletor tem maior especificidade?',o:['`#menu`','`.menu a`','`nav a`','`a:hover`'],e:'Um id (1,0,0) vence qualquer quantidade de classes e tags.'},
- {q:'Qual a forma recomendada de incluir CSS num site?',o:['Arquivo externo com `<link>`','Atributo `style` em cada elemento','Um `<style>` copiado em cada página','Dentro do `<title>`'],e:'Um arquivo externo serve todas as páginas e fica em cache no navegador.'},
- {q:'Qual destas propriedades é herdada pelos filhos?',o:['`color`','`margin`','`border`','`background`'],e:'Propriedades de texto (color, font-family, line-height) são herdadas; as de caixa, não.'},
- {q:'Qual unidade respeita o tamanho de fonte escolhido pelo usuário?',o:['`rem`','`px`','`vw`','`cm`'],e:'rem é relativa à fonte do html, que acompanha a configuração do navegador.'},
- {q:"Qual seletor escolhe todos os elementos com a classe destaque?",o:["`.destaque`","`#destaque`","`destaque`","`*destaque`"],e:"Ponto seleciona classe, cerquilha seleciona id e o nome sozinho seleciona a tag."},
- {q:"Duas regras com a mesma especificidade mudam a mesma propriedade. Qual vale?",o:["A que aparece por último no CSS","A primeira","A mais curta","Nenhuma das duas"],e:"Em empate de especificidade, a ordem decide: a última regra vence."},
- {q:"O que `:hover` seleciona?",o:["O elemento sob o ponteiro do mouse","O elemento clicado uma vez","O primeiro filho","Os links já visitados"],e:"hover vale enquanto o ponteiro está em cima. Em telas de toque ele quase não acontece, então não esconda nada importante nele."},
- {q:"Qual destas cores tem transparência?",o:["`rgb(0 0 0 / 50%)`","`#000000`","`black`","`rgb(0 0 0)`"],e:"O valor depois da barra é a opacidade: 50% deixa a cor meio transparente."}],
-'box-model':[
- {q:'Qual propriedade cria o espaço entre a borda e o conteúdo?',o:['padding','margin','border-spacing','gap'],e:'Padding fica dentro da borda e herda a cor de fundo; margin fica do lado de fora.'},
- {q:'Num bloco com largura definida, o que faz margin: 0 auto?',o:['Centraliza o bloco na horizontal','Deixa o bloco à esquerda','Faz o bloco sumir','Estica o bloco até a borda da tela'],e:'As margens laterais automáticas dividem o espaço livre igualmente.'},
- {q:'Com `box-sizing: border-box`, o width inclui:',o:['Conteúdo, padding e borda','Só o conteúdo','Conteúdo e margem','Tudo, inclusive a margem'],e:'A margem fica sempre de fora. É por isso que border-box facilita as contas.'},
- {q:'O que significa `margin: 10px 20px`?',o:['10px em cima e embaixo, 20px nos lados','10px em cima, 20px embaixo','10px à esquerda, 20px à direita','10px fora, 20px dentro'],e:'Com dois valores: o primeiro é vertical, o segundo horizontal.'},
- {q:'Um bloco tem margin-bottom de 20px e o seguinte margin-top de 30px. Qual o espaço entre eles?',o:['30px','50px','20px','25px'],e:'Margens verticais vizinhas se fundem e vale a maior.'},
- {q:'Qual a largura ideal para linhas de texto?',o:['Cerca de 65 caracteres (`65ch`)','100% da tela','20 caracteres','Exatamente 1200px'],e:'Entre 50 e 75 caracteres por linha a leitura fica confortável.'},
- {q:"Com `box-sizing: content-box`, um bloco com width 200px, padding 20px e borda 5px ocupa quanto de largura?",o:["250px","200px","220px","205px"],e:"200 de conteúdo + 2×20 de padding + 2×5 de borda = 250px. Com border-box, seriam 200px."},
- {q:"Qual a diferença entre `display: none` e `visibility: hidden`?",o:["none tira o elemento do layout; hidden esconde mas mantém o espaço","Os dois mantêm o espaço","none só esconde no celular","hidden apaga o elemento do HTML"],e:"Com visibility: hidden sobra um buraco do tamanho do elemento; com display: none ele some por completo."},
- {q:"Um elemento inline, como `<span>`, aceita width e height?",o:["Não; para isso use inline-block ou block","Sim, sempre","Só height","Só se tiver borda"],e:"Elementos inline seguem o tamanho do texto. inline-block fica na linha e aceita medidas."},
- {q:"O que `overflow: auto` faz num bloco com conteúdo maior que ele?",o:["Mostra barra de rolagem só quando precisa","Esconde o que sobra sem rolagem","Aumenta o bloco","Diminui a fonte"],e:"auto rola só se necessário; hidden corta; scroll mostra a barra sempre."}],
-posicao:[
- {q:'Qual valor de position mantém o elemento fixo na tela mesmo quando a página rola?',o:['fixed','absolute','relative','static'],e:'Com fixed, o elemento se prende à janela. Por isso é o recurso de botões flutuantes e avisos.'},
- {q:'O que muda num elemento com position: relative?',o:['Ele continua no fluxo, mas pode ser deslocado com top e left','Ele sai do fluxo da página','Ele fica sempre no topo','Ele perde o z-index'],e:'relative não tira o elemento do lugar; ele só serve de referência para filhos absolute.'},
- {q:'Um elemento com position: absolute se posiciona em relação a:',o:['Ao ancestral posicionado mais próximo','Sempre ao body','Ao elemento anterior','Sempre à janela'],e:'Por isso se coloca position: relative no pai, como no card com selo.'},
- {q:'Qual valor faz um cabeçalho rolar com a página e depois grudar no topo?',o:['`sticky`','`fixed`','`absolute`','`static`'],e:'sticky rola normalmente até o ponto definido em top e então gruda.'},
- {q:'Qual propriedade decide quem fica por cima quando elementos se sobrepõem?',o:['`z-index`','`order`','`top`','`float`'],e:'z-index maior fica na frente, entre elementos posicionados.'},
- {q:'O que usar para montar o layout de uma página?',o:['Flexbox e Grid','position: absolute','float','Tabelas'],e:'Flexbox e Grid se adaptam ao conteúdo e ao tamanho da tela.'},
- {q:"Um elemento com `position: absolute` continua ocupando espaço no fluxo da página?",o:["Não, os vizinhos ocupam o lugar dele","Sim, como antes","Só na vertical","Só se tiver z-index"],e:"absolute tira o elemento do fluxo. Por isso o pai pode encolher e os vizinhos sobem."},
- {q:"`inset: 0` é um atalho para:",o:["`top: 0; right: 0; bottom: 0; left: 0`","`margin: 0`","`padding: 0`","`z-index: 0`"],e:"inset junta as quatro bordas. Com position: absolute, ele estica o elemento sobre o pai inteiro."},
- {q:"Por que um `position: sticky` às vezes não gruda?",o:["Um ancestral tem overflow hidden ou o elemento não tem top definido","Porque falta z-index","Porque sticky só funciona no celular","Porque o elemento é um link"],e:"sticky precisa de top (ou outro lado) e não funciona dentro de um ancestral com overflow diferente de visible."},
- {q:"Hoje, para que ainda se usa `float`?",o:["Para o texto contornar uma imagem","Para montar colunas da página","Para centralizar na vertical","Para fixar o menu"],e:"Layouts são com Flexbox e Grid. float continua útil para o texto em volta de uma foto."}],
-flexbox:[
- {q:'Com flex-direction: column, justify-content alinha em qual eixo?',o:['Vertical','Horizontal','Nos dois','Nenhum'],e:'Em coluna, o eixo principal é o vertical. Por isso justify-content alinha na vertical e align-items na horizontal.'},
- {q:'Qual valor de align-items estica os itens até a altura da linha?',o:['stretch','center','flex-end','baseline'],e:'stretch é o padrão: os itens ocupam toda a altura disponível, por isso os cards ficam do mesmo tamanho.'},
- {q:'Em flex-direction: row, justify-content alinha os itens:',o:['Na horizontal, o eixo principal','Na vertical','Só o primeiro item','O texto dentro dos itens'],e:'justify-content atua no eixo principal; align-items no cruzado.'},
- {q:'Como empurrar um item, e os seguintes, para a direita num menu flex?',o:['`margin-left: auto` no item','`float: right`','`position: absolute`','`order: 99`'],e:'A margem automática ocupa todo o espaço livre antes do item.'},
- {q:'Um item tem `flex: 1` e outro `flex: 2`. O que acontece?',o:['O segundo recebe o dobro do espaço livre','Os dois ficam iguais','O primeiro fica maior','O segundo vai para a linha de baixo'],e:'O valor de flex-grow distribui o espaço livre proporcionalmente.'},
- {q:'Qual combinação centraliza um item na horizontal e na vertical?',o:['`display: flex; justify-content: center; align-items: center`','`text-align: center`','`margin: auto` num elemento inline','`vertical-align: middle`'],e:'Com altura no pai (min-height), essas três linhas centralizam qualquer coisa.'},
- {q:"O que `gap: 16px` faz num container flex?",o:["Coloca 16px só entre os itens","Coloca 16px em volta de cada item","Aumenta o padding do container","Afasta o container da página"],e:"gap não soma espaço nas bordas de fora, ao contrário de margin."},
- {q:"Com `flex-wrap: wrap`, o que acontece quando os itens não cabem?",o:["Eles quebram para a linha seguinte","Eles encolhem até sumir","Aparece uma barra de rolagem","O container fica maior que a tela"],e:"Sem wrap (o padrão é nowrap), os itens se espremem numa linha só."},
- {q:"Um texto longo estoura um item flex. Qual regra costuma resolver?",o:["`min-width: 0` no item","`width: 100%` no container","`flex-wrap: nowrap`","`display: inline`"],e:"Itens flex não encolhem menos que o conteúdo por padrão. min-width: 0 libera o encolhimento."},
- {q:"Qual o problema de usar `order` para reorganizar itens?",o:["A ordem de leitura e do teclado continua a do HTML","Não funciona no celular","Apaga os itens","Deixa a página lenta"],e:"Quem navega por teclado ou leitor de tela segue o HTML. Se a ordem importa, mude o HTML."}],
-grid:[
- {q:'Qual propriedade define o espaço entre linhas e colunas do grid?',o:['gap','padding','margin','spacing'],e:'gap (ou row-gap e column-gap) cria o espaço entre as trilhas sem mexer nas bordas externas.'},
- {q:'Em grid-template-columns: 1fr 2fr, qual coluna é maior?',o:['A segunda','A primeira','As duas são iguais','Depende do texto'],e:'O espaço livre é dividido em três partes: a primeira coluna recebe uma, e a segunda, duas.'},
- {q:'O que significa 1fr?',o:['Uma fração do espaço livre','1 pixel','1% da tela','Uma linha de grade'],e:'1fr 2fr divide o espaço livre em três partes: uma e duas.'},
- {q:'Qual linha cria uma grade responsiva sem media query?',o:['`repeat(auto-fit, minmax(200px, 1fr))`','`repeat(3, 200px)`','`grid-auto-flow: column`','`grid-gap: auto`'],e:'Cabem quantas colunas de pelo menos 200px a largura permitir.'},
- {q:'Como fazer um item ocupar duas colunas?',o:['`grid-column: span 2`','`colspan: 2`','`flex: 2`','`width: 200%`'],e:'span 2 estende o item por duas trilhas a partir de onde ele cai.'},
- {q:'Para uma galeria com linhas e colunas alinhadas, o melhor é:',o:['Grid','Flexbox','position: absolute','Tabelas'],e:'Grid controla as duas dimensões ao mesmo tempo.'},
- {q:"O que `grid-column: 1 / -1` faz?",o:["O item ocupa da primeira à última linha de coluna","O item some","O item vai para a última coluna","O item ocupa só a primeira coluna"],e:"-1 é a última linha da grade. Assim o item atravessa a largura toda, útil para títulos e banners."},
- {q:"Qual a diferença entre `auto-fit` e `auto-fill`?",o:["auto-fit estica os itens no espaço vazio; auto-fill guarda colunas vazias","São iguais","auto-fill só funciona com fr","auto-fit cria linhas, não colunas"],e:"Com poucos itens, auto-fit os faz ocupar a largura toda; auto-fill mantém trilhas vazias."},
- {q:"Para que servem as áreas nomeadas (`grid-template-areas`)?",o:["Desenhar o layout com nomes, como cabeçalho, menu e conteúdo","Dar nomes às classes CSS","Traduzir a página","Criar animações"],e:"Cada item recebe grid-area e o layout fica legível; numa media query você redesenha as áreas."},
- {q:"Quando o Grid é mais indicado que o Flexbox?",o:["Quando você controla linhas e colunas ao mesmo tempo","Para alinhar itens numa única linha","Para centralizar um ícone num botão","Nunca, Flexbox faz tudo"],e:"Flexbox trabalha numa direção; Grid, em duas. Os dois convivem na mesma página."}],
-responsivo:[
- {q:'Qual é a diferença entre mobile first e desktop first?',o:['Mobile first começa pelo celular e adiciona regras com min-width','Desktop first usa apenas min-width','Não há diferença','Mobile first não usa media query'],e:'Começar pelo caso mais simples facilita a manutenção, e o celular baixa menos CSS.'},
- {q:'Para que serve loading="lazy" numa imagem?',o:['Adiar o carregamento até a imagem se aproximar da tela','Carregar a imagem duas vezes','Diminuir a qualidade da imagem','Ocultar a imagem'],e:'Imagens fora da tela não disputam banda com o conteúdo principal, o que deixa a página mais rápida.'},
- {q:'No mobile first, as media queries normalmente usam:',o:['`min-width`','`max-width`','`orientation`','`hover`'],e:'Você parte do celular e adiciona regras conforme a tela cresce.'},
- {q:'O que faz `font-size: clamp(1rem, 4vw, 2rem)`?',o:['Cresce com a tela, entre 1rem e 2rem','Fica sempre em 4vw','Fica sempre em 1rem','Alterna entre 1rem e 2rem'],e:'clamp(mínimo, ideal, máximo) limita um valor fluido.'},
- {q:'Container queries respondem ao tamanho:',o:['Do container onde o componente está','Da janela do navegador','Do aparelho','Da fonte'],e:'O mesmo componente se adapta ao espaço disponível, onde quer que seja usado.'},
- {q:'Qual regra impede uma imagem de estourar a largura do pai?',o:['`max-width: 100%`','`width: 100vw`','`overflow: visible`','`height: 100%`'],e:'Com height: auto, a imagem encolhe mantendo a proporção.'},
- {q:"Para que serve a unidade `dvh`?",o:["Medir a altura real da tela do celular, que muda com as barras do navegador","Medir a largura do container","Definir o tamanho da fonte","Deixar a imagem nítida"],e:"100vh pode ficar maior que a área visível no celular; 100dvh acompanha as barras que aparecem e somem."},
- {q:"Como escolher os breakpoints das media queries?",o:["Pelo ponto em que o conteúdo começa a quebrar","Pelo tamanho de cada modelo de celular","Sempre 320, 768 e 1024","Quanto mais, melhor"],e:"Estique a tela devagar e crie um breakpoint onde o layout piora. Assim ele serve para qualquer aparelho."},
- {q:"O que `srcset` com `sizes` faz numa imagem?",o:["Deixa o navegador baixar o arquivo do tamanho certo para a tela","Corta a imagem","Muda o formato para WebP","Deixa a imagem em preto e branco"],e:"Você oferece várias larguras e o navegador escolhe a menor que fica nítida, economizando dados."},
- {q:"Qual media query detecta aparelhos sem mouse, como celulares?",o:["`(hover: none)`","`(max-width: 0)`","`(touch: yes)`","`(mobile: true)`"],e:"hover: none e pointer: coarse indicam toque. Use-as para não depender do mouse em cima."}],
-'css-moderno':[
- {q:'Qual função escolhe um valor conforme o tema claro ou escuro?',o:['light-dark()','theme()','dark()','mode()'],e:'light-dark(claro, escuro) usa a cor certa conforme o color-scheme do sistema.'},
- {q:'O que :is() faz?',o:['Agrupa seletores para reduzir repetição','Verifica se o elemento existe','Cria variáveis CSS','Anima elementos'],e:'.card :is(h2, h3) equivale a escrever .card h2 e .card h3 separados.'},
- {q:'Como se declara uma variável CSS?',o:['`--marca: #e0115f;` dentro de `:root`','`$marca: #e0115f;`','`var-marca: #e0115f;`','`@marca: #e0115f;`'],e:'Custom properties começam com dois hifens e são lidas com var(--marca). $ é do Sass.'},
- {q:'Quais propriedades são mais leves para animar?',o:['`transform` e `opacity`','`width` e `height`','`margin` e `top`','`font-size` e `padding`'],e:'transform e opacity não obrigam o navegador a recalcular o layout.'},
- {q:'O que o seletor `:has()` permite?',o:['Estilizar um elemento pelo que ele contém','Selecionar só ids','Criar variáveis','Animar elementos'],e:'.card:has(img) seleciona o card que tem uma imagem dentro.'},
- {q:'Para que serve `prefers-reduced-motion`?',o:['Respeitar quem prefere menos movimento','Acelerar animações','Detectar celulares','Ativar o tema escuro'],e:'Para algumas pessoas, movimento causa tontura. Reduza ou desligue as animações.'},
- {q:"O que `var(--cor, blue)` faz se `--cor` não estiver definida?",o:["Usa blue como valor reserva","Dá erro e para o CSS","Usa preto","Ignora a propriedade e apaga o elemento"],e:"O segundo valor de var() é o fallback, usado quando a variável não existe."},
- {q:"Qual a diferença entre `transition` e `animation`?",o:["transition reage a uma mudança de estado; animation roda sozinha com @keyframes","São a mesma coisa","transition só funciona com cores","animation precisa de JavaScript"],e:"transition suaviza, por exemplo, um :hover. animation tem etapas próprias e pode repetir."},
- {q:"Por que usar `margin-inline-start` em vez de `margin-left`?",o:["Ele se adapta a idiomas escritos da direita para a esquerda","É mais rápido de carregar","Funciona só no celular","Aceita valores negativos"],e:"Propriedades lógicas seguem a direção do texto: em árabe ou hebraico, o início fica à direita."},
- {q:"Com `@layer`, qual camada vence quando há conflito?",o:["A camada declarada por último","A primeira camada","A que tem mais regras","A de nome em ordem alfabética"],e:"A ordem das camadas manda mais que a especificidade. Estilos fora de camada vencem todas."}],
-profissional:[
- {q:'Qual métrica mede o tempo de resposta a cliques e toques?',o:['INP','LCP','CLS','TTFB'],e:'INP mede a rapidez de resposta. LCP mede o carregamento visual e CLS, o quanto a página pula.'},
- {q:'Para que serve um arquivo .gitignore?',o:['Indicar arquivos que o Git não deve versionar','Ignorar erros de CSS','Esconder o site da busca','Listar as branches'],e:'Use para pastas geradas e segredos, como node_modules e .env.'},
- {q:'Na convenção BEM, o que é `.card__titulo`?',o:['Um elemento do bloco card','Um modificador do card','Um bloco independente','Um id'],e:'Dois underlines indicam elemento; dois hifens (.card--destaque) indicam modificador.'},
- {q:'Qual ferramenta do navegador mede desempenho, acessibilidade e SEO?',o:['Lighthouse','Console','Figma','Git'],e:'O Lighthouse fica numa aba das DevTools e dá uma nota de 0 a 100 em cada área.'},
- {q:'Quais tags definem a prévia de um link compartilhado no WhatsApp ou LinkedIn?',o:['Open Graph (`og:`)','ARIA','BEM','srcset'],e:'og:title, og:description e og:image montam o cartão da prévia.'},
- {q:'Qual comando envia seus commits para o GitHub?',o:['`git push`','`git add`','`git commit`','`git init`'],e:'add prepara, commit salva localmente e push envia para o repositório remoto.'},
- {q:"Qual problema o CLS mede?",o:["O quanto a página pula enquanto carrega","O tempo até aparecer o maior elemento","O tamanho dos arquivos","A quantidade de erros no console"],e:"Reserve espaço para imagens e anúncios com width e height (ou aspect-ratio) para evitar pulos."},
- {q:"Qual é uma boa mensagem de commit?",o:["\"Corrige o menu que não abria no celular\"","\"ajustes\"","\"asdf\"","\"commit 3\""],e:"Diga o que mudou e por quê. Daqui a meses, o histórico vai explicar o projeto."},
- {q:"O que são tokens de design?",o:["Valores com nome, como cores e espaçamentos, usados no design e no código","Senhas de acesso ao Figma","Imagens do site","Componentes prontos de JavaScript"],e:"Com tokens, --cor-primaria significa a mesma coisa no Figma e no CSS, e muda num lugar só."},
- {q:"Qual tag ajuda mais o Google a entender o assunto de uma página?",o:["Um `<title>` descritivo e único","Muitas palavras-chave escondidas","Um `<h1>` em cada parágrafo","Texto branco em fundo branco"],e:"Título claro, descrição e um h1 que bate com o conteúdo. Truques escondidos são punidos."}],
-javascript:[
- {q:'Qual evento dispara a cada tecla digitada num campo?',o:['input','submit','load','resize'],e:'input dispara a cada alteração do valor. submit acontece no envio do formulário.'},
- {q:'Por que usar const por padrão?',o:['Evita reatribuições acidentais','Deixa o código sempre mais rápido','É obrigatório no HTML','Não há diferença'],e:'Quando o valor não muda, const deixa a intenção clara e impede trocas acidentais da variável.'},
- {q:'O que o atributo `defer` faz no `<script>`?',o:['Roda o script depois que o HTML foi lido','Desativa o script','Roda o script duas vezes','Carrega o script só no celular'],e:'Com defer, o script pode ficar no head e ainda encontrar todos os elementos da página.'},
- {q:'Qual palavra declara uma variável que não será reatribuída?',o:['`const`','`let`','`var`','`fixed`'],e:'Use const por padrão e let só quando o valor precisar mudar.'},
- {q:'Quanto vale `"5" + 3` em JavaScript?',o:['`"53"`','`8`','Um erro','`"8"`'],e:'Com um texto envolvido, + junta em vez de somar. Converta com Number("5").'},
- {q:'Como pegar o primeiro elemento com a classe botao?',o:['`document.querySelector(".botao")`','`document.getClass("botao")`','`document.find("botao")`','`$botao`'],e:'querySelector aceita qualquer seletor CSS.'},
- {q:'Como executar uma função quando um botão é clicado?',o:['`botao.addEventListener("click", funcao)`','`botao.click = funcao()`','`botao.on("clique", funcao)`','`click(botao)`'],e:'addEventListener liga um evento a uma função, que roda a cada clique.'},
- {q:"O que `Promise.all` faz?",o:["Espera várias Promises em paralelo e devolve todos os resultados","Roda as Promises uma depois da outra","Cancela as Promises que demoram","Transforma uma Promise em callback"],e:"Todas começam juntas, e o tempo total é o da mais lenta. Se uma falhar, o `Promise.all` inteiro é rejeitado."},
- {q:"Em que ordem aparecem: `console.log(1)`, `setTimeout(() => console.log(2))`, `Promise.resolve().then(() => console.log(3))`?",o:["1, 3, 2","1, 2, 3","3, 1, 2","2, 3, 1"],e:"Código síncrono primeiro, depois microtarefas (Promises) e por último tarefas (setTimeout)."},
- {q:"O que é uma closure?",o:["Uma função que lembra as variáveis do lugar onde foi criada","Um jeito de fechar a aba do navegador","Um laço que termina sozinho","Uma classe sem construtor"],e:"Closures permitem dados privados, como o contador que só as funções internas enxergam."},
- {q:"Como importar uma função exportada com nome de `./util.js`?",o:["`import { formatar } from \"./util.js\"`","`import formatar from util`","`require(\"formatar\")`","`include ./util.js`"],e:"Exports com nome são importados entre chaves; o `export default` é importado sem chaves."},
- {q:"Quando o bloco `finally` executa?",o:["Sempre, com ou sem erro","Só quando há erro","Só quando não há erro","Nunca, é opcional"],e:"Ele é o lugar certo para limpar a interface, como reativar um botão."},
- {q:"Qual a diferença entre `localStorage` e `sessionStorage`?",o:["O sessionStorage some quando a aba é fechada","O localStorage só guarda números","O sessionStorage é enviado ao servidor","Não há diferença"],e:"Os dois têm a mesma interface; muda só quanto tempo os dados duram."},
- {q:"O que `class Gato extends Animal` significa?",o:["Gato herda os campos e métodos de Animal","Animal herda de Gato","Gato vira uma cópia vazia de Animal","Os dois passam a ser o mesmo objeto"],e:"Com extends, a classe filha reaproveita a mãe e pode sobrescrever métodos, chamando a versão original com `super`."}],
-'java-fundamentos':[
- {q:"O que a JVM faz?",o:["Executa o bytecode gerado pelo compilador","Edita o código-fonte","Converte Java em JavaScript","Hospeda sites na internet"],e:"O javac compila o código para bytecode, e a JVM o executa em qualquer sistema operacional."},
- {q:"Qual é a assinatura do método que inicia um programa Java?",o:["`public static void main(String[] args)`","`function main()`","`void start()`","`public main(args)`"],e:"A JVM procura exatamente esse método para começar a execução."},
- {q:"Quanto vale `7 / 2` quando os dois são `int`?",o:["3","3.5","4","Um erro"],e:"Divisão entre inteiros descarta a parte decimal. Use `7 / 2.0` ou um cast para `double`."},
- {q:"Como comparar se duas Strings têm o mesmo texto?",o:["`a.equals(b)`","`a == b`","`a === b`","`a.compare == b`"],e:"`==` compara referências (se é o mesmo objeto). `equals` compara o conteúdo."},
- {q:"Qual o índice do último item de um array com 5 elementos?",o:["4","5","6","-1"],e:"Os índices começam em 0, então vão de 0 a `length - 1`."},
- {q:"O que significa `void` na declaração de um método?",o:["O método não devolve nenhum valor","O método está vazio","O método é privado","O método pode receber qualquer tipo"],e:"Quando o método devolve algo, o tipo de retorno aparece no lugar de `void`, como `int` ou `String`."},
- {q:"Qual tipo guarda números com casas decimais em Java?",o:["`double`","`int`","`boolean`","`char`"],e:"double guarda decimais; int só inteiros; boolean guarda true ou false; char, um caractere."},
- {q:"O que acontece se você esquecer o `break` num `case` do switch tradicional?",o:["A execução continua nos cases seguintes","O programa não compila","O switch para sozinho","O Java avisa e ignora"],e:"Isso se chama fall-through. O switch com seta (`case 1 ->`) não tem esse problema."},
- {q:"Quantas vezes roda `for (int i = 1; i <= 5; i++)`?",o:["5","4","6","Infinitas"],e:"i vale 1, 2, 3, 4 e 5. Quando chega a 6, a condição i <= 5 fica falsa."},
- {q:"O que é sobrecarga de métodos?",o:["Vários métodos com o mesmo nome e parâmetros diferentes","Um método que roda muitas vezes","Um método que usa muita memória","Um método dentro de outro"],e:"O Java escolhe qual versão chamar pelos tipos e pela quantidade de argumentos."}],
-'java-oo':[
- {q:"O que o construtor de uma classe faz?",o:["Prepara o objeto quando ele é criado com `new`","Apaga o objeto da memória","Compila a classe","Cria uma subclasse"],e:"O construtor tem o mesmo nome da classe e costuma preencher os atributos."},
- {q:"Por que deixar atributos `private`?",o:["Para que só métodos da classe possam alterá-los, garantindo as regras","Para o programa rodar mais rápido","Porque é obrigatório em Java","Para esconder o código-fonte"],e:"Isso é encapsulamento: ninguém de fora deixa um saldo negativo, por exemplo."},
- {q:"Quantas classes uma classe Java pode estender com `extends`?",o:["Uma","Duas","Quantas quiser","Nenhuma"],e:"A herança de classes é única, mas uma classe pode implementar várias interfaces."},
- {q:"Se você sobrescreve `equals`, o que mais deve sobrescrever?",o:["`hashCode`","`toString`","`main`","`finalize`"],e:"HashSet e HashMap usam o hashCode; objetos iguais precisam ter o mesmo hashCode."},
- {q:"Qual coleção não aceita elementos repetidos?",o:["`Set`","`List`","`ArrayList`","Array"],e:"Adicionar um item que já está no Set não muda nada, e `add` devolve false."},
- {q:"Qual é a diferença entre exceções checadas e não checadas?",o:["O compilador obriga a tratar ou declarar as checadas","As não checadas nunca acontecem","As checadas só aparecem em testes","Não há diferença"],e:"IOException é checada; RuntimeException e suas filhas, como IllegalArgumentException, não são."},
- {q:"O que um `record` gera automaticamente?",o:["Construtor, getters, equals, hashCode e toString","Setters para todos os campos","Uma tabela no banco de dados","Uma interface"],e:"Records são imutáveis, por isso não têm setters."},
- {q:"Qual a diferença entre uma classe abstrata e uma interface?",o:["A classe abstrata pode ter estado e construtor; a interface define um contrato","Não há diferença","A interface pode ser instanciada com new","A classe abstrata não pode ter métodos"],e:"Uma classe estende só uma classe abstrata, mas pode implementar várias interfaces."},
- {q:"Qual coleção guarda pares de chave e valor?",o:["`Map`","`List`","`Set`","`Array`"],e:"Map liga cada chave a um valor, como e-mail para nome. As chaves não se repetem."},
- {q:"O que `static` significa num atributo?",o:["Ele pertence à classe e é compartilhado por todos os objetos","Ele não pode mudar","Ele só existe dentro de um método","Ele é privado"],e:"Um contador static, por exemplo, é um só para todas as instâncias. Imutável é final."}],
-'java-moderno':[
- {q:"O que é uma interface funcional?",o:["Uma interface com um único método abstrato, que pode ser implementada por uma lambda","Uma interface sem nenhum método","Uma classe que só tem métodos estáticos","Uma interface gráfica"],e:"Predicate, Function, Consumer e Supplier são exemplos prontos do pacote java.util.function."},
- {q:"Numa stream, qual operação mantém só os elementos que passam num teste?",o:["`filter`","`map`","`collect`","`forEach`"],e:"map transforma cada elemento; collect junta o resultado numa coleção."},
- {q:"Para que serve o `Optional`?",o:["Representar um valor que pode estar ausente, sem usar null","Deixar um parâmetro opcional","Acelerar o programa","Criar threads"],e:"Com orElse, map e ifPresent, você trata o caso vazio de forma explícita."},
- {q:"Qual arquivo configura um projeto Maven?",o:["`pom.xml`","`package.json`","`build.xml`","`maven.txt`"],e:"No Gradle, o equivalente é o build.gradle."},
- {q:"Para que serve um mock do Mockito num teste?",o:["Substituir uma dependência por um objeto falso controlado","Deixar o teste mais lento","Gerar a documentação","Compilar o projeto"],e:"Assim você testa só a sua classe, sem depender de banco, rede ou e-mail de verdade."},
- {q:"Por que usar `PreparedStatement` com `?` no JDBC?",o:["Protege contra SQL injection","É a única forma de fazer SELECT","Cria as tabelas automaticamente","Dispensa o banco de dados"],e:"Os valores são enviados separados do SQL, então um texto malicioso nunca vira comando."},
- {q:"Qual anotação do Spring transforma uma classe num controller que devolve JSON?",o:["`@RestController`","`@Entity`","`@Test`","`@Override`"],e:"@Entity é da JPA (tabelas), @Test é do JUnit e @Override marca um método sobrescrito."},
- {q:"O que `lista.stream().map(String::toUpperCase).toList()` devolve?",o:["Uma nova lista com os textos em maiúsculas","A mesma lista alterada","Um único texto","Nada, só imprime"],e:"map transforma cada item; a lista original não muda. toList() junta o resultado numa lista nova."},
- {q:"Para que serve o JPA?",o:["Mapear classes Java para tabelas do banco de dados","Criar telas de aplicativo","Testar o código","Compilar o projeto"],e:"Com JPA (e o Hibernate por baixo), você salva objetos sem escrever todo o SQL na mão."},
- {q:"No SOLID, o que diz o princípio da responsabilidade única?",o:["Cada classe deve ter um único motivo para mudar","Cada projeto deve ter uma única classe","Cada método deve ter uma linha","Só uma pessoa pode mexer no código"],e:"Classes focadas são mais fáceis de entender, testar e trocar."}],
-logica:[
- {q:'Quantas vezes o laço for (let i = 0; i < 3; i++) executa o bloco?',o:['3','2','4','Infinitas'],e:'i vale 0, 1 e 2. Quando i chega a 3, a condição deixa de ser verdadeira e o laço para.'},
- {q:'Quanto vale 7 / 2 em JavaScript?',o:['3.5','3','4','3.0'],e:'Diferente de outras contas, a divisão em JavaScript guarda a parte decimal. Para arredondar para baixo, use Math.floor.'},
- {q:'O que é um algoritmo?',o:['Uma sequência finita de passos que resolve um problema','Uma linguagem de programação','Um tipo de computador','Um erro no código'],e:'Uma receita de bolo é um algoritmo. Programas são algoritmos escritos numa linguagem que o computador entende.'},
- {q:'Quanto vale `10 % 3`?',o:['1','3','3.33','0'],e:'% é o resto da divisão: 10 dividido por 3 dá 3 e sobra 1.'},
- {q:'O que causa um loop infinito?',o:['Uma condição de repetição que nunca fica falsa','Usar if dentro de for','Um número muito grande','Esquecer o ponto e vírgula'],e:'Algo dentro do laço precisa aproximar o fim, como um contador que aumenta.'},
- {q:'No FizzBuzz, por que testar o 15 antes do 3 e do 5?',o:['Porque 15 também é múltiplo de 3 e de 5','Porque 15 é o maior','Porque o computador lê de baixo para cima','Não faz diferença'],e:'As condições são testadas em ordem: a primeira verdadeira ganha.'},
- {q:"Qual é o valor final de x? `let x = 2; x = x * 3; x = x + 1;`",o:["7","6","9","8"],e:"x começa em 2, vira 6 e depois 7. Cada linha usa o valor que x tem naquele momento."},
- {q:"Qual condição é verdadeira para números pares?",o:["`n % 2 === 0`","`n / 2 === 0`","`n % 2 === 1`","`n * 2 === 0`"],e:"O resto da divisão por 2 é zero em todo número par."},
- {q:"Por que a busca binária é rápida?",o:["A cada passo ela descarta metade da lista ordenada","Ela olha todos os itens ao mesmo tempo","Ela funciona em listas desordenadas","Ela usa a internet"],e:"Em 1 milhão de itens ordenados, bastam umas 20 comparações."},
- {q:"Qual o primeiro passo para resolver um problema de programação?",o:["Entender o problema e testar exemplos à mão","Começar a digitar código","Procurar a solução pronta","Escolher a linguagem mais nova"],e:"Entender entrada e saída esperadas, com exemplos, evita escrever o código errado."}],
-internet:[
- {q:'Qual é a porta padrão do HTTPS?',o:['443','80','8080','21'],e:'A porta 80 é do HTTP sem criptografia. O HTTPS usa a 443 por padrão.'},
- {q:'Qual é a principal função do HTTPS?',o:['Criptografar os dados entre o navegador e o servidor','Deixar o site mais rápido','Substituir o DNS','Criar o HTML da página'],e:'Ele impede que terceiros na rede leiam ou alterem o que é enviado.'},
- {q:'Qual a função do DNS?',o:['Traduzir nomes de domínio em endereços IP','Criptografar a conexão','Guardar senhas','Desenhar a página'],e:'O DNS é a agenda de contatos da internet: nome → número.'},
- {q:'O que significa o status 404?',o:['Não encontrado','Erro no servidor','Sucesso','Sem permissão'],e:'4xx são erros de quem pediu; 404 é o recurso que não existe.'},
- {q:'Qual método HTTP se usa para buscar uma página?',o:['`GET`','`POST`','`DELETE`','`PUT`'],e:'GET busca; POST envia algo novo; PUT/PATCH atualiza; DELETE apaga.'},
- {q:'Onde roda o back-end?',o:['No servidor','No navegador do usuário','No DNS','No banco de dados'],e:'O back-end roda no servidor e conversa com o banco de dados; o front-end roda no navegador.'},
- {q:"O que é JSON?",o:["Um formato de texto para trocar dados entre sistemas","Uma linguagem de estilo","Um tipo de servidor","Um navegador"],e:"JSON usa chaves e colchetes, parecido com objetos e arrays de JavaScript."},
- {q:"O que significa o status 500?",o:["Erro no servidor","Página não encontrada","Tudo certo","Acesso proibido"],e:"5xx é problema do servidor; 4xx, do pedido (404 não encontrado, 403 proibido); 200 é sucesso."},
- {q:"Para que servem os cookies?",o:["Guardar pequenas informações que o navegador reenvia ao site, como a sessão","Acelerar a internet","Bloquear vírus","Mudar o DNS"],e:"Por isso você continua logado ao voltar a um site. Cookies de terceiros podem rastrear navegação."},
- {q:"Qual método HTTP se usa para enviar dados novos, como um cadastro?",o:["POST","GET","HEAD","OPTIONS"],e:"GET busca; POST cria; PUT ou PATCH alteram; DELETE apaga."}],
-terminal:[
- {q:'Qual comando cria uma nova branch e já entra nela?',o:['git switch -c nome','git push nome','git merge nome','git log nome'],e:'O -c do switch cria a branch. Depois, git push -u origin nome envia para o GitHub.'},
- {q:'O que git status mostra?',o:['Arquivos modificados, preparados e não rastreados','O histórico completo de commits','A senha do GitHub','O tamanho do projeto'],e:'É o comando para ver o estado atual antes de fazer um add ou um commit.'},
- {q:'Qual comando mostra em que pasta você está?',o:['`pwd`','`ls`','`cd`','`mkdir`'],e:'pwd = print working directory. ls lista, cd entra, mkdir cria.'},
- {q:'Qual a ordem certa para salvar uma mudança no GitHub?',o:['`git add`, `git commit`, `git push`','`git push`, `git add`, `git commit`','`git commit`, `git push`, `git add`','`git init`, `git push`, `git add`'],e:'Prepara, salva localmente, envia.'},
- {q:'Para que serve uma branch?',o:['Trabalhar numa linha paralela sem afetar a main','Apagar commits antigos','Publicar o site','Guardar senhas'],e:'Cada funcionalidade nova ganha sua branch, que depois é juntada com merge ou pull request.'},
- {q:'O que nunca deve ir para um commit?',o:['Senhas e chaves de API','O README','Arquivos CSS','Imagens do site'],e:'O histórico guarda tudo, mesmo o que for apagado depois. Use o .gitignore.'},
- {q:"Qual comando lista os arquivos da pasta atual?",o:["`ls` (no Windows, `dir`)","`cd`","`pwd`","`mkdir`"],e:"cd muda de pasta, pwd mostra onde você está e mkdir cria uma pasta."},
- {q:"O que `git clone` faz?",o:["Baixa uma cópia completa de um repositório","Apaga o repositório","Cria um commit","Junta duas branches"],e:"Você recebe os arquivos e todo o histórico, ligado ao repositório de origem."},
- {q:"Onde guardar uma chave de API num projeto?",o:["Num arquivo .env listado no .gitignore","Direto no código","No README","Num commit separado"],e:"Segredos no repositório ficam no histórico para sempre, mesmo se apagados depois."},
- {q:"O que é um pull request?",o:["Um pedido para juntar suas mudanças a outra branch, com revisão","Um download do repositório","Um tipo de erro do Git","Um backup automático"],e:"No pull request, outras pessoas comentam e aprovam antes de as mudanças entrarem."}],
-estudar:[
- {q:'Qual é a melhor forma de revisar um assunto para fixá-lo?',o:['Revisar em intervalos crescentes, como 1 dia, 1 semana e 1 mês','Reler tudo no mesmo dia','Nunca revisar, basta entender na aula','Revisar só na véspera da prova'],e:'A revisão espaçada combate o esquecimento de forma bem mais eficiente que a releitura concentrada.'},
- {q:'Ao pedir ajuda, o que aumenta as chances de uma resposta rápida?',o:['Mostrar o que você tentou, a mensagem de erro e um trecho mínimo do código','Enviar só “não funciona”','Mandar o projeto inteiro sem contexto','Perguntar apenas por áudio'],e:'Contexto claro permite reproduzir o problema sem precisar adivinhar nada.'},
- {q:'Qual a forma mais eficiente de aprender programação?',o:['Praticar escrevendo código e criando projetos próprios','Assistir a muitos vídeos sem pausar','Decorar a documentação','Estudar dez horas seguidas uma vez por semana'],e:'Prática ativa e constância vencem consumo passivo.'},
- {q:'A mensagem `Cannot read properties of null` geralmente indica que:',o:['O `querySelector` não encontrou o elemento','Falta uma vírgula','O CSS está errado','A internet caiu'],e:'Confira o seletor e se o script roda depois do HTML (use defer).'},
- {q:'Qual a melhor forma de usar IA enquanto aprende?',o:['Pedir explicações e entender cada linha antes de usar','Copiar o código gerado sem ler','Nunca usar','Pedir para fazer todos os exercícios'],e:'Se você não consegue explicar o código, ainda não aprendeu.'},
- {q:'O que é a técnica Pomodoro?',o:['Blocos de foco de 25 minutos com pausas curtas','Estudar só de manhã','Um editor de código','Uma linguagem de programação'],e:'25 minutos de foco, 5 de pausa, e uma pausa longa a cada quatro ciclos.'},
- {q:"O que fazer quando trava num problema por muito tempo?",o:["Fazer uma pausa, reler o erro e tentar explicar o problema em voz alta","Desistir do curso","Copiar qualquer código da internet","Reinstalar o computador"],e:"Explicar em voz alta (a técnica do patinho de borracha) costuma revelar a falha."},
- {q:"Qual projeto é bom para quem está começando?",o:["Algo pequeno que resolve um problema real seu","Uma rede social completa","Um sistema de banco","Um clone de jogo 3D"],e:"Projetos pequenos terminam, e terminar ensina mais que começar algo enorme."},
- {q:"Por que ler erros em inglês sem medo é importante?",o:["A maioria das mensagens e da documentação está em inglês","Porque o código só roda em inglês","Para passar em prova de inglês","Não é importante"],e:"Um vocabulário técnico básico já basta para entender a maioria dos erros."},
- {q:"O que ajuda a manter a constância nos estudos?",o:["Um horário fixo e metas pequenas por semana","Estudar 10 horas num dia só","Esperar ter motivação","Pular os exercícios"],e:"Pouco todo dia rende mais que maratonas raras. Registrar o progresso ajuda a ver a evolução."}],
-carreira:[
- {q:'Por que é bom fazer perguntas no final da entrevista?',o:['Mostra interesse e ajuda a entender o time e o dia a dia','É obrigatório por lei','Serve para testar o entrevistador','Não tem nenhuma utilidade'],e:'Perguntas sobre processos, revisão de código e rotina mostram que você está pensando em como seria trabalhar ali.'},
- {q:'Qual cuidado ajuda o currículo a passar na triagem automática?',o:['Usar as mesmas palavras-chave da descrição da vaga','Escrever tudo em inglês','Citar apenas empresas antigas','Incluir uma foto grande'],e:'Muitos sistemas filtram currículos pelos termos da vaga. Adapte o texto com honestidade, sem inventar experiência.'},
- {q:'Qual área cuida das interfaces que o usuário vê no navegador?',o:['Front-end','Back-end','DevOps','Banco de dados'],e:'Front-end é a interface; back-end é o servidor; DevOps cuida da infraestrutura.'},
- {q:'O que mais conta num portfólio de iniciante?',o:['Poucos projetos bem feitos, no ar e explicados','Muitos projetos pela metade','Só certificados','Código sem README'],e:'Três a cinco projetos completos, com link e explicação, valem mais que vinte inacabados.'},
- {q:'O que significa STAR, usado em entrevistas comportamentais?',o:['Situação, Tarefa, Ação e Resultado','Estudo, Teste, Análise, Revisão','Uma linguagem de programação','Uma nota de avaliação'],e:'Uma estrutura para contar experiências de forma clara e completa.'},
- {q:'Na entrevista técnica, quando você não sabe a resposta, o melhor é:',o:['Explicar como você descobriria','Inventar uma resposta','Ficar em silêncio','Mudar de assunto'],e:'Mostrar raciocínio e honestidade conta mais que acertar tudo.'},
- {q:"Na primeira proposta de emprego, o que vale olhar além do salário?",o:["Benefícios, modelo de trabalho e chance de aprender com o time","Só o nome da empresa","Apenas o cargo","Nada, aceitar rápido é melhor"],e:"Plano de saúde, vale-refeição, remoto ou presencial e mentoria pesam muito no começo."},
- {q:"Como um README ajuda no seu portfólio do GitHub?",o:["Explica o que o projeto faz, como rodar e o que você aprendeu","Deixa o código mais rápido","Esconde os erros","Não ajuda em nada"],e:"Recrutadores leem o README antes do código. Coloque prints e o link publicado."},
- {q:"O que é mais importante num primeiro freela?",o:["Combinar por escrito o escopo, o prazo e o valor","Começar sem conversar","Aceitar qualquer pedido extra de graça","Cobrar só no fim, sem combinar nada"],e:"Escopo claro evita retrabalho sem pagamento. Peça parte do valor no início."},
- {q:"O que se espera de quem está no primeiro emprego?",o:["Vontade de aprender, fazer perguntas e entregar com cuidado","Saber todas as tecnologias","Nunca pedir ajuda","Trabalhar sozinho"],e:"Ninguém espera que júnior saiba tudo. Perguntar bem e aprender rápido é o que conta."}]
-});
+const PROJ=TR([]);
+const WEEKS=TR([]);
+const QZ=TR({"java-moderno":[{"q":"O que é uma interface funcional?","o":["Uma interface com um único método abstrato, que pode ser implementada por uma lambda","Uma interface sem nenhum método","Uma classe que só tem métodos estáticos","Uma interface gráfica"],"e":"Predicate, Function, Consumer e Supplier são exemplos prontos do pacote java.util.function."},{"q":"Numa stream, qual operação mantém só os elementos que passam num teste?","o":["`filter`","`map`","`collect`","`forEach`"],"e":"map transforma cada elemento; collect junta o resultado numa coleção."},{"q":"Para que serve o `Optional`?","o":["Representar um valor que pode estar ausente, sem usar null","Deixar um parâmetro opcional","Acelerar o programa","Criar threads"],"e":"Com orElse, map e ifPresent, você trata o caso vazio de forma explícita."},{"q":"Qual arquivo configura um projeto Maven?","o":["`pom.xml`","`package.json`","`build.xml`","`maven.txt`"],"e":"No Gradle, o equivalente é o build.gradle."},{"q":"Para que serve um mock do Mockito num teste?","o":["Substituir uma dependência por um objeto falso controlado","Deixar o teste mais lento","Gerar a documentação","Compilar o projeto"],"e":"Assim você testa só a sua classe, sem depender de banco, rede ou e-mail de verdade."},{"q":"Por que usar `PreparedStatement` com `?` no JDBC?","o":["Protege contra SQL injection","É a única forma de fazer SELECT","Cria as tabelas automaticamente","Dispensa o banco de dados"],"e":"Os valores são enviados separados do SQL, então um texto malicioso nunca vira comando."},{"q":"Qual anotação do Spring transforma uma classe num controller que devolve JSON?","o":["`@RestController`","`@Entity`","`@Test`","`@Override`"],"e":"@Entity é da JPA (tabelas), @Test é do JUnit e @Override marca um método sobrescrito."},{"q":"O que `lista.stream().map(String::toUpperCase).toList()` devolve?","o":["Uma nova lista com os textos em maiúsculas","A mesma lista alterada","Um único texto","Nada, só imprime"],"e":"map transforma cada item; a lista original não muda. toList() junta o resultado numa lista nova."},{"q":"Para que serve o JPA?","o":["Mapear classes Java para tabelas do banco de dados","Criar telas de aplicativo","Testar o código","Compilar o projeto"],"e":"Com JPA (e o Hibernate por baixo), você salva objetos sem escrever todo o SQL na mão."},{"q":"No SOLID, o que diz o princípio da responsabilidade única?","o":["Cada classe deve ter um único motivo para mudar","Cada projeto deve ter uma única classe","Cada método deve ter uma linha","Só uma pessoa pode mexer no código"],"e":"Classes focadas são mais fáceis de entender, testar e trocar."}]});
 const KEY='curso-html-css:feitas';
 let done=[];
 try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
@@ -1786,10 +1356,13 @@ const mods=[...document.querySelectorAll('.mod')];
 const lessons=[...document.querySelectorAll('.les')];
 const pgs=[...document.querySelectorAll('.pg')];
 
-document.getElementById('stats').innerHTML=[[mods.length,T('módulos')],[lessons.length,T('aulas')],[pgs.length,T('editores ao vivo')],[Object.values(QZ).flat().length,T('perguntas de quiz')],[PROJ.length,{en:'projects',es:'proyectos'}[LANG]||'projetos']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
-document.getElementById('weeks').innerHTML=WEEKS.map(([w,t,p])=>`<div class="wk"><b>${w}</b><div class="bar${p?' pj':''}">${t}</div></div>`).join('');
+/* a página inicial recebe só o catálogo (window.CURSO); cada página de módulo recebe só o seu módulo */
+const CAT=window.CURSO||[],put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+const dono=h=>CAT.find(c=>c.id===h||c.les.includes(h)||h===c.id+'-ex'||h===c.id+'-quiz');
+put('stats',[[CAT.length,T('módulos')],[CAT.reduce((n,c)=>n+c.les.length,0),T('aulas')],[window.EDITORES,T('editores ao vivo')],[Object.values(QZ).flat().length,T('perguntas de quiz')],[PROJ.length,{en:'projects',es:'proyectos'}[LANG]||'projetos']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join(''));
+put('weeks',WEEKS.map(([w,t,p])=>`<div class="wk"><b>${w}</b><div class="bar${p?' pj':''}">${t}</div></div>`).join(''));
 const PROJ_GO=['proj-perfil','proj-receitas','proj-landing','proj-clima','proj-portfolio','proj-api-java'];
-document.getElementById('pgrid').innerHTML=PROJ.map((p,i)=>`<a class="pj" href="#${PROJ_GO[i]}"><span class="lv">${p.n}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><span class="ir">${T('Ver o módulo →')}</span></a>`).join('');
+put('pgrid',PROJ.map((p,i)=>`<a class="pj" href="${(c=>c?'/'+c.id+'/':'')(dono(PROJ_GO[i]))}#${PROJ_GO[i]}"><span class="lv">${p.n}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><span class="ir">${T('Ver o módulo →')}</span></a>`).join(''));
 
 let refresh=()=>{};
 const QKEY='curso-html-css:quiz';
@@ -1826,21 +1399,22 @@ const info=m=>{const ls=[...m.querySelectorAll('.les')],d=ls.filter(l=>done.incl
  return {ls,d,q:q.length,qa,qr,ok:ls.length&&d===ls.length}};
 let cur=null;
 const core=mods.filter(m=>!m.dataset.g),extra=mods.filter(m=>m.dataset.g);
-const nextMod=()=>core.find(m=>!info(m).ok);
+const infoC=c=>{const q=QZ[c.id]||[];return {d:c.les.filter(l=>done.includes(l)).length,q:q.length,qa:q.filter((_,i)=>ans[c.id+':'+i]!==undefined).length,qr:q.filter((_,i)=>ans[c.id+':'+i]===0).length}};
 const drawCards=()=>{
- const nx=nextMod(),any=done.length>0;
- const card=m=>{const i=info(m);
-  const lab=m.querySelector('.mh .n').textContent,num=lab.replace(/\D+/g,''),tl=(m.dataset.g?'E':'')+(num||lab.charAt(0));
-  return `<a class="mc${i.ok?' ok':''}${any&&m===nx?' nx':''}" href="/${m.id}/"><span class="hd"><span class="tile" aria-hidden="true">${tl}</span><span class="n">${i.q?T('{0} aulas · quiz de {1} perguntas',i.ls.length,i.q):T('{0} aulas',i.ls.length)}</span></span><h3>${esc(m.querySelector('.mh h1,.mh h2').textContent)}</h3><p>${esc(m.querySelector('.mh p').textContent)}</p><div class="ft"><span><span>${T('{0} de {1} concluídas',i.d,i.ls.length)}</span><span>${i.qa?T('Quiz: {0} de {1}',i.qr,i.q):T('Quiz pendente')}</span></span><div class="tr"><div class="fi" style="width:${Math.round(i.d/i.ls.length*100)}%"></div></div></div></a>`};
- mgrid.innerHTML=core.map(card).join('');document.getElementById('xgrid').innerHTML=extra.map(card).join('');
- if(any&&nx){const l=info(nx).ls.find(l=>!done.includes(l.id));go.href='#'+(l?l.id:nx.id);go.textContent=T('Continuar: ')+nx.dataset.t}
+ if(!mgrid)return;
+ const nx=CAT.find(c=>!c.g&&infoC(c).d<c.les.length),any=done.length>0,tx=h=>T(h).replace(/<[^>]+>/g,'');
+ /* o mesmo cartão é escrito no HTML por tools/gerar-modulos.js: mude os dois juntos */
+ const card=c=>{const i=infoC(c),n=c.les.length;
+  return `<a class="mc${i.d===n?' ok':''}${any&&c===nx?' nx':''}" href="/${c.id}/"><span class="hd"><span class="tile" aria-hidden="true">${c.tl}</span><span class="n">${i.q?T('{0} aulas · quiz de {1} perguntas',n,i.q):T('{0} aulas',n)}</span></span><h3>${tx(c.h2)}</h3><p>${tx(c.p)}</p><div class="ft"><span><span>${T('{0} de {1} concluídas',i.d,n)}</span><span>${i.qa?T('Quiz: {0} de {1}',i.qr,i.q):T('Quiz pendente')}</span></span><div class="tr"><div class="fi" style="width:${Math.round(i.d/n*100)}%"></div></div></div></a>`};
+ mgrid.innerHTML=CAT.filter(c=>!c.g).map(card).join('');put('xgrid',CAT.filter(c=>c.g).map(card).join(''));
+ if(any&&nx){go.href='/'+nx.id+'/#'+nx.les.find(l=>!done.includes(l));go.textContent=T('Continuar: ')+T(nx.t)}
  else if(any){go.href='#projetos';go.textContent=T('Ir para os projetos')}
- else{go.href='#comece';go.textContent=T('Começar o curso')}
+ else{go.href='/comece/';go.textContent=T('Começar o curso')}
 };
 const drawTrail=()=>{
- trail.innerHTML=cur?`<a href="#modulos">${T('← Todos os módulos')}</a><a href="#${cur.id}" aria-current="page">${esc(cur.querySelector('.mh .n').textContent)}: ${esc(cur.dataset.t)}</a>`:
+ trail.innerHTML=cur?`<a href="/#modulos">${T('← Todos os módulos')}</a><a href="#${cur.id}" aria-current="page">${esc(cur.querySelector('.mh .n').textContent)}: ${esc(cur.dataset.t)}</a>`:
   TR([['plano','Plano de estudos','As 11 semanas do curso, com a ordem sugerida dos módulos e dos projetos.'],['modulos','Módulos','Os 23 módulos, do HTML básico ao JavaScript e ao Java, com aulas, quizzes e exercícios.'],['projetos','Projetos','Quatro projetos guiados e o portfólio final, com exemplos e correção.']]).map(([h,t,d])=>`<a href="#${h}" data-info="${d}">${t}</a>`).join('');
- const p=Math.round(lessons.filter(l=>done.includes(l.id)).length/lessons.length*100);
+ const ids=CAT.length?CAT.flatMap(c=>c.les):lessons.map(l=>l.id),p=Math.round(ids.filter(x=>done.includes(x)).length/ids.length*100);
  document.getElementById('fill').style.width=p+'%';
  document.getElementById('pct').textContent=T('{0}% concluído',p);
 };
@@ -1883,7 +1457,7 @@ const openLes=(l,on=true)=>{l.classList.toggle('shut',!on);l.querySelector('.lh'
 mods.forEach(m=>{
  const w=m.querySelector('.wrap');
  const bar=document.createElement('div');bar.className='mbar';
- bar.innerHTML=`<a class="pill" href="#modulos">${T('← Todos os módulos')}</a><button type="button" class="pill">${T('Abrir todas as aulas')}</button>`;
+ bar.innerHTML=`<a class="pill" href="/#modulos">${T('← Todos os módulos')}</a><button type="button" class="pill">${T('Abrir todas as aulas')}</button>`;
  const tg=bar.querySelector('button');
  tg.addEventListener('click',()=>{const ls=[...m.querySelectorAll('.les')],open=ls.some(l=>l.classList.contains('shut'));ls.forEach(l=>openLes(l,open));tg.textContent=open?T('Fechar todas as aulas'):T('Abrir todas as aulas')});
  w.prepend(bar);
@@ -1893,23 +1467,23 @@ mods.forEach(m=>{
  w.append(side,col);
  const ex=col.querySelector('.ex'),qz=col.querySelector('.quiz');if(ex)ex.id=m.id+'-ex';if(qz)qz.id=m.id+'-quiz';
  const grp=window.MOD_LIST?window.MOD_LIST.filter(x=>!x.g===!m.dataset.g).map(x=>({id:x.id,dataset:{t:T(x.t)},h:'/'+x.id+'/'})):(m.dataset.g?extra:core),k=grp.findIndex(x=>x.id===m.id),pv=grp[k-1],nx=grp[k+1],nav=document.createElement('nav');nav.className='mnav';nav.setAttribute('aria-label',T('Módulo anterior e próximo'));
- nav.innerHTML=(pv?`<a href="${pv.h||'#'+pv.id}"><small>${T('← Módulo anterior')}</small><b>${esc(pv.dataset.t)}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="${nx.h||'#'+nx.id}"><small>${T('Próximo módulo →')}</small><b>${esc(nx.dataset.t)}</b></a>`:`${m.dataset.g?'<a class="nx" href="#glossario"><small>'+T('Fim dos essenciais →')+'</small><b>'+T('Glossário do iniciante')+'</b></a>':'<a class="nx" href="#projetos"><small>'+T('Fim dos módulos →')+'</small><b>'+T('Projetos práticos')+'</b></a>'}`);
+ nav.innerHTML=(pv?`<a href="${pv.h||'#'+pv.id}"><small>${T('← Módulo anterior')}</small><b>${esc(pv.dataset.t)}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="${nx.h||'#'+nx.id}"><small>${T('Próximo módulo →')}</small><b>${esc(nx.dataset.t)}</b></a>`:`${m.dataset.g?'<a class="nx" href="/#glossario"><small>'+T('Fim dos essenciais →')+'</small><b>'+T('Glossário do iniciante')+'</b></a>':'<a class="nx" href="/#projetos"><small>'+T('Fim dos módulos →')+'</small><b>'+T('Projetos práticos')+'</b></a>'}`);
  col.appendChild(nav);
 });
 
-const GL=TR([['Algoritmo','Sequência finita de passos que resolve um problema.'],['API','Interface que um sistema oferece para outros programas pedirem dados ou ações, geralmente respondendo em JSON.'],['Back-end','A parte do sistema que roda no servidor: regras, login, pagamentos, acesso ao banco de dados.'],['Banco de dados','Sistema que guarda informações de forma organizada, como usuários e pedidos.'],['Biblioteca','Código pronto, feito por outras pessoas, que você usa no seu projeto para não reinventar a roda.'],['Branch','Linha paralela de trabalho no Git, para mexer no código sem afetar a versão principal.'],['Bug','Defeito no programa, que faz ele se comportar diferente do esperado.'],['Cache','Cópia guardada de um arquivo ou dado para carregar mais rápido da próxima vez.'],['CDN','Rede de servidores espalhados pelo mundo que entrega arquivos a partir do mais próximo do usuário.'],['Commit','Um ponto salvo no histórico do Git, com uma mensagem descrevendo a mudança.'],['Compilar','Traduzir o código escrito por pessoas para uma forma que o computador executa.'],['Cookie','Pequeno dado que um site guarda no navegador, por exemplo para lembrar que você está logado.'],['CRUD','Criar, ler, atualizar e apagar: as quatro operações básicas com dados.'],['CSS','Linguagem que define a aparência das páginas: cores, fontes, espaços e layout.'],['Debug','Depurar: investigar e corrigir erros no código.'],['Deploy','Publicar o código num servidor para que as pessoas possam usar.'],['DevTools','Ferramentas de desenvolvedor do navegador, abertas com F12.'],['DNS','Sistema que traduz nomes de domínio em endereços IP.'],['DOM','Representação da página HTML como uma árvore de objetos que o JavaScript pode ler e alterar.'],['Domínio','O nome de um site, como exemplo.com.br.'],['Framework','Estrutura pronta que define como organizar o projeto e oferece muitas funções, como React ou Angular.'],['Front-end','A parte do sistema que roda no navegador ou no app: a interface que o usuário vê.'],['Full stack','Pessoa ou trabalho que cobre front-end e back-end.'],['Função','Bloco de código com nome, que recebe dados, faz algo e pode devolver um resultado.'],['Git','Ferramenta de versionamento que guarda o histórico de mudanças do código.'],['GitHub','Site que hospeda repositórios Git e facilita o trabalho em equipe.'],['Hospedagem','Serviço que mantém os arquivos do seu site num servidor ligado o tempo todo.'],['HTML','Linguagem de marcação que define a estrutura e o conteúdo das páginas.'],['HTTP / HTTPS','Protocolo de comunicação entre navegador e servidor; o S indica conexão criptografada.'],['IDE / editor','Programa para escrever código, como o VS Code.'],['IP','Endereço numérico de um computador na rede.'],['JavaScript','Linguagem de programação que dá comportamento e interatividade às páginas.'],['JSON','Formato de texto para trocar dados, parecido com objetos de JavaScript.'],['Loop','Laço de repetição: um bloco de código que executa várias vezes.'],['Merge','Juntar as mudanças de uma branch em outra.'],['Open source','Código aberto: software cujo código qualquer pessoa pode ver, usar e contribuir.'],['Pull request','Pedido para juntar uma branch na principal, onde o código é revisado pela equipe.'],['Repositório','A pasta de um projeto versionada pelo Git, com todo o histórico.'],['Responsivo','Que se adapta bem a qualquer tamanho de tela.'],['SEO','Otimização para buscadores: práticas que ajudam o site a aparecer no Google.'],['Servidor','Computador que fica ligado respondendo pedidos de outros computadores.'],['Stack','O conjunto de tecnologias usadas num projeto ou por uma pessoa.'],['Status code','Número que o servidor devolve indicando o resultado do pedido, como 200 ou 404.'],['Terminal','Programa para controlar o computador digitando comandos.'],['UI','Interface do usuário: o visual de telas, botões e elementos.'],['URL','Endereço completo de um recurso na web.'],['UX','Experiência do usuário: o quanto um produto é fácil e agradável de usar.'],['Variável','Espaço com nome que guarda um valor no programa.'],['Versionamento','Controle do histórico de mudanças de um projeto, para poder voltar atrás e trabalhar em equipe.'],['Viewport','A área visível da página na tela do aparelho.']]).sort((a,b)=>a[0].localeCompare(b[0],LANG));
+const GL=TR([]).sort((a,b)=>a[0].localeCompare(b[0],LANG));
 const gl=document.getElementById('glist'),gs=document.getElementById('gsearch'),gc=document.getElementById('gcount');
 const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const drawGl=()=>{const q=norm(gs.value.trim());const r=GL.filter(([t,d])=>!q||norm(t+' '+d).includes(q));
+const drawGl=()=>{if(!gl)return;const q=norm(gs.value.trim());const r=GL.filter(([t,d])=>!q||norm(t+' '+d).includes(q));
  gl.innerHTML=r.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
  gc.textContent=r.length?`${r.length} ${r.length>1?T('termos'):T('termo')}`:T('Nenhum termo encontrado. Tente outra palavra.')};
-gs.addEventListener('input',drawGl);drawGl();
+if(gs){gs.addEventListener('input',drawGl);drawGl()}
 
 /* rotas pelo # */
 const route=()=>{
  const id=decodeURIComponent(location.hash.slice(1))||window.PAGE_MOD||'',el=id&&document.getElementById(id),m=el&&el.closest('.mod');
  if(window.PAGE_MOD&&(!m||m.id!==window.PAGE_MOD)){const h=location.hash.slice(1);location.replace((window.MOD_LIST||[]).some(x=>x.id===h)?'/'+h+'/':'/'+location.hash);return}
- if(!window.PAGE_MOD&&m&&location.protocol!=='file:'){location.replace('/'+m.id+'/'+(el!==m?'#'+id:''));return}
+ const dn=!window.PAGE_MOD&&dono(id);if(dn){location.replace('/'+dn.id+'/'+(id!==dn.id?'#'+id:''));return}
  for(let d=el&&el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
  mods.forEach(x=>x.classList.toggle('cur',x===m));
  document.body.classList.toggle('vm',!!m);

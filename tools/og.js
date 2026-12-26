@@ -4,7 +4,7 @@
  * ou mudar o título de um: node tools/og.js */
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const RAIZ = path.join(__dirname, '..');
-const src = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+const src = fs.readFileSync(path.join(RAIZ, 'fonte', 'curso.html'), 'utf8');
 const logo = fs.readFileSync(path.join(RAIZ, 'favicon.svg'), 'utf8');
 const partes = src.split(/(?=<section class="band mod" id=")/).slice(1);
 // FONTES: pasta opcional com o @fontsource instalado, para gerar sem internet
